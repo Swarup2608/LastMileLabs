@@ -1,0 +1,1991 @@
+openapi: 3.1.0
+info:
+  title: Last Mile Labs Delivery Risk Control Tower API
+  version: 1.0.0
+  summary: Contract that apps/api implements and apps/web consumes.
+  description: |
+    Source of truth for request/response shapes. Business rules are in `.forge/BLUEPRINT.md` §8, collections in
+    `.forge/contracts/schema.md`. All data is synthetic.
+
+    Conventions
+    - Success envelope `{ data, meta }`; error envelope `{ error: { code, message, details } }`.
+    - JSON fields are snake_case. Timestamps are ISO 8601 UTC; business dates (`pick_list_date`, `promised_date`,
+      `eta_date`) are IST calendar dates `YYYY-MM-DD`.
+    - Staff routes require `Authorization: Bearer <role token>` and an `X-Actor-Name` header (1–40 chars,
+      `[A-Za-z0-9 ._-]`) that is recorded in the audit log. `/api/public/*` and `/api/health` are unauthenticated;
+      `/api/internal/tick` uses `X-Tick-Secret`.
+    - `x-roles` lists the minimum roles allowed (admin inherits cs_agent, cs_agent inherits viewer).
+    - `x-stories` links every operation to user stories in BLUEPRINT §4.
+    - Every request body and query is parsed with a strict zod schema (unknown keys rejected, no objects where a
+      primitive is expected), so no client-supplied object reaches a Mongo filter.
+  license:
+    name: Proprietary (hackathon)
+    identifier: LicenseRef-Proprietary
+servers:
+  - url: http://localhost:4000
+    description: Local
+  - url: https://lml-api.onrender.com
+    description: Render Free (final hostname set at deploy)
+security:
+  - roleToken: []
+tags:
+  - name: system
+    description: Health, scheduler tick
+  - name: reference
+    description: Carriers, warehouses, cities, SKUs, clients
+  - name: orders
+    description: Order intake (any channel) and the risk pipeline
+  - name: allocation
+    description: Warehouse ranking, synthetic inventory, carrier suggestion
+  - name: review
+    description: Needs-review completion, address-fix requests, inbound replies
+  - name: notifications
+    description: Delay notification drafts and human approval
+  - name: public
+    description: Client update link (token-signed, unauthenticated)
+  - name: insights
+    description: Measured seed analytics, today KPIs, simulator (projected)
+  - name: rules
+    description: Versioned rules_config
+  - name: audit
+    description: Append-only audit trail
+
+paths:
+  /api/health:
+    get:
+      tags: [system]
+      operationId: getHealth
+      summary: Liveness, DB and LLM mode (drives the degraded banner); rate-limited to 60 req/min per IP
+      security: []
+      x-roles: [public]
+      x-stories: [US-07, US-20]
+      responses:
+        '200':
+          description: Healthy or degraded
+          content:
+            application/json:
+              schema:
+                type: object
+                required: [data, meta]
+                properties:
+                  data: { $ref: '#/components/schemas/Health' }
+                  meta: { $ref: '#/components/schemas/Meta' }
+        '429': { $ref: '#/components/responses/RateLimited' }
+        '503':
+          $ref: '#/components/responses/Unavailable'
+
+  /api/internal/tick:
+    post:
+      tags: [system]
+      operationId: postTick
+      summary: Run due work (fix-request sweep, demo batch ensure); called by cron-job.org every 5 min
+      description: |
+        Idempotent. `now` is honoured only when the server runs with `ALLOW_CLOCK_OVERRIDE=true` (tests); the server
+        refuses to boot with that flag when `NODE_ENV=production`.
+      security:
+        - tickSecret: []
+      x-roles: [system]
+      x-stories: [US-09, US-18, US-20]
+      requestBody:
+        required: false
+        content:
+          application/json:
+            schema:
+              type: object
+              additionalProperties: false
+              properties:
+                now: { type: string, format: date-time }
+      responses:
+        '200':
+          description: Work done
+          content:
+            application/json:
+              schema:
+                type: object
+                required: [data, meta]
+                properties:
+                  data:
+                    type: object
+                    required: [fix_requests_sent, demo_batch]
+                    properties:
+                      fix_requests_sent: { type: integer, minimum: 0 }
+                      demo_batch:
+                        type: object
+                        required: [demo_date, created]
+                        properties:
+                          demo_date: { type: string, format: date }
+                          created: { type: boolean }
+                          count: { type: integer }
+                  meta: { $ref: '#/components/schemas/Meta' }
+        '401': { $ref: '#/components/responses/Unauthorized' }
+        '429': { $ref: '#/components/responses/RateLimited' }
+
+  /api/reference:
+    get:
+      tags: [reference]
+      operationId: getReference
+      summary: Carriers, warehouses, cities/regions and the synthetic SKU catalog for forms
+      x-roles: [viewer]
+      x-stories: [US-02, US-05, US-08]
+      responses:
+        '200':
+          description: Reference data
+          content:
+            application/json:
+              schema:
+                type: object
+                required: [data, meta]
+                properties:
+                  data: { $ref: '#/components/schemas/Reference' }
+                  meta: { $ref: '#/components/schemas/Meta' }
+        '401': { $ref: '#/components/responses/Unauthorized' }
+
+  /api/clients:
+    get:
+      tags: [reference]
+      operationId: listClients
+      summary: Client picker (prefix search on id or name)
+      x-roles: [viewer]
+      x-stories: [US-03]
+      parameters:
+        - name: q
+          in: query
+          schema: { type: string, maxLength: 60 }
+        - name: limit
+          in: query
+          schema: { type: integer, minimum: 1, maximum: 50, default: 20 }
+      responses:
+        '200':
+          description: Matching clients
+          content:
+            application/json:
+              schema:
+                type: object
+                required: [data, meta]
+                properties:
+                  data:
+                    type: array
+                    items: { $ref: '#/components/schemas/ClientRef' }
+                  meta: { $ref: '#/components/schemas/Meta' }
+        '400': { $ref: '#/components/responses/ValidationError' }
+        '401': { $ref: '#/components/responses/Unauthorized' }
+
+  /api/orders:
+    post:
+      tags: [orders]
+      operationId: createOrder
+      summary: Ingest a structured (API/EDI/other) order and run the pipeline
+      description: |
+        Idempotent on (`client_id`, `external_ref`): a repeat returns 200 with the existing order and
+        `meta.duplicate = true`. Missing or invalid fields do not fail the call: the order is created with
+        `status = needs_review` (201) and an address-fix draft is created.
+      x-roles: [cs_agent]
+      x-stories: [US-02]
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema: { $ref: '#/components/schemas/StructuredOrderInput' }
+      responses:
+        '201':
+          description: Created and processed
+          content:
+            application/json:
+              schema: { $ref: '#/components/schemas/OrderEnvelope' }
+        '200':
+          description: Duplicate of an existing order
+          content:
+            application/json:
+              schema: { $ref: '#/components/schemas/OrderEnvelope' }
+        '400': { $ref: '#/components/responses/ValidationError' }
+        '401': { $ref: '#/components/responses/Unauthorized' }
+        '403': { $ref: '#/components/responses/Forbidden' }
+        '404': { $ref: '#/components/responses/NotFound' }
+    get:
+      tags: [orders]
+      operationId: listOrders
+      summary: List live orders (today's at-risk panel, review queue, orders list)
+      x-roles: [viewer]
+      x-stories: [US-07, US-08, US-12]
+      parameters:
+        - name: status
+          in: query
+          description: Comma-separated OrderStatus values
+          schema: { type: string, pattern: '^(needs_review|allocation_blocked|scored|discarded)(,(needs_review|allocation_blocked|scored|discarded))*$' }
+        - name: risk_level
+          in: query
+          description: Comma-separated RiskLevel values
+          schema: { type: string, pattern: '^(LOW|MEDIUM|HIGH)(,(LOW|MEDIUM|HIGH))*$' }
+        - name: scope
+          in: query
+          description: '`today` = pick_list_date is today or tomorrow (IST)'
+          schema: { type: string, enum: [today, all], default: all }
+        - name: channel
+          in: query
+          schema: { $ref: '#/components/schemas/Channel' }
+        - name: demo_batch
+          in: query
+          schema: { type: boolean }
+        - name: client_id
+          in: query
+          schema: { type: string, pattern: '^C[0-9]{3}$' }
+        - name: sort
+          in: query
+          schema: { type: string, enum: [rupees_at_risk_desc, received_desc, due_at_asc], default: received_desc }
+        - $ref: '#/components/parameters/Page'
+        - $ref: '#/components/parameters/PageSize'
+      responses:
+        '200':
+          description: Page of orders
+          content:
+            application/json:
+              schema:
+                type: object
+                required: [data, meta]
+                properties:
+                  data:
+                    type: array
+                    items: { $ref: '#/components/schemas/OrderSummary' }
+                  meta: { $ref: '#/components/schemas/Meta' }
+        '400': { $ref: '#/components/responses/ValidationError' }
+        '401': { $ref: '#/components/responses/Unauthorized' }
+
+  /api/orders/email:
+    post:
+      tags: [orders]
+      operationId: createEmailOrder
+      summary: Ingest free text (email or other channel); Intake Agent (LLM or rule-based) then the pipeline
+      description: |
+        `raw_text` over 12,000 characters is accepted but not sent to the LLM: the order is created as
+        `needs_review` with every field missing (no truncation). Idempotent on `email_hash`
+        (200 + `meta.duplicate = true`).
+      x-roles: [cs_agent]
+      x-stories: [US-03]
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema: { $ref: '#/components/schemas/EmailOrderInput' }
+      responses:
+        '201':
+          description: Parsed and processed (status may be needs_review)
+          content:
+            application/json:
+              schema: { $ref: '#/components/schemas/EmailOrderEnvelope' }
+        '200':
+          description: Duplicate email
+          content:
+            application/json:
+              schema: { $ref: '#/components/schemas/EmailOrderEnvelope' }
+        '400': { $ref: '#/components/responses/ValidationError' }
+        '401': { $ref: '#/components/responses/Unauthorized' }
+        '403': { $ref: '#/components/responses/Forbidden' }
+        '404': { $ref: '#/components/responses/NotFound' }
+        '429': { $ref: '#/components/responses/RateLimited' }
+
+  /api/orders/{id}:
+    get:
+      tags: [orders]
+      operationId: getOrder
+      summary: Full order (shipments, candidates, current assessments, fix request, notifications)
+      x-roles: [viewer]
+      x-stories: [US-07]
+      parameters:
+        - $ref: '#/components/parameters/OrderId'
+      responses:
+        '200':
+          description: Order
+          content:
+            application/json:
+              schema: { $ref: '#/components/schemas/OrderEnvelope' }
+        '401': { $ref: '#/components/responses/Unauthorized' }
+        '404': { $ref: '#/components/responses/NotFound' }
+
+  /api/orders/{id}/risk:
+    get:
+      tags: [orders]
+      operationId: getOrderRisk
+      summary: Current assessments (one per shipment, or one order-level before allocation) with explanation
+      x-roles: [viewer]
+      x-stories: [US-06, US-07]
+      parameters:
+        - $ref: '#/components/parameters/OrderId'
+      responses:
+        '200':
+          description: Risk
+          content:
+            application/json:
+              schema:
+                type: object
+                required: [data, meta]
+                properties:
+                  data:
+                    type: object
+                    required: [order_id, risk, assessments]
+                    properties:
+                      order_id: { type: string }
+                      risk: { $ref: '#/components/schemas/OrderRisk' }
+                      assessments:
+                        type: array
+                        items: { $ref: '#/components/schemas/RiskAssessment' }
+                  meta: { $ref: '#/components/schemas/Meta' }
+        '401': { $ref: '#/components/responses/Unauthorized' }
+        '404': { $ref: '#/components/responses/NotFound' }
+
+  /api/orders/{id}/fields:
+    patch:
+      tags: [review]
+      operationId: updateOrderFields
+      summary: Staff fill in missing fields or correct extracted ones; re-validate and re-run the pipeline
+      description: |
+        Provenance of each changed field becomes `staff`. If the order becomes complete, an open fix request is
+        cancelled (`staff_completed`) and its update token revoked. Requires `expected_version` (409 CONFLICT on mismatch).
+      x-roles: [cs_agent]
+      x-stories: [US-08]
+      parameters:
+        - $ref: '#/components/parameters/OrderId'
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema: { $ref: '#/components/schemas/OrderFieldsPatch' }
+      responses:
+        '200':
+          description: Updated and re-processed
+          content:
+            application/json:
+              schema: { $ref: '#/components/schemas/OrderEnvelope' }
+        '400': { $ref: '#/components/responses/ValidationError' }
+        '401': { $ref: '#/components/responses/Unauthorized' }
+        '403': { $ref: '#/components/responses/Forbidden' }
+        '404': { $ref: '#/components/responses/NotFound' }
+        '409': { $ref: '#/components/responses/Conflict' }
+
+  /api/orders/{id}/discard:
+    post:
+      tags: [review]
+      operationId: discardOrder
+      summary: Discard a non-order or duplicate (cancels open fix request and drafts)
+      x-roles: [cs_agent]
+      x-stories: [US-08]
+      parameters:
+        - $ref: '#/components/parameters/OrderId'
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              type: object
+              additionalProperties: false
+              required: [reason]
+              properties:
+                reason: { type: string, minLength: 3, maxLength: 200 }
+      responses:
+        '200':
+          description: Discarded
+          content:
+            application/json:
+              schema: { $ref: '#/components/schemas/OrderEnvelope' }
+        '400': { $ref: '#/components/responses/ValidationError' }
+        '401': { $ref: '#/components/responses/Unauthorized' }
+        '403': { $ref: '#/components/responses/Forbidden' }
+        '404': { $ref: '#/components/responses/NotFound' }
+        '409': { $ref: '#/components/responses/Conflict' }
+
+  /api/orders/{id}/rerun:
+    post:
+      tags: [orders]
+      operationId: rerunOrder
+      summary: Re-run failed or degraded pipeline steps (idempotent)
+      x-roles: [cs_agent]
+      x-stories: [US-07]
+      parameters:
+        - $ref: '#/components/parameters/OrderId'
+      responses:
+        '200':
+          description: Re-processed
+          content:
+            application/json:
+              schema: { $ref: '#/components/schemas/OrderEnvelope' }
+        '401': { $ref: '#/components/responses/Unauthorized' }
+        '403': { $ref: '#/components/responses/Forbidden' }
+        '404': { $ref: '#/components/responses/NotFound' }
+        '409': { $ref: '#/components/responses/Conflict' }
+
+  /api/orders/{id}/shipments/{shipment_id}/carrier:
+    post:
+      tags: [allocation]
+      operationId: setShipmentCarrier
+      summary: Apply the suggested carrier or choose another candidate; re-scores the shipment
+      description: |
+        `carrier_id` must be one of the shipment's candidates (any carrier A–F). Choosing a BAD_LANE carrier is allowed
+        but requires `override_reason`. 409 NEEDS_REVIEW if the order has no allocation yet.
+      x-roles: [cs_agent]
+      x-stories: [US-05]
+      parameters:
+        - $ref: '#/components/parameters/OrderId'
+        - name: shipment_id
+          in: path
+          required: true
+          schema: { type: string, pattern: '^ORD-[0-9]{8}-[0-9]{4}-S[0-9]{1,2}$' }
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              type: object
+              additionalProperties: false
+              required: [carrier_id, expected_version]
+              properties:
+                carrier_id: { $ref: '#/components/schemas/CarrierId' }
+                expected_version: { type: integer, minimum: 0 }
+                override_reason: { type: string, minLength: 3, maxLength: 200 }
+      responses:
+        '200':
+          description: Carrier set and shipment re-scored
+          content:
+            application/json:
+              schema: { $ref: '#/components/schemas/OrderEnvelope' }
+        '400': { $ref: '#/components/responses/ValidationError' }
+        '401': { $ref: '#/components/responses/Unauthorized' }
+        '403': { $ref: '#/components/responses/Forbidden' }
+        '404': { $ref: '#/components/responses/NotFound' }
+        '409': { $ref: '#/components/responses/Conflict' }
+
+  /api/orders/{id}/fix-request/send:
+    post:
+      tags: [review]
+      operationId: sendFixRequest
+      summary: Send the open address-fix draft now (simulated); mints the update link
+      x-roles: [cs_agent]
+      x-stories: [US-09]
+      parameters:
+        - $ref: '#/components/parameters/OrderId'
+      responses:
+        '200':
+          description: Sent (simulated)
+          content:
+            application/json:
+              schema:
+                type: object
+                required: [data, meta]
+                properties:
+                  data: { $ref: '#/components/schemas/FixRequest' }
+                  meta: { $ref: '#/components/schemas/Meta' }
+        '401': { $ref: '#/components/responses/Unauthorized' }
+        '403': { $ref: '#/components/responses/Forbidden' }
+        '404': { $ref: '#/components/responses/NotFound' }
+        '409': { $ref: '#/components/responses/Conflict' }
+
+  /api/orders/{id}/notifications:
+    post:
+      tags: [notifications]
+      operationId: createNotificationDraft
+      summary: Manually draft a delay notification (MEDIUM orders, or HIGH after a rejection)
+      x-roles: [cs_agent]
+      x-stories: [US-11]
+      parameters:
+        - $ref: '#/components/parameters/OrderId'
+      responses:
+        '201':
+          description: Draft created
+          content:
+            application/json:
+              schema: { $ref: '#/components/schemas/NotificationEnvelope' }
+        '401': { $ref: '#/components/responses/Unauthorized' }
+        '403': { $ref: '#/components/responses/Forbidden' }
+        '404': { $ref: '#/components/responses/NotFound' }
+        '409': { $ref: '#/components/responses/Conflict' }
+
+  /api/inventory/check:
+    get:
+      tags: [allocation]
+      operationId: checkInventory
+      summary: Synthetic Inventory API; availability per warehouse per line, plus the allocation the rules would pick
+      x-roles: [viewer]
+      x-stories: [US-04]
+      parameters:
+        - name: warehouses
+          in: query
+          required: true
+          description: Ranked, comma-separated, 1–10 distinct ids (rank = position)
+          schema: { type: string, pattern: '^W([1-9]|10)(,W([1-9]|10)){0,9}$' }
+        - name: lines
+          in: query
+          required: true
+          description: Comma-separated `SKU-###:qty`, 1–20 lines, qty 1–9999
+          schema: { type: string, pattern: '^SKU-[0-9]{3}:[1-9][0-9]{0,3}(,SKU-[0-9]{3}:[1-9][0-9]{0,3}){0,19}$' }
+      responses:
+        '200':
+          description: Availability and planned shipments
+          content:
+            application/json:
+              schema:
+                type: object
+                required: [data, meta]
+                properties:
+                  data: { $ref: '#/components/schemas/InventoryCheck' }
+                  meta: { $ref: '#/components/schemas/Meta' }
+        '400': { $ref: '#/components/responses/ValidationError' }
+        '401': { $ref: '#/components/responses/Unauthorized' }
+
+  /api/notifications:
+    get:
+      tags: [notifications]
+      operationId: listNotifications
+      summary: Approvals inbox
+      x-roles: [viewer]
+      x-stories: [US-11]
+      parameters:
+        - name: status
+          in: query
+          schema: { $ref: '#/components/schemas/NotificationStatus' }
+        - $ref: '#/components/parameters/Page'
+        - $ref: '#/components/parameters/PageSize'
+      responses:
+        '200':
+          description: Page of notifications
+          content:
+            application/json:
+              schema:
+                type: object
+                required: [data, meta]
+                properties:
+                  data:
+                    type: array
+                    items: { $ref: '#/components/schemas/Notification' }
+                  meta: { $ref: '#/components/schemas/Meta' }
+        '400': { $ref: '#/components/responses/ValidationError' }
+        '401': { $ref: '#/components/responses/Unauthorized' }
+
+  /api/notifications/{id}:
+    patch:
+      tags: [notifications]
+      operationId: updateNotificationDraft
+      summary: Edit a draft's subject/body (only while status = draft)
+      x-roles: [cs_agent]
+      x-stories: [US-11]
+      parameters:
+        - $ref: '#/components/parameters/NotificationId'
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              type: object
+              additionalProperties: false
+              minProperties: 1
+              properties:
+                subject: { type: string, minLength: 3, maxLength: 140 }
+                body: { type: string, minLength: 10, maxLength: 2000 }
+      responses:
+        '200':
+          description: Updated
+          content:
+            application/json:
+              schema: { $ref: '#/components/schemas/NotificationEnvelope' }
+        '400': { $ref: '#/components/responses/ValidationError' }
+        '401': { $ref: '#/components/responses/Unauthorized' }
+        '403': { $ref: '#/components/responses/Forbidden' }
+        '404': { $ref: '#/components/responses/NotFound' }
+        '409': { $ref: '#/components/responses/Conflict' }
+
+  /api/notifications/{id}/approve:
+    post:
+      tags: [notifications]
+      operationId: approveNotification
+      summary: Human approval; transitions draft → approved → sent (simulated) in one request, both audited
+      description: |
+        The only code path that can set `approved` or `sent`. 409 CONFLICT if not `draft`; 409 NEEDS_REVIEW if the
+        order is in needs_review.
+      x-roles: [cs_agent]
+      x-stories: [US-11]
+      parameters:
+        - $ref: '#/components/parameters/NotificationId'
+      responses:
+        '200':
+          description: Approved and sent (simulated)
+          content:
+            application/json:
+              schema: { $ref: '#/components/schemas/NotificationEnvelope' }
+        '401': { $ref: '#/components/responses/Unauthorized' }
+        '403': { $ref: '#/components/responses/Forbidden' }
+        '404': { $ref: '#/components/responses/NotFound' }
+        '409': { $ref: '#/components/responses/Conflict' }
+
+  /api/notifications/{id}/reject:
+    post:
+      tags: [notifications]
+      operationId: rejectNotification
+      summary: Reject a draft (logged with reason)
+      x-roles: [cs_agent]
+      x-stories: [US-11]
+      parameters:
+        - $ref: '#/components/parameters/NotificationId'
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              type: object
+              additionalProperties: false
+              required: [reason]
+              properties:
+                reason: { type: string, minLength: 3, maxLength: 200 }
+      responses:
+        '200':
+          description: Rejected
+          content:
+            application/json:
+              schema: { $ref: '#/components/schemas/NotificationEnvelope' }
+        '400': { $ref: '#/components/responses/ValidationError' }
+        '401': { $ref: '#/components/responses/Unauthorized' }
+        '403': { $ref: '#/components/responses/Forbidden' }
+        '404': { $ref: '#/components/responses/NotFound' }
+        '409': { $ref: '#/components/responses/Conflict' }
+
+  /api/inbox/simulate:
+    post:
+      tags: [review]
+      operationId: simulateInboundReply
+      summary: Simulated inbound client email; auto-matched to an order by the `ORD-…` reference in the subject
+      description: Fills only fields listed in the order's `missing_fields`; anything else in the body is ignored.
+      x-roles: [cs_agent]
+      x-stories: [US-10]
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              type: object
+              additionalProperties: false
+              required: [subject, body]
+              properties:
+                from: { type: string, maxLength: 120 }
+                subject: { type: string, minLength: 1, maxLength: 200 }
+                body: { type: string, minLength: 1, maxLength: 12000 }
+      responses:
+        '200':
+          description: Matched and applied
+          content:
+            application/json:
+              schema:
+                type: object
+                required: [data, meta]
+                properties:
+                  data:
+                    type: object
+                    required: [order_id, filled_fields, still_missing, order]
+                    properties:
+                      order_id: { type: string }
+                      filled_fields:
+                        type: array
+                        items: { $ref: '#/components/schemas/MissingFieldPath' }
+                      still_missing:
+                        type: array
+                        items: { $ref: '#/components/schemas/MissingFieldPath' }
+                      order: { $ref: '#/components/schemas/Order' }
+                  meta: { $ref: '#/components/schemas/Meta' }
+        '400': { $ref: '#/components/responses/ValidationError' }
+        '401': { $ref: '#/components/responses/Unauthorized' }
+        '403': { $ref: '#/components/responses/Forbidden' }
+        '404': { $ref: '#/components/responses/NotFound' }
+        '409': { $ref: '#/components/responses/Conflict' }
+
+  /api/public/update/{token}:
+    get:
+      tags: [public]
+      operationId: describeUpdateToken
+      summary: Client update page data; only the order reference and the fields listed in the token
+      security: []
+      x-roles: [client]
+      x-stories: [US-10]
+      parameters:
+        - $ref: '#/components/parameters/UpdateToken'
+      responses:
+        '200':
+          description: Token valid
+          headers:
+            Cache-Control:
+              schema: { type: string, const: no-store }
+          content:
+            application/json:
+              schema:
+                type: object
+                required: [data, meta]
+                properties:
+                  data: { $ref: '#/components/schemas/PublicUpdateForm' }
+                  meta: { $ref: '#/components/schemas/Meta' }
+        '401': { $ref: '#/components/responses/TokenInvalid' }
+        '410': { $ref: '#/components/responses/TokenUsed' }
+        '429': { $ref: '#/components/responses/RateLimited' }
+    post:
+      tags: [public]
+      operationId: submitUpdateToken
+      summary: Client submits the missing fields; single use
+      security: []
+      x-roles: [client]
+      x-stories: [US-10]
+      parameters:
+        - $ref: '#/components/parameters/UpdateToken'
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema: { $ref: '#/components/schemas/PublicUpdateSubmit' }
+      responses:
+        '200':
+          description: Accepted; order re-validated and re-scored
+          content:
+            application/json:
+              schema:
+                type: object
+                required: [data, meta]
+                properties:
+                  data:
+                    type: object
+                    required: [order_ref, accepted_fields, still_missing]
+                    properties:
+                      order_ref: { type: string }
+                      accepted_fields:
+                        type: array
+                        items: { $ref: '#/components/schemas/MissingFieldPath' }
+                      still_missing:
+                        type: array
+                        items: { $ref: '#/components/schemas/MissingFieldPath' }
+                  meta: { $ref: '#/components/schemas/Meta' }
+        '400': { $ref: '#/components/responses/ValidationError' }
+        '401': { $ref: '#/components/responses/TokenInvalid' }
+        '410': { $ref: '#/components/responses/TokenUsed' }
+        '429': { $ref: '#/components/responses/RateLimited' }
+
+  /api/insights/summary:
+    get:
+      tags: [insights]
+      operationId: getInsightsSummary
+      summary: Seed totals and first-match cause breakdown (measured)
+      x-roles: [viewer]
+      x-stories: [US-01, US-12]
+      responses:
+        '200':
+          description: Summary
+          content:
+            application/json:
+              schema:
+                type: object
+                required: [data, meta]
+                properties:
+                  data: { $ref: '#/components/schemas/InsightsSummary' }
+                  meta: { $ref: '#/components/schemas/Meta' }
+        '401': { $ref: '#/components/responses/Unauthorized' }
+
+  /api/insights/carrier-region:
+    get:
+      tags: [insights]
+      operationId: getCarrierRegion
+      summary: Carrier × region heatmap of clean-delivery late rate (24 cells)
+      x-roles: [viewer]
+      x-stories: [US-01, US-12]
+      responses:
+        '200':
+          description: Heatmap
+          content:
+            application/json:
+              schema:
+                type: object
+                required: [data, meta]
+                properties:
+                  data: { $ref: '#/components/schemas/CarrierRegionHeatmap' }
+                  meta: { $ref: '#/components/schemas/Meta' }
+        '401': { $ref: '#/components/responses/Unauthorized' }
+
+  /api/insights/clients-at-risk:
+    get:
+      tags: [insights]
+      operationId: getClientsAtRisk
+      summary: The 9 threatening-to-leave clients with per-client cause breakdown
+      x-roles: [viewer]
+      x-stories: [US-13]
+      responses:
+        '200':
+          description: At-risk clients
+          content:
+            application/json:
+              schema:
+                type: object
+                required: [data, meta]
+                properties:
+                  data:
+                    type: array
+                    items: { $ref: '#/components/schemas/ClientAtRisk' }
+                  meta: { $ref: '#/components/schemas/Meta' }
+        '401': { $ref: '#/components/responses/Unauthorized' }
+
+  /api/insights/today:
+    get:
+      tags: [insights]
+      operationId: getInsightsToday
+      summary: Today's control-tower KPIs (live + demo batch); ₹ at risk is projected
+      x-roles: [viewer]
+      x-stories: [US-12, US-18]
+      responses:
+        '200':
+          description: Today KPIs
+          content:
+            application/json:
+              schema:
+                type: object
+                required: [data, meta]
+                properties:
+                  data: { $ref: '#/components/schemas/TodayInsights' }
+                  meta: { $ref: '#/components/schemas/Meta' }
+        '401': { $ref: '#/components/responses/Unauthorized' }
+
+  /api/insights/integrity:
+    get:
+      tags: [insights]
+      operationId: getIntegrity
+      summary: Data-integrity panel (measured-vs-spec corrections and data anomalies)
+      x-roles: [viewer]
+      x-stories: [US-15]
+      responses:
+        '200':
+          description: Integrity items
+          content:
+            application/json:
+              schema:
+                type: object
+                required: [data, meta]
+                properties:
+                  data:
+                    type: array
+                    items: { $ref: '#/components/schemas/IntegrityItem' }
+                  meta: { $ref: '#/components/schemas/Meta' }
+        '401': { $ref: '#/components/responses/Unauthorized' }
+
+  /api/simulate:
+    post:
+      tags: [insights]
+      operationId: simulate
+      summary: What-if projection over the seed (deterministic reweighting of cause_combo_rates)
+      x-roles: [viewer]
+      x-stories: [US-14]
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema: { $ref: '#/components/schemas/SimulateRequest' }
+      responses:
+        '200':
+          description: Projection (meta.projected = true)
+          content:
+            application/json:
+              schema:
+                type: object
+                required: [data, meta]
+                properties:
+                  data: { $ref: '#/components/schemas/SimulateResult' }
+                  meta: { $ref: '#/components/schemas/Meta' }
+        '400': { $ref: '#/components/responses/ValidationError' }
+        '401': { $ref: '#/components/responses/Unauthorized' }
+
+  /api/rules:
+    get:
+      tags: [rules]
+      operationId: listRules
+      summary: All rules_config versions (active flagged) and recompute status
+      x-roles: [viewer]
+      x-stories: [US-16]
+      responses:
+        '200':
+          description: Versions
+          content:
+            application/json:
+              schema:
+                type: object
+                required: [data, meta]
+                properties:
+                  data:
+                    type: array
+                    items: { $ref: '#/components/schemas/RulesConfig' }
+                  meta: { $ref: '#/components/schemas/Meta' }
+        '401': { $ref: '#/components/responses/Unauthorized' }
+    post:
+      tags: [rules]
+      operationId: createRules
+      summary: Create a new inactive version (admin)
+      x-roles: [admin]
+      x-stories: [US-16]
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema: { $ref: '#/components/schemas/RulesConfigInput' }
+      responses:
+        '201':
+          description: Created (inactive)
+          content:
+            application/json:
+              schema:
+                type: object
+                required: [data, meta]
+                properties:
+                  data: { $ref: '#/components/schemas/RulesConfig' }
+                  meta: { $ref: '#/components/schemas/Meta' }
+        '400': { $ref: '#/components/responses/ValidationError' }
+        '401': { $ref: '#/components/responses/Unauthorized' }
+        '403': { $ref: '#/components/responses/Forbidden' }
+        '409': { $ref: '#/components/responses/Conflict' }
+
+  /api/rules/{version}/activate:
+    post:
+      tags: [rules]
+      operationId: activateRules
+      summary: Activate a version (admin); re-scores open live orders and recomputes seed analytics
+      x-roles: [admin]
+      x-stories: [US-16]
+      parameters:
+        - name: version
+          in: path
+          required: true
+          schema: { type: string, pattern: '^v[0-9]{1,4}$' }
+      responses:
+        '202':
+          description: Activated; seed analytics recompute in progress (see listRules recompute_status)
+          content:
+            application/json:
+              schema:
+                type: object
+                required: [data, meta]
+                properties:
+                  data: { $ref: '#/components/schemas/RulesConfig' }
+                  meta: { $ref: '#/components/schemas/Meta' }
+        '401': { $ref: '#/components/responses/Unauthorized' }
+        '403': { $ref: '#/components/responses/Forbidden' }
+        '404': { $ref: '#/components/responses/NotFound' }
+        '409': { $ref: '#/components/responses/Conflict' }
+
+  /api/audit:
+    get:
+      tags: [audit]
+      operationId: listAudit
+      summary: Audit trail for an entity (order timeline, approver evidence)
+      x-roles: [viewer]
+      x-stories: [US-11, US-17]
+      parameters:
+        - name: entity_type
+          in: query
+          required: true
+          schema: { type: string, enum: [order, fix_request, notification, rules_config, update_token] }
+        - name: entity_id
+          in: query
+          required: true
+          schema: { type: string, minLength: 2, maxLength: 64, pattern: '^[A-Za-z0-9_-]+$' }
+        - $ref: '#/components/parameters/Page'
+        - $ref: '#/components/parameters/PageSize'
+      responses:
+        '200':
+          description: Entries, newest first
+          content:
+            application/json:
+              schema:
+                type: object
+                required: [data, meta]
+                properties:
+                  data:
+                    type: array
+                    items: { $ref: '#/components/schemas/AuditEntry' }
+                  meta: { $ref: '#/components/schemas/Meta' }
+        '400': { $ref: '#/components/responses/ValidationError' }
+        '401': { $ref: '#/components/responses/Unauthorized' }
+
+components:
+  securitySchemes:
+    roleToken:
+      type: http
+      scheme: bearer
+      description: Demo role token (TOKEN_VIEWER / TOKEN_CS_AGENT / TOKEN_ADMIN), compared in constant time
+    tickSecret:
+      type: apiKey
+      in: header
+      name: X-Tick-Secret
+
+  parameters:
+    OrderId:
+      name: id
+      in: path
+      required: true
+      schema: { type: string, pattern: '^ORD-[0-9]{8}-[0-9]{4}$' }
+    NotificationId:
+      name: id
+      in: path
+      required: true
+      schema: { type: string, pattern: '^NTF-[0-9A-Z]{26}$' }
+    UpdateToken:
+      name: token
+      in: path
+      required: true
+      description: 'HS256 JWT with claims sub (order_id), jti, aud = order-update, fields, exp'
+      schema: { type: string, minLength: 20, maxLength: 2048, pattern: '^[A-Za-z0-9_-]+\.[A-Za-z0-9_-]+\.[A-Za-z0-9_-]+$' }
+    Page:
+      name: page
+      in: query
+      schema: { type: integer, minimum: 1, default: 1 }
+    PageSize:
+      name: page_size
+      in: query
+      schema: { type: integer, minimum: 1, maximum: 100, default: 25 }
+
+  responses:
+    ValidationError:
+      description: VALIDATION_ERROR (details = zod issues)
+      content:
+        application/json:
+          schema: { $ref: '#/components/schemas/Error' }
+    Unauthorized:
+      description: UNAUTHORIZED
+      content:
+        application/json:
+          schema: { $ref: '#/components/schemas/Error' }
+    Forbidden:
+      description: FORBIDDEN
+      content:
+        application/json:
+          schema: { $ref: '#/components/schemas/Error' }
+    NotFound:
+      description: NOT_FOUND
+      content:
+        application/json:
+          schema: { $ref: '#/components/schemas/Error' }
+    Conflict:
+      description: CONFLICT (wrong state or stale expected_version) or NEEDS_REVIEW (action needs a complete order)
+      content:
+        application/json:
+          schema: { $ref: '#/components/schemas/Error' }
+    RateLimited:
+      description: RATE_LIMITED
+      content:
+        application/json:
+          schema: { $ref: '#/components/schemas/Error' }
+    TokenInvalid:
+      description: TOKEN_EXPIRED (expired) or UNAUTHORIZED (bad signature, wrong audience, unknown or revoked jti)
+      content:
+        application/json:
+          schema: { $ref: '#/components/schemas/Error' }
+    TokenUsed:
+      description: TOKEN_USED
+      content:
+        application/json:
+          schema: { $ref: '#/components/schemas/Error' }
+    Unavailable:
+      description: Database unreachable (INTERNAL)
+      content:
+        application/json:
+          schema: { $ref: '#/components/schemas/Error' }
+
+  schemas:
+    Error:
+      type: object
+      required: [error]
+      properties:
+        error:
+          type: object
+          required: [code, message]
+          properties:
+            code:
+              type: string
+              enum: [VALIDATION_ERROR, LLM_UNAVAILABLE, NOT_FOUND, NEEDS_REVIEW, UNAUTHORIZED, FORBIDDEN, TOKEN_EXPIRED, TOKEN_USED, RATE_LIMITED, CONFLICT, INTERNAL]
+            message: { type: string }
+            details: {}
+
+    Meta:
+      type: object
+      required: [rules_version]
+      properties:
+        rules_version: { type: string }
+        llm_mode: { $ref: '#/components/schemas/LlmMode' }
+        projected: { type: boolean, description: 'true on every simulator and ₹-at-risk payload' }
+        duplicate: { type: boolean }
+        synthetic: { type: boolean, description: 'true when the payload contains synthetic inventory or demo data' }
+        request_id: { type: string }
+        page: { type: integer }
+        page_size: { type: integer }
+        total: { type: integer }
+
+    Cause:
+      type: string
+      enum: [CUTOFF_MISS, INCOMPLETE_ADDRESS, STOCK_OUT, BAD_LANE, ROUTE_DEVIATION]
+    RiskLevel:
+      type: string
+      enum: [LOW, MEDIUM, HIGH]
+    Channel:
+      type: string
+      enum: [email, api, edi, other]
+    CommitmentType:
+      type: string
+      enum: [same_day, next_day, standard]
+    OrderStatus:
+      type: string
+      enum: [needs_review, allocation_blocked, scored, discarded]
+    NotificationStatus:
+      type: string
+      enum: [draft, approved, sent, rejected]
+    FixRequestStatus:
+      type: string
+      enum: [draft, sent_simulated, completed, cancelled]
+    LlmMode:
+      type: string
+      enum: [llm, cache, fallback, disabled]
+    CarrierId:
+      type: string
+      enum: [A, B, C, D, E, F]
+    WarehouseId:
+      type: string
+      pattern: '^W([1-9]|10)$'
+    Region:
+      type: string
+      enum: [North, South, East, West]
+    City:
+      type: string
+      enum: [Delhi, Gurugram, Hyderabad, Bengaluru, Chennai, Kochi, Kolkata, Bhubaneswar, Mumbai, Surat]
+    MissingFieldPath:
+      type: string
+      pattern: '^(commitment_type|destination\.(street|city|pincode|contact)|line_items|line_items\[[0-9]{1,2}\]\.(qty|sku))$'
+    AddressReason:
+      type: string
+      enum: [STREET_MISSING, CITY_MISSING, CITY_NOT_SERVED, PINCODE_MISSING, PINCODE_INVALID, CONTACT_MISSING, CONTACT_INVALID]
+    ActionCode:
+      type: string
+      enum: [REPROMISE_NEXT_DAY, SECOND_PICK_WAVE, NOTIFY_CLIENT, SEND_ADDRESS_FIX, REVIEW_STOCK_SOURCE, SWITCH_CARRIER, ROUTE_INFO]
+    Actor:
+      type: object
+      required: [type]
+      properties:
+        type: { type: string, enum: [staff, system, client] }
+        role: { type: [string, 'null'], enum: [viewer, cs_agent, admin, null] }
+        name: { type: [string, 'null'] }
+
+    Health:
+      type: object
+      required: [status, db, llm, rules_version]
+      properties:
+        status: { type: string, enum: [ok, degraded] }
+        db: { type: string, enum: [ok, down] }
+        llm:
+          type: string
+          enum: [enabled, disabled, degraded]
+          description: disabled = no credentials; degraded = circuit breaker open
+        rules_version: { type: string }
+        demo_date: { type: [string, 'null'], format: date }
+        server_time: { type: string, format: date-time }
+
+    Reference:
+      type: object
+      required: [carriers, warehouses, cities, skus]
+      properties:
+        carriers:
+          type: array
+          items:
+            type: object
+            required: [carrier_id, carrier_name, has_api, preferred_supplier_agreement, base_rate_inr]
+            properties:
+              carrier_id: { $ref: '#/components/schemas/CarrierId' }
+              carrier_name: { type: string }
+              has_api: { type: boolean }
+              preferred_supplier_agreement: { type: boolean }
+              base_rate_inr: { type: number }
+        warehouses:
+          type: array
+          items:
+            type: object
+            required: [warehouse_id, warehouse_name, city, region, pick_list_cutoff]
+            properties:
+              warehouse_id: { $ref: '#/components/schemas/WarehouseId' }
+              warehouse_name: { type: string }
+              city: { $ref: '#/components/schemas/City' }
+              region: { $ref: '#/components/schemas/Region' }
+              pick_list_cutoff: { type: string, pattern: '^[0-2][0-9]:[0-5][0-9]$' }
+        cities:
+          type: array
+          items:
+            type: object
+            required: [city, region, nearest_warehouse_id]
+            properties:
+              city: { $ref: '#/components/schemas/City' }
+              region: { $ref: '#/components/schemas/Region' }
+              nearest_warehouse_id: { $ref: '#/components/schemas/WarehouseId' }
+        skus:
+          type: array
+          items:
+            type: object
+            required: [sku, name, synthetic]
+            properties:
+              sku: { type: string, pattern: '^SKU-[0-9]{3}$' }
+              name: { type: string }
+              synthetic: { type: boolean, const: true }
+
+    ClientRef:
+      type: object
+      required: [client_id, client_name, city, account_tier, sla_penalty_clause, account_status]
+      properties:
+        client_id: { type: string }
+        client_name: { type: string }
+        city: { type: string }
+        account_tier: { type: string }
+        sla_penalty_clause: { type: boolean }
+        account_status: { type: string, enum: [active, threatening_to_leave] }
+
+    Destination:
+      type: object
+      additionalProperties: false
+      properties:
+        street: { type: [string, 'null'], maxLength: 200 }
+        city: { type: [string, 'null'], maxLength: 60 }
+        pincode: { type: [string, 'null'], maxLength: 12 }
+        contact_phone: { type: [string, 'null'], maxLength: 20 }
+        contact_email: { type: [string, 'null'], maxLength: 120 }
+
+    LineItemInput:
+      type: object
+      additionalProperties: false
+      properties:
+        sku: { type: [string, 'null'], pattern: '^SKU-[0-9]{3}$' }
+        product_text: { type: [string, 'null'], maxLength: 120 }
+        qty: { type: [integer, 'null'], minimum: 1, maximum: 9999 }
+
+    StructuredOrderInput:
+      type: object
+      additionalProperties: false
+      required: [client_id, channel]
+      properties:
+        client_id: { type: string, pattern: '^C[0-9]{3}$' }
+        channel: { type: string, enum: [api, edi, other] }
+        external_ref: { type: string, minLength: 1, maxLength: 64, pattern: '^[A-Za-z0-9_./-]+$' }
+        received_at: { type: string, format: date-time, description: 'Defaults to server time; must not be > 5 min in the future' }
+        commitment_type: { $ref: '#/components/schemas/CommitmentType' }
+        destination: { $ref: '#/components/schemas/Destination' }
+        line_items:
+          type: array
+          maxItems: 20
+          items: { $ref: '#/components/schemas/LineItemInput' }
+        carrier_id:
+          $ref: '#/components/schemas/CarrierId'
+          description: Optional carrier pre-assigned by the client's system (carrier_source = input)
+
+    EmailOrderInput:
+      type: object
+      additionalProperties: false
+      required: [client_id, raw_text]
+      properties:
+        client_id: { type: string, pattern: '^C[0-9]{3}$' }
+        raw_text: { type: string, minLength: 1, maxLength: 50000 }
+        received_at: { type: string, format: date-time }
+        channel:
+          type: string
+          enum: [email, other]
+          default: email
+          description: Free-text source (email, or pasted chat/phone notes as `other`); both go through the Intake Agent
+
+    ParsedOrder:
+      type: object
+      description: Intake Agent output (strict JSON schema). Every non-null value must occur in the source text.
+      required: [commitment_type, destination, line_items, requested_carrier_id]
+      properties:
+        commitment_type: { type: [string, 'null'], enum: [same_day, next_day, standard, null] }
+        destination: { $ref: '#/components/schemas/Destination' }
+        line_items:
+          type: array
+          maxItems: 20
+          items:
+            type: object
+            required: [product_text, qty]
+            properties:
+              product_text: { type: [string, 'null'] }
+              qty: { type: [integer, 'null'] }
+        requested_carrier_id: { type: [string, 'null'], enum: [A, B, C, D, E, F, null] }
+
+    ParsedEmail:
+      type: object
+      required: [parsed_email_id, status, parsed, field_confidence, missing_fields, mode]
+      properties:
+        parsed_email_id: { type: string }
+        status: { type: string, enum: [parsed, needs_review, approved, discarded] }
+        parsed: { $ref: '#/components/schemas/ParsedOrder' }
+        field_confidence:
+          type: object
+          additionalProperties: { type: number, minimum: 0, maximum: 1 }
+        missing_fields:
+          type: array
+          items: { $ref: '#/components/schemas/MissingFieldPath' }
+        dropped_by_no_invention_check:
+          type: array
+          items: { type: string }
+        injection_flags:
+          type: array
+          items: { type: string }
+        mode: { $ref: '#/components/schemas/LlmMode' }
+
+    OrderFieldsPatch:
+      type: object
+      additionalProperties: false
+      required: [expected_version]
+      minProperties: 2
+      properties:
+        expected_version: { type: integer, minimum: 0 }
+        commitment_type: { $ref: '#/components/schemas/CommitmentType' }
+        destination: { $ref: '#/components/schemas/Destination' }
+        line_items:
+          type: array
+          minItems: 1
+          maxItems: 20
+          items: { $ref: '#/components/schemas/LineItemInput' }
+
+    PublicUpdateForm:
+      type: object
+      required: [order_ref, client_name, fields, expires_at]
+      properties:
+        order_ref: { type: string }
+        client_name: { type: string }
+        fields:
+          type: array
+          items:
+            type: object
+            required: [path, label, input]
+            properties:
+              path: { $ref: '#/components/schemas/MissingFieldPath' }
+              label: { type: string }
+              input: { type: string, enum: [text, pincode, phone_or_email, city_select, qty, sku_select, commitment_select] }
+              line_product_text: { type: [string, 'null'], description: 'for line_items fields: the product text as received' }
+        expires_at: { type: string, format: date-time }
+
+    PublicUpdateSubmit:
+      type: object
+      additionalProperties: false
+      required: [values]
+      properties:
+        values:
+          type: object
+          description: Map of MissingFieldPath → string or integer value. Keys not listed in the token are rejected (400).
+          maxProperties: 25
+          additionalProperties:
+            type: [string, integer]
+
+    Candidate:
+      type: object
+      required: [carrier_id, rate_inr_est, km, clean_late_rate, risk_adjusted_cost_inr, bad_lane, eligible]
+      properties:
+        carrier_id: { $ref: '#/components/schemas/CarrierId' }
+        rate_inr_est: { type: integer }
+        km: { type: integer }
+        clean_late_rate: { type: number, minimum: 0, maximum: 1 }
+        risk_adjusted_cost_inr: { type: integer, description: 'rate_inr_est + clean_late_rate × redelivery_cost_inr' }
+        bad_lane: { type: boolean }
+        eligible: { type: boolean }
+        ineligible_reason: { type: [string, 'null'], enum: [BAD_LANE, null] }
+
+    CarrierSuggestion:
+      type: object
+      required: [carrier_id, rationale, rationale_mode, mode, candidates]
+      properties:
+        carrier_id: { $ref: '#/components/schemas/CarrierId' }
+        rationale: { type: string, maxLength: 400 }
+        rationale_mode: { type: string, enum: [llm, template] }
+        mode: { $ref: '#/components/schemas/LlmMode' }
+        llm_rejected_reason:
+          type: [string, 'null']
+          enum: [SCHEMA_INVALID, NOT_A_CANDIDATE, BAD_LANE, COST_RATIO_EXCEEDED, LLM_UNAVAILABLE, null]
+        candidates:
+          type: array
+          items: { $ref: '#/components/schemas/Candidate' }
+
+    Shipment:
+      type: object
+      required: [shipment_id, warehouse_id, km, extra_transit_days, line_nos, stock_out, carrier_id, carrier_source]
+      properties:
+        shipment_id: { type: string }
+        warehouse_id: { $ref: '#/components/schemas/WarehouseId' }
+        km: { type: integer }
+        extra_transit_days: { type: integer, minimum: 0 }
+        line_nos:
+          type: array
+          items: { type: integer }
+        stock_out: { type: boolean, description: 'true when this shipment is not from the rank-1 warehouse' }
+        carrier_id: { type: [string, 'null'], enum: [A, B, C, D, E, F, null] }
+        carrier_source: { type: [string, 'null'], enum: [input, suggested, staff, null] }
+        suggestion:
+          oneOf:
+            - $ref: '#/components/schemas/CarrierSuggestion'
+            - type: 'null'
+        assessment:
+          oneOf:
+            - $ref: '#/components/schemas/RiskAssessment'
+            - type: 'null'
+
+    RecommendedAction:
+      type: object
+      required: [cause, action_code, text]
+      properties:
+        cause: { $ref: '#/components/schemas/Cause' }
+        action_code: { $ref: '#/components/schemas/ActionCode' }
+        text: { type: string }
+
+    RiskAssessment:
+      type: object
+      required: [assessment_id, order_id, shipment_id, causes, unknown_causes, primary_cause, risk_level, p_late, p_late_basis, rupees_at_risk_inr, recommended_actions, explanation, rules_version, created_at]
+      properties:
+        assessment_id: { type: string }
+        order_id: { type: string }
+        shipment_id: { type: [string, 'null'] }
+        scope: { type: string, const: pre_shipment }
+        causes:
+          type: array
+          items: { $ref: '#/components/schemas/Cause' }
+        unknown_causes:
+          type: array
+          items: { $ref: '#/components/schemas/Cause' }
+        primary_cause:
+          oneOf:
+            - $ref: '#/components/schemas/Cause'
+            - type: 'null'
+        risk_level: { $ref: '#/components/schemas/RiskLevel' }
+        p_late: { type: number, minimum: 0, maximum: 1 }
+        p_late_basis: { type: string, enum: [exact, known_causes_only, fallback_max_single] }
+        rupees_at_risk_inr: { type: number, description: 'projected' }
+        recommended_actions:
+          type: array
+          items: { $ref: '#/components/schemas/RecommendedAction' }
+        explanation:
+          type: object
+          required: [text, mode]
+          properties:
+            text: { type: string }
+            mode: { $ref: '#/components/schemas/LlmMode' }
+        rules_version: { type: string }
+        trigger: { type: string, enum: [ingest, fields_updated, client_update, carrier_changed, rules_activated, rerun] }
+        created_at: { type: string, format: date-time }
+
+    OrderRisk:
+      type: object
+      required: [level, p_late, rupees_at_risk_inr, causes, unknown_causes, rules_version]
+      properties:
+        level: { $ref: '#/components/schemas/RiskLevel' }
+        p_late: { type: number, description: 'max over shipments' }
+        rupees_at_risk_inr: { type: number, description: 'sum over shipments; projected' }
+        causes:
+          type: array
+          items: { $ref: '#/components/schemas/Cause' }
+        unknown_causes:
+          type: array
+          items: { $ref: '#/components/schemas/Cause' }
+        rules_version: { type: string }
+        assessed_at: { type: string, format: date-time }
+
+    PipelineStep:
+      type: object
+      required: [step, status]
+      properties:
+        step:
+          type: string
+          enum: [intake, address_validation, warehouse_ranking, inventory_check, carrier_suggestion, risk_scoring, explanation, fix_request_draft, notification_draft]
+        status: { type: string, enum: [ok, skipped, degraded, failed] }
+        ms: { type: integer }
+        note: { type: [string, 'null'] }
+
+    FixRequest:
+      type: object
+      required: [fix_request_id, order_id, missing_fields, draft, status, created_at, due_at]
+      properties:
+        fix_request_id: { type: string }
+        order_id: { type: string }
+        missing_fields:
+          type: array
+          items: { $ref: '#/components/schemas/MissingFieldPath' }
+        draft:
+          type: object
+          required: [subject, body]
+          properties:
+            subject: { type: string }
+            body: { type: string }
+        status: { $ref: '#/components/schemas/FixRequestStatus' }
+        created_at: { type: string, format: date-time }
+        due_at: { type: string, format: date-time }
+        sent_at: { type: [string, 'null'], format: date-time }
+        sent_by:
+          oneOf:
+            - $ref: '#/components/schemas/Actor'
+            - type: 'null'
+        sent_reason: { type: [string, 'null'], enum: [manual, timeout, null] }
+        update_link: { type: [string, 'null'], description: 'PUBLIC_WEB_URL/update/<token>; present once sent' }
+
+    Notification:
+      type: object
+      required: [notification_id, order_id, kind, draft, status, mode, stale, created_at]
+      properties:
+        notification_id: { type: string }
+        order_id: { type: string }
+        client_name: { type: string }
+        kind: { type: string, const: delay }
+        draft:
+          type: object
+          required: [subject, body]
+          properties:
+            subject: { type: string }
+            body: { type: string }
+        facts:
+          type: object
+          properties:
+            causes:
+              type: array
+              items: { $ref: '#/components/schemas/Cause' }
+            promised_date: { type: [string, 'null'], format: date }
+            eta_date: { type: [string, 'null'], format: date }
+            risk_level: { $ref: '#/components/schemas/RiskLevel' }
+        mode: { $ref: '#/components/schemas/LlmMode' }
+        status: { $ref: '#/components/schemas/NotificationStatus' }
+        stale: { type: boolean }
+        simulated: { type: boolean, const: true }
+        created_by: { $ref: '#/components/schemas/Actor' }
+        created_at: { type: string, format: date-time }
+        approved_by:
+          oneOf:
+            - $ref: '#/components/schemas/Actor'
+            - type: 'null'
+        approved_at: { type: [string, 'null'], format: date-time }
+        sent_at: { type: [string, 'null'], format: date-time }
+        rejected_by:
+          oneOf:
+            - $ref: '#/components/schemas/Actor'
+            - type: 'null'
+        reject_reason: { type: [string, 'null'] }
+
+    OrderSummary:
+      type: object
+      required: [order_id, client_id, client_name, channel, received_at, pick_list_date, status, demo_batch, missing_fields]
+      properties:
+        order_id: { type: string }
+        client_id: { type: string }
+        client_name: { type: string }
+        channel: { $ref: '#/components/schemas/Channel' }
+        received_at: { type: string, format: date-time }
+        pick_list_date: { type: string, format: date }
+        promised_date: { type: [string, 'null'], format: date }
+        status: { $ref: '#/components/schemas/OrderStatus' }
+        demo_batch: { type: boolean }
+        destination_city: { type: [string, 'null'] }
+        risk:
+          oneOf:
+            - $ref: '#/components/schemas/OrderRisk'
+            - type: 'null'
+        missing_fields:
+          type: array
+          items: { $ref: '#/components/schemas/MissingFieldPath' }
+        fix_request:
+          oneOf:
+            - type: object
+              required: [status, due_at]
+              properties:
+                status: { $ref: '#/components/schemas/FixRequestStatus' }
+                due_at: { type: string, format: date-time }
+                sent_at: { type: [string, 'null'], format: date-time }
+            - type: 'null'
+        pending_notification: { type: boolean }
+
+    Order:
+      type: object
+      required: [order_id, client, channel, received_at, pick_list_date, status, version, demo_batch, destination, address_status, address_reasons, line_items, missing_fields, field_provenance, warehouse_ranking, allocation, shipments, pipeline]
+      properties:
+        order_id: { type: string }
+        client: { $ref: '#/components/schemas/ClientRef' }
+        channel: { $ref: '#/components/schemas/Channel' }
+        external_ref: { type: [string, 'null'] }
+        parsed_email_id: { type: [string, 'null'] }
+        demo_batch: { type: boolean }
+        received_at: { type: string, format: date-time }
+        pick_list_date: { type: string, format: date }
+        promised_date: { type: [string, 'null'], format: date }
+        eta_date: { type: [string, 'null'], format: date }
+        commitment_type: { type: [string, 'null'], enum: [same_day, next_day, standard, null] }
+        destination:
+          allOf:
+            - $ref: '#/components/schemas/Destination'
+            - type: object
+              properties:
+                region: { type: [string, 'null'], enum: [North, South, East, West, null] }
+        address_status: { type: string, enum: [complete, incomplete] }
+        address_reasons:
+          type: array
+          items: { $ref: '#/components/schemas/AddressReason' }
+        line_items:
+          type: array
+          items:
+            type: object
+            required: [line_no, product_text, sku, qty]
+            properties:
+              line_no: { type: integer }
+              product_text: { type: [string, 'null'] }
+              sku: { type: [string, 'null'] }
+              sku_name: { type: [string, 'null'] }
+              qty: { type: [integer, 'null'] }
+        requested_carrier_id: { type: [string, 'null'], enum: [A, B, C, D, E, F, null] }
+        missing_fields:
+          type: array
+          items: { $ref: '#/components/schemas/MissingFieldPath' }
+        field_provenance:
+          type: object
+          additionalProperties: { type: string, enum: [input, llm, rules, staff, client] }
+        warehouse_ranking:
+          type: array
+          items:
+            type: object
+            required: [rank, warehouse_id, km]
+            properties:
+              rank: { type: integer, minimum: 1, maximum: 10 }
+              warehouse_id: { $ref: '#/components/schemas/WarehouseId' }
+              km: { type: integer }
+        allocation:
+          type: object
+          required: [status, synthetic]
+          properties:
+            status: { type: string, enum: [pending, allocated, blocked] }
+            pending_reason: { type: [string, 'null'] }
+            unfulfilled_line_nos:
+              type: array
+              items: { type: integer }
+            nearest_fulfils_all: { type: [boolean, 'null'] }
+            synthetic: { type: boolean, const: true }
+        shipments:
+          type: array
+          items: { $ref: '#/components/schemas/Shipment' }
+        risk:
+          oneOf:
+            - $ref: '#/components/schemas/OrderRisk'
+            - type: 'null'
+        order_assessment:
+          description: Order-level assessment while allocation is pending
+          oneOf:
+            - $ref: '#/components/schemas/RiskAssessment'
+            - type: 'null'
+        status: { $ref: '#/components/schemas/OrderStatus' }
+        version: { type: integer }
+        pipeline:
+          type: array
+          items: { $ref: '#/components/schemas/PipelineStep' }
+        fix_request:
+          oneOf:
+            - $ref: '#/components/schemas/FixRequest'
+            - type: 'null'
+        notifications:
+          type: array
+          items: { $ref: '#/components/schemas/Notification' }
+        created_at: { type: string, format: date-time }
+        updated_at: { type: string, format: date-time }
+
+    OrderEnvelope:
+      type: object
+      required: [data, meta]
+      properties:
+        data: { $ref: '#/components/schemas/Order' }
+        meta: { $ref: '#/components/schemas/Meta' }
+
+    EmailOrderEnvelope:
+      type: object
+      required: [data, meta]
+      properties:
+        data:
+          type: object
+          required: [parsed_email, order]
+          properties:
+            parsed_email: { $ref: '#/components/schemas/ParsedEmail' }
+            order: { $ref: '#/components/schemas/Order' }
+        meta: { $ref: '#/components/schemas/Meta' }
+
+    NotificationEnvelope:
+      type: object
+      required: [data, meta]
+      properties:
+        data: { $ref: '#/components/schemas/Notification' }
+        meta: { $ref: '#/components/schemas/Meta' }
+
+    InventoryCheck:
+      type: object
+      required: [availability, plan, synthetic]
+      properties:
+        availability:
+          type: array
+          items:
+            type: object
+            required: [warehouse_id, rank, lines]
+            properties:
+              warehouse_id: { $ref: '#/components/schemas/WarehouseId' }
+              rank: { type: integer }
+              covers_all: { type: boolean }
+              lines:
+                type: array
+                items:
+                  type: object
+                  required: [sku, requested, available, sufficient]
+                  properties:
+                    sku: { type: string }
+                    requested: { type: integer }
+                    available: { type: integer }
+                    sufficient: { type: boolean }
+        plan:
+          type: object
+          required: [status, shipments, nearest_fulfils_all, unfulfilled_skus]
+          properties:
+            status: { type: string, enum: [allocated, blocked] }
+            nearest_fulfils_all: { type: boolean }
+            shipments:
+              type: array
+              items:
+                type: object
+                required: [warehouse_id, rank, skus]
+                properties:
+                  warehouse_id: { $ref: '#/components/schemas/WarehouseId' }
+                  rank: { type: integer }
+                  skus:
+                    type: array
+                    items: { type: string }
+            unfulfilled_skus:
+              type: array
+              items: { type: string }
+        synthetic: { type: boolean, const: true }
+
+    CauseShare:
+      type: object
+      required: [cause, late_count, share_of_late]
+      properties:
+        cause:
+          type: string
+          enum: [CUTOFF_MISS, INCOMPLETE_ADDRESS, STOCK_OUT, BAD_LANE, ROUTE_DEVIATION, UNEXPLAINED]
+        late_count: { type: integer }
+        share_of_late: { type: number }
+        affected_count: { type: integer, description: 'deliveries where the cause is true (any position)' }
+        cause_alone_late_rate: { type: [number, 'null'] }
+
+    InsightsSummary:
+      type: object
+      required: [period, deliveries, late, late_rate, penalties_inr, penalties_count, redelivery_inr, total_cost_inr, baseline_late_rate, causes]
+      properties:
+        period:
+          type: object
+          required: [from, to]
+          properties:
+            from: { type: string, format: date }
+            to: { type: string, format: date }
+        deliveries: { type: integer }
+        late: { type: integer }
+        late_rate: { type: number }
+        penalties_inr: { type: integer }
+        penalties_count: { type: integer }
+        redelivery_inr: { type: integer }
+        total_cost_inr: { type: integer }
+        baseline_late_rate: { type: number, description: 'cause_combo NONE rate (full scope)' }
+        monthly:
+          type: array
+          items:
+            type: object
+            required: [month, late_rate]
+            properties:
+              month: { type: string, pattern: '^[0-9]{4}-[0-9]{2}$' }
+              late_rate: { type: number }
+        causes:
+          type: array
+          items: { $ref: '#/components/schemas/CauseShare' }
+
+    CarrierRegionHeatmap:
+      type: object
+      required: [definition, cells]
+      properties:
+        definition: { type: string }
+        cells:
+          type: array
+          minItems: 24
+          maxItems: 24
+          items:
+            type: object
+            required: [carrier_id, region, clean_n, clean_late_rate, bad_lane]
+            properties:
+              carrier_id: { $ref: '#/components/schemas/CarrierId' }
+              region: { $ref: '#/components/schemas/Region' }
+              clean_n: { type: integer }
+              clean_late_rate: { type: number }
+              bad_lane: { type: boolean }
+
+    ClientAtRisk:
+      type: object
+      required: [client_id, client_name, account_tier, annual_revenue_inr, sla_penalty_clause, deliveries, late_rate, channel_mix, incomplete_address_rate, complaints, penalties_inr, causes]
+      properties:
+        client_id: { type: string }
+        client_name: { type: string }
+        account_tier: { type: string }
+        annual_revenue_inr: { type: integer }
+        sla_penalty_clause: { type: boolean }
+        deliveries: { type: integer }
+        late_rate: { type: number }
+        channel_mix:
+          type: object
+          required: [Email, API, EDI]
+          properties:
+            Email: { type: number }
+            API: { type: number }
+            EDI: { type: number }
+        incomplete_address_rate: { type: number }
+        complaints: { type: integer }
+        penalties_inr: { type: integer }
+        open_orders_at_risk: { type: integer, description: 'live orders MEDIUM/HIGH for this client' }
+        causes:
+          type: array
+          items: { $ref: '#/components/schemas/CauseShare' }
+
+    TodayInsights:
+      type: object
+      required: [today, orders, by_risk, rupees_at_risk_inr, needs_review, pending_approvals, fix_requests_due_before_cutoff, demo_batch]
+      properties:
+        today: { type: string, format: date }
+        orders: { type: integer }
+        by_risk:
+          type: object
+          required: [LOW, MEDIUM, HIGH]
+          properties:
+            LOW: { type: integer }
+            MEDIUM: { type: integer }
+            HIGH: { type: integer }
+        by_cause:
+          type: array
+          items:
+            type: object
+            required: [cause, orders]
+            properties:
+              cause: { $ref: '#/components/schemas/Cause' }
+              orders: { type: integer }
+        rupees_at_risk_inr: { type: number, description: 'projected' }
+        needs_review: { type: integer }
+        pending_approvals: { type: integer }
+        fix_requests_due_before_cutoff: { type: integer }
+        demo_batch:
+          type: object
+          required: [present, count]
+          properties:
+            present: { type: boolean }
+            count: { type: integer }
+
+    IntegrityItem:
+      type: object
+      required: [id, kind, title, measured, spec_claim, stakeholder_question]
+      properties:
+        id: { type: string, description: 'C1–C3, N1–N4, DQ-1..DQ-5' }
+        kind: { type: string, enum: [spec_correction, data_anomaly, data_quality] }
+        title: { type: string }
+        measured: { type: string }
+        measured_value: { type: [number, 'null'] }
+        spec_claim: { type: [string, 'null'] }
+        stakeholder_question: { type: [string, 'null'] }
+
+    SimulateRequest:
+      type: object
+      additionalProperties: false
+      properties:
+        enforce_cutoff: { type: boolean, default: false }
+        fix_addresses_pct: { type: integer, minimum: 0, maximum: 100, default: 0 }
+        stock_fix_pct: { type: integer, minimum: 0, maximum: 100, default: 0 }
+        block_bad_lanes: { type: boolean, default: false }
+        fix_route_deviation: { type: boolean, default: false }
+
+    SimulateResult:
+      type: object
+      required: [baseline_late_rate, projected_late_rate, baseline_late, projected_late, late_avoided, projected_cost_avoided_inr, method, projected]
+      properties:
+        baseline_late_rate: { type: number }
+        projected_late_rate: { type: number }
+        baseline_late: { type: integer }
+        projected_late: { type: integer }
+        late_avoided: { type: integer }
+        projected_cost_avoided_inr: { type: integer }
+        routing_only_ceiling_share: { type: number, description: 'share of late attributable to ROUTE_DEVIATION' }
+        method: { type: string }
+        projected: { type: boolean, const: true }
+
+    RulesConfigInput:
+      type: object
+      additionalProperties: false
+      required: [version, notes, cutoff_hour, bad_lanes, route_deviation_threshold, attribution_order, risk_high_causes, risk_high_min_causes, commitment_offset_days, penalty_inr, redelivery_cost_inr, p_late_min_n, fix_request_timeout_min, fix_request_daily_deadline, update_token_ttl_hours, transit_km_per_day, local_km_threshold, llm_carrier_max_cost_ratio, max_shipments_per_order]
+      properties:
+        version: { type: string, pattern: '^v[0-9]{1,4}$' }
+        notes: { type: string, maxLength: 500 }
+        cutoff_hour: { type: integer, minimum: 0, maximum: 23 }
+        bad_lanes:
+          type: array
+          maxItems: 24
+          items:
+            type: object
+            additionalProperties: false
+            required: [carrier_id, region]
+            properties:
+              carrier_id: { $ref: '#/components/schemas/CarrierId' }
+              region: { $ref: '#/components/schemas/Region' }
+        route_deviation_threshold: { type: number, exclusiveMinimum: 1 }
+        attribution_order:
+          type: array
+          minItems: 5
+          maxItems: 5
+          uniqueItems: true
+          items: { $ref: '#/components/schemas/Cause' }
+        risk_high_causes:
+          type: array
+          uniqueItems: true
+          items: { $ref: '#/components/schemas/Cause' }
+        risk_high_min_causes: { type: integer, minimum: 1, maximum: 5 }
+        commitment_offset_days:
+          type: object
+          additionalProperties: false
+          required: [same_day, next_day, standard]
+          properties:
+            same_day: { type: integer, minimum: 0, maximum: 10 }
+            next_day: { type: integer, minimum: 0, maximum: 10 }
+            standard: { type: integer, minimum: 0, maximum: 15 }
+        penalty_inr: { type: integer, minimum: 0 }
+        redelivery_cost_inr: { type: integer, minimum: 0 }
+        p_late_min_n: { type: integer, minimum: 1 }
+        fix_request_timeout_min: { type: integer, minimum: 1, maximum: 1440 }
+        fix_request_daily_deadline: { type: string, pattern: '^[0-2][0-9]:[0-5][0-9]$' }
+        update_token_ttl_hours: { type: integer, minimum: 1, maximum: 168 }
+        transit_km_per_day: { type: integer, minimum: 100 }
+        local_km_threshold: { type: integer, minimum: 0 }
+        llm_carrier_max_cost_ratio: { type: number, minimum: 1, maximum: 3 }
+        max_shipments_per_order: { type: integer, minimum: 1, maximum: 10 }
+
+    RulesConfig:
+      allOf:
+        - $ref: '#/components/schemas/RulesConfigInput'
+        - type: object
+          required: [active, created_at]
+          properties:
+            active: { type: boolean }
+            created_at: { type: string, format: date-time }
+            created_by: { $ref: '#/components/schemas/Actor' }
+            activated_at: { type: [string, 'null'], format: date-time }
+            recompute_status: { type: string, enum: [idle, running, done, failed] }
+
+    AuditEntry:
+      type: object
+      required: [ts, actor, action, entity]
+      properties:
+        ts: { type: string, format: date-time }
+        actor: { $ref: '#/components/schemas/Actor' }
+        action: { type: string }
+        entity:
+          type: object
+          required: [type, id]
+          properties:
+            type: { type: string }
+            id: { type: string }
+        before: {}
+        after: {}
+        reason: { type: [string, 'null'] }
+        meta:
+          type: object
+          properties:
+            request_id: { type: string }
+            due_at: { type: string, format: date-time }
+            processed_at: { type: string, format: date-time }

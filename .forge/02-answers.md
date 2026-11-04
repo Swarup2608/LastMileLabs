@@ -66,3 +66,8 @@ Round-2 assumptions in `02-questions.md` (timer checks on a free host, and the 0
 **Missing data:** CS agent fills it in from the order screen, **or** at 30 min / 07:30 (Round 1 Q3b) the system sends (simulated) an email to the client containing a **secure update link**: a public page `/update/:token` showing only that order's missing fields. The token is signed, single-order, expires in 72 h and is revoked once used.
 
 **Client reply (Q12):** auto-matched. The update-link submission is bound to the order by its token. Inbound email replies (simulated inbox endpoint) are matched by the order reference in the subject. Either path re-parses only the missing fields → re-validate → re-score, with an audit entry `actor: client`.
+
+# Blueprint approval (user, 2026-11-04)
+- Blueprint (21 features, 12 screens): **Approve**.
+- Test 8: **Restated test** (AT-08 / D-19 as written in BLUEPRINT.md).
+- Demo-batch auto-send skip: **Keep the skip**.
