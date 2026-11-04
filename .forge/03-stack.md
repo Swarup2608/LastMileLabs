@@ -7,7 +7,67 @@
 > **No user-specified tool is replaced.** Next.js, Express (TypeScript), MongoDB Atlas (Docker `mongo:7.0` locally), Azure OpenAI and free hosting are all kept.
 > Two SPEC §8 items change because the user chose free hosting (A Q8). Both are already accepted deviations and are listed under Risks R1/R2:
 > data leaves Azure at the hosting layer, and secrets live in host env vars rather than Key Vault.
-> Not adopted from the CLAUDE.md defaults: Postgres/Prisma (overridden by NOTES Decision 1), and GSAP / React Three Fiber (no requirement needs 3D or timeline animation).
+> Not adopted from the CLAUDE.md defaults: Postgres/Prisma (overridden by NOTES Decision 1) and GSAP. React Three Fiber **is** adopted, per the change log below.
+
+## Change log 2026-11-04: user-specified stack update (supersedes any conflicting row below)
+User: "next, tailwind, typescript, react icons, three js animation, react hot toast, backend node express typescript redis etc...". All of these are client-specified and validated; nothing is replaced. Versions were checked on npm on 2026-11-04.
+
+**Frontend**
+- **Icons:** `react-icons` 5.7.0 replaces lucide-react. shadcn/ui is kept: after each `shadcn add`, rewrite its `lucide-react` imports to `react-icons/lu` (same glyphs). ESLint `no-restricted-imports` bans `lucide-react`.
+- **Toasts:** `react-hot-toast` 2.6.1 (no sonner, no shadcn toast). One `<Toaster position="bottom-right">` in the root layout. Errors stay until dismissed; success toasts last 4 s.
+- **3D:** `three` 0.187.0 + `@react-three/fiber` 9.8.2 + `@react-three/drei` 10.7.9, with `@types/three` 0.187.0 as a dev dependency. Peers: R3F needs `react >=19 <19.4`, so **pin React 19.3.1**.
+  - Use: landing hero and light accents only, never the dense ops screens.
+  - Loading: a `'use client'` wrapper calls `next/dynamic(() => import('./hero-scene'), { ssr: false })`, where the scene is a default export.
+  - Fallback: a static image (`apps/web/public/hero-fallback.webp`) is shown on the server and while loading. It stays if the user prefers reduced motion, if WebGL is unavailable, or if `hardwareConcurrency <= 2`.
+  - The canvas is `aria-hidden`, pauses when off-screen, and caps device pixel ratio at `[1, 1.5]`.
+  - Budget: 0 KB of 3D in any route's first-load JS. The lazy 3D chunk is ≤ 220 KB gzip; use named drei imports only, no post-processing, no HDRI.
+- **Unchanged:** Motion 14.9.0 (state transitions), Next 16.4.5, Tailwind 4.3.4, TS 5.9.3.
+
+**Backend: Redis** (Mongo remains the system of record; everything in Redis can be rebuilt or lost safely)
+- Client: `ioredis` 5.11.1, not 6.x, whose RESP3 default is untested with BullMQ. Settings: `maxRetriesPerRequest: null`, `enableOfflineQueue: false`.
+- Queue: `bullmq` 6.6.0. Rate-limit store: `rate-limit-redis` 6.0.2, wrapped in a failover to `MemoryStore`.
+- What Redis owns:
+  - **LLM cache L1:** key `lml:llm:<sha256>`, 24 h TTL, sitting in front of Mongo `llm_cache`.
+  - **Insights cache L1:** key `lml:ins:<rules_version>:<key>`, 1 h TTL, sitting in front of Mongo `insights_cache`.
+  - **Rate-limit counters,** including the login limits.
+  - **BullMQ delayed jobs for fix-request timers:** `jobId = fix_request _id`, `delay = due_at − now`. The worker uses the same atomic `findOneAndUpdate` claim as the sweep, so a fix request can never be sent twice.
+- Not in Redis: **session revocation stays in Mongo**, because a Redis miss on a free tier that can lose data doesn't prove a session wasn't revoked.
+- Safety net: the sweep (on each request, every 60 s, and on the 5-min tick) stays. At boot, future-dated drafts are re-queued, and `jobId` dedupes them.
+- Host: **Render Key Value Free** (Singapore, internal URL, `maxmemory-policy noeviction`). It doesn't charge per command, so BullMQ's idle polling is free.
+  - Upstash Free was rejected: its 500K commands/month would run out under BullMQ polling.
+  - Redis Cloud Free was rejected: 30 MB and 100 ops/s.
+- Local and CI: a `redis:7` service in `docker-compose.yml` on port 6379.
+- **Degraded mode** (`REDIS_URL` blank, or the breaker opens after 3 failures for 30 s):
+  - caches read straight from Mongo
+  - rate limits use in-memory counters
+  - timers run on the sweep only
+  - `/api/health` reports `redis: degraded`
+  - nothing fails for the user, and a test kills Redis partway through to prove it
+
+**Auth (from BLUEPRINT §11 / D-23):**
+- `bcryptjs` 3.0.3 (cost 12), with sessions as a `jose` 6.2.15 HS256 JWT in an httpOnly cookie.
+- Next.js rewrites `/api/:path*` → `${API_ORIGIN}/api/:path*`, which keeps the session cookie on the same site.
+
+**Env:**
+- Added: `REDIS_URL` (blank = off), `REDIS_KEY_PREFIX=lml:`, `QUEUE_ENABLED=true`, `LLM_CACHE_REDIS_TTL_S=86400`, `API_ORIGIN`, `SESSION_SECRET`, `INTAKE_API_TOKEN`, `SEED_PASSWORD_VIEWER|CS_AGENT|ADMIN`.
+- Removed: `TOKEN_*`.
+
+**Repo additions:** `apps/api/src/redis/` (client, breaker, failover-store), `apps/api/src/jobs/queue.ts`, `apps/web/components/three/`.
+
+**New risks**
+- **R12:** R3F caps React below 19.4. Pin React 19.3.1, and add a Playwright smoke test that the landing canvas mounts.
+- **R13:** BLUEPRINT §10 has been amended to allow 3D on the landing page.
+- **R14:** Render KV Free has no persistence and allows one instance per workspace. Whether it uses the 750 free hours is unconfirmed. Everything in it can be rebuilt, and the sweep is the safety net.
+- **R15:** with `noeviction`, a full Redis rejects writes. Every key has a TTL, cache write errors are ignored, and a failed `queue.add` falls back to the sweep.
+- **R16:** Vercel's 120 s rewrite timeout against a ~60 s cold start plus the worst LLM case. Warm up before the pitch, and rely on the breaker.
+
+Sources:
+- npm registry `latest` for each package above
+- [Render Key Value](https://render.com/docs/key-value) · [Render free tier](https://render.com/docs/free)
+- [Upstash BullMQ](https://upstash.com/docs/redis/integrations/bullmq)
+- [ioredis v6.0.0](https://github.com/redis/ioredis/releases/tag/v6.0.0)
+- [Next.js lazy loading](https://nextjs.org/docs/app/guides/lazy-loading)
+- [Vercel limits](https://vercel.com/docs/limits)
 
 ## Mode: VALIDATED
 The stack comes from the input (SPEC §0, NOTES Decisions). Layers the input left open were filled in, and each one cites the requirement it serves.

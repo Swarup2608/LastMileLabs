@@ -269,8 +269,8 @@ All thresholds come from the active `rules_config` (SCHEMA `rules_config`, v1 va
 - **Audience**: CS/ops leads working fast before 08:00; leadership in a 20-minute pitch.
 - **Mood**: an evidence-first control room: dense, legible, calm under pressure. Numbers lead and decoration follows.
 - **Adjectives**: precise, calm, accountable.
-- **Motion intensity**: low. Only state transitions (risk badge change, approve → sent, dashboard counter update after the demo action), ≤ 200 ms, no looping animation.
-- **Must avoid**: all-red alarm styling; 3D or gradients; chart smoothing on the heatmap; unlabelled projections; lorem ipsum or placeholder images; colour-only meaning; hiding "synthetic" / "demo" / "LLM degraded" labels.
+- **Motion intensity**: low. Only state transitions (risk badge change, approve → sent, dashboard counter update after the demo action), ≤ 200 ms, no looping animation on ops screens. **Exception (user, 2026-11-04):** the S-13 landing hero (and light accents on S-14) may use a Three.js animation, which pauses off-screen and respects reduced motion (03-stack.md change log).
+- **Must avoid**: all-red alarm styling; 3D or gradients on ops screens; chart smoothing on the heatmap; unlabelled projections; lorem ipsum or placeholder images; colour-only meaning; hiding "synthetic" / "demo" / "LLM degraded" labels.
 
 ## 11. Stack & architecture
 → `03-stack.md` (decision table, architecture diagram, repo layout, conventions, risks R1–R11). **Auth addendum (D-23), supersedes STACK "Auth (staff)" and R8**: add `bcryptjs` (pure JS, no native build on Render; version to be verified and pinned by the stack check) and reuse `jose` for sessions; env vars `SESSION_SECRET`, `INTAKE_API_TOKEN`, `SEED_PASSWORD_VIEWER`, `SEED_PASSWORD_CS_AGENT`, `SEED_PASSWORD_ADMIN` replace `TOKEN_VIEWER`/`TOKEN_CS_AGENT`/`TOKEN_ADMIN`; `SESSION_SECRET` is set on both Render and Vercel; Next.js rewrite `/api/:path*` → `API_ORIGIN`.
