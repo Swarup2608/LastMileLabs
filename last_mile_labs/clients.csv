@@ -1,0 +1,281 @@
+client_id,client_name,city,region,primary_order_channel,account_tier,sla_penalty_clause,annual_revenue_inr,account_status
+C001,Kesari Textiles Pvt Ltd,Bhubaneswar,East,Email,Tier 2,N,37910000,active
+C002,Megh Retail & Co,Kolkata,East,API,Tier 3,Y,16235000,active
+C003,Hira Stationers Ltd,Delhi,North,Email,Tier 1,Y,94350000,active
+C004,Indus Home Essentials Pvt Ltd,Mumbai,West,EDI,Tier 3,N,2890000,active
+C005,Vasant Mart & Co,Gurugram,North,API,Tier 2,N,30175000,active
+C006,Navya Agro Products Pvt Ltd,Bhubaneswar,East,EDI,Tier 3,N,18445000,active
+C007,Surya Industries Ltd,Mumbai,West,EDI,Tier 3,N,19295000,active
+C008,Tarang Wellness Pvt Ltd,Hyderabad,South,API,Tier 3,N,7565000,active
+C009,Indus Furnishings & Co,Hyderabad,South,EDI,Tier 3,N,4590000,active
+C010,Sagar Stationers Pvt Ltd,Gurugram,North,API,Tier 3,N,13260000,active
+C011,Chandan Industries Pvt Ltd,Delhi,North,API,Tier 2,N,63070000,active
+C012,Pushpa Organics & Co,Gurugram,North,API,Tier 2,N,54910000,active
+C013,Vasant Textiles & Co,Surat,West,API,Tier 3,N,11560000,active
+C014,Indus Furnishings LLP,Mumbai,West,Email,Tier 3,N,16830000,active
+C015,Deccan Agro Products Pvt Ltd,Delhi,North,API,Tier 2,N,22695000,active
+C016,Surya Auto Parts & Co,Bengaluru,South,Email,Tier 3,N,17255000,active
+C017,Panna Exports Pvt Ltd,Bengaluru,South,EDI,Tier 3,N,15980000,active
+C018,Akash FMCG Pvt Ltd,Gurugram,North,Email,Tier 3,N,17850000,active
+C019,Annapurna Mart Pvt Ltd,Delhi,North,API,Tier 2,N,27370000,active
+C020,Shakti Appliances LLP,Gurugram,North,EDI,Tier 1,N,165240000,active
+C021,Annapurna Distributors Pvt Ltd,Kolkata,East,EDI,Tier 2,N,31875000,active
+C022,Malabar Textiles Pvt Ltd,Gurugram,North,API,Tier 2,Y,78200000,threatening_to_leave
+C023,Surya Distributors LLP,Kolkata,East,EDI,Tier 2,N,25415000,active
+C024,Chandan Appliances Pvt Ltd,Mumbai,West,API,Tier 3,Y,19975000,active
+C025,Kashi Industries Pvt Ltd,Bhubaneswar,East,API,Tier 2,Y,66810000,active
+C026,Ashoka Spices & Co,Gurugram,North,API,Tier 2,N,26945000,active
+C027,Sindhu Pharma Pvt Ltd,Delhi,North,EDI,Tier 2,N,24735000,active
+C028,Kamal Hardware & Co,Gurugram,North,EDI,Tier 2,N,64685000,active
+C029,Shakti Hardware LLP,Kolkata,East,Email,Tier 3,N,19380000,active
+C030,Panna Stationers Pvt Ltd,Hyderabad,South,API,Tier 3,Y,9180000,active
+C031,Kesari Hardware & Co,Kolkata,East,API,Tier 3,Y,9180000,active
+C032,Mayur Spices LLP,Mumbai,West,Email,Tier 2,Y,22440000,active
+C033,Godavari Traders Pvt Ltd,Hyderabad,South,API,Tier 1,N,140250000,threatening_to_leave
+C034,Surya Auto Parts LLP,Surat,West,API,Tier 2,Y,21760000,active
+C035,Akash Foods & Co,Bhubaneswar,East,Email,Tier 3,N,15810000,active
+C036,Saffron Stationers Pvt Ltd,Delhi,North,EDI,Tier 3,N,10880000,active
+C037,Hira Hardware & Co,Bengaluru,South,API,Tier 3,Y,10795000,active
+C038,Gulmohar Appliances Pvt Ltd,Hyderabad,South,EDI,Tier 2,N,21590000,active
+C039,Moti FMCG Pvt Ltd,Bhubaneswar,East,API,Tier 2,Y,40290000,active
+C040,Gulmohar Foods Ltd,Delhi,North,API,Tier 3,N,14365000,active
+C041,Konkan Foods Pvt Ltd,Chennai,South,Email,Tier 3,N,17425000,active
+C042,Kesari Furnishings Pvt Ltd,Gurugram,North,Email,Tier 2,N,73695000,active
+C043,Tulsi Exports LLP,Bhubaneswar,East,EDI,Tier 2,N,41820000,active
+C044,Hira Textiles Pvt Ltd,Hyderabad,South,API,Tier 2,N,23290000,active
+C045,Kashi Cosmetics Ltd,Kolkata,East,Email,Tier 3,N,12580000,active
+C046,Godavari FMCG Pvt Ltd,Mumbai,West,EDI,Tier 2,Y,22525000,active
+C047,Moti Appliances Pvt Ltd,Kolkata,East,API,Tier 2,N,46070000,active
+C048,Ashoka Organics Pvt Ltd,Gurugram,North,API,Tier 1,N,118150000,active
+C049,Suvarna Enterprises & Co,Gurugram,North,EDI,Tier 1,Y,181050000,threatening_to_leave
+C050,Banyan Organics Pvt Ltd,Surat,West,EDI,Tier 3,Y,10030000,active
+C051,Ruchi Textiles & Co,Delhi,North,Email,Tier 3,N,19125000,active
+C052,Vindhya Mart & Co,Kolkata,East,EDI,Tier 2,Y,23715000,active
+C053,Godavari Furnishings Pvt Ltd,Bengaluru,South,API,Tier 3,N,20910000,active
+C054,Pushpa Industries Pvt Ltd,Surat,West,Email,Tier 2,N,27540000,active
+C055,Navya Appliances Pvt Ltd,Kolkata,East,Email,Tier 2,Y,66300000,threatening_to_leave
+C056,Surya Wellness Pvt Ltd,Hyderabad,South,API,Tier 3,Y,5865000,active
+C057,Narmada Foods Pvt Ltd,Kolkata,East,EDI,Tier 2,N,37570000,active
+C058,Neem Exports LLP,Gurugram,North,Email,Tier 3,N,13600000,active
+C059,Prakash Appliances Pvt Ltd,Chennai,South,Email,Tier 3,Y,17000000,active
+C060,Tarang Agro Products Pvt Ltd,Gurugram,North,API,Tier 2,Y,21420000,active
+C061,Pushpa Textiles & Co,Bhubaneswar,East,Email,Tier 2,N,27030000,active
+C062,Jharna Stationers Ltd,Bhubaneswar,East,EDI,Tier 2,N,26605000,active
+C063,Deccan Textiles Pvt Ltd,Hyderabad,South,API,Tier 3,N,6375000,active
+C064,Kesari Spices LLP,Gurugram,North,Email,Tier 3,N,7055000,active
+C065,Tarang Spices & Co,Gurugram,North,API,Tier 3,Y,18275000,active
+C066,Jharna FMCG Pvt Ltd,Bhubaneswar,East,Email,Tier 3,N,18275000,active
+C067,Pushpa Traders LLP,Kochi,South,API,Tier 3,N,7650000,active
+C068,Utsav Apparel Ltd,Bhubaneswar,East,EDI,Tier 2,Y,24225000,active
+C069,Aravalli FMCG Pvt Ltd,Bhubaneswar,East,EDI,Tier 2,N,23120000,active
+C070,Kesari FMCG Pvt Ltd,Gurugram,North,API,Tier 3,N,17255000,active
+C071,Suvarna Electronics Pvt Ltd,Bhubaneswar,East,EDI,Tier 2,N,39865000,active
+C072,Aravalli Stationers Pvt Ltd,Surat,West,API,Tier 2,N,49980000,active
+C073,Kaveri Auto Parts Pvt Ltd,Delhi,North,API,Tier 3,Y,9265000,active
+C074,Tulsi Stationers Pvt Ltd,Surat,West,EDI,Tier 2,N,47430000,active
+C075,Neem Industries Pvt Ltd,Hyderabad,South,API,Tier 3,N,15555000,active
+C076,Tulsi FMCG Pvt Ltd,Delhi,North,Email,Tier 2,Y,22355000,active
+C077,Megh Agro Products Pvt Ltd,Kolkata,East,EDI,Tier 1,Y,153000000,threatening_to_leave
+C078,Banyan Spices Pvt Ltd,Kolkata,East,Email,Tier 1,N,108545000,active
+C079,Ruchi Enterprises Pvt Ltd,Gurugram,North,API,Tier 2,N,64515000,active
+C080,Kirti Distributors Pvt Ltd,Mumbai,West,EDI,Tier 2,N,26775000,active
+C081,Dhara Cosmetics Pvt Ltd,Delhi,North,API,Tier 2,N,47175000,active
+C082,Kesari Spices & Co,Chennai,South,API,Tier 3,N,15555000,active
+C083,Moti Traders Pvt Ltd,Kochi,South,EDI,Tier 2,N,39015000,active
+C084,Kamal Home Essentials & Co,Kolkata,East,API,Tier 2,N,31450000,active
+C085,Dhara Distributors Pvt Ltd,Bengaluru,South,EDI,Tier 2,N,45050000,active
+C086,Nilgiri Pharma Ltd,Kolkata,East,API,Tier 3,N,9690000,active
+C087,Godavari Retail Pvt Ltd,Bhubaneswar,East,EDI,Tier 2,N,33065000,active
+C088,Panna Traders & Co,Delhi,North,API,Tier 2,N,43860000,active
+C089,Ganga Textiles Pvt Ltd,Surat,West,EDI,Tier 3,Y,15555000,active
+C090,Sapna Stationers LLP,Delhi,North,API,Tier 3,N,15300000,active
+C091,Surya Cosmetics LLP,Mumbai,West,EDI,Tier 2,Y,45220000,active
+C092,Godavari Mart Pvt Ltd,Kolkata,East,Email,Tier 2,N,60010000,active
+C093,Utsav Mart Ltd,Mumbai,West,API,Tier 3,N,12325000,active
+C094,Navya Exports Pvt Ltd,Kolkata,East,Email,Tier 3,N,10370000,active
+C095,Kashi Pharma & Co,Kolkata,East,Email,Tier 3,N,19210000,active
+C096,Aravalli Traders Pvt Ltd,Kochi,South,API,Tier 3,N,20570000,active
+C097,Ashoka Foods Pvt Ltd,Gurugram,North,API,Tier 2,N,21930000,active
+C098,Kamal Industries & Co,Bhubaneswar,East,EDI,Tier 3,N,8330000,active
+C099,Nilgiri Stationers Ltd,Surat,West,API,Tier 1,Y,170000000,threatening_to_leave
+C100,Sahyadri Textiles Pvt Ltd,Delhi,North,EDI,Tier 1,Y,99450000,active
+C101,Jharna FMCG & Co,Gurugram,North,Email,Tier 2,N,38165000,active
+C102,Utsav Wellness Pvt Ltd,Bhubaneswar,East,Email,Tier 3,Y,19550000,active
+C103,Aravalli Pharma LLP,Surat,West,EDI,Tier 2,N,44285000,active
+C104,Panna Retail & Co,Delhi,North,API,Tier 2,N,83385000,active
+C105,Narmada Appliances Pvt Ltd,Hyderabad,South,API,Tier 3,N,20570000,active
+C106,Lakshya Enterprises & Co,Gurugram,North,EDI,Tier 2,N,33575000,active
+C107,Moti Industries LLP,Hyderabad,South,EDI,Tier 3,Y,16830000,active
+C108,Deccan Pharma Pvt Ltd,Kochi,South,EDI,Tier 3,N,15640000,active
+C109,Kesari Hardware Pvt Ltd,Chennai,South,EDI,Tier 3,N,14025000,active
+C110,Sindhu Agro Products Pvt Ltd,Kochi,South,API,Tier 3,N,18105000,active
+C111,Kaveri Foods Ltd,Kochi,South,API,Tier 1,Y,120700000,threatening_to_leave
+C112,Prakash FMCG Pvt Ltd,Delhi,North,API,Tier 3,N,12665000,active
+C113,Sagar Pharma Ltd,Gurugram,North,EDI,Tier 2,Y,46665000,active
+C114,Godavari Electronics & Co,Chennai,South,EDI,Tier 2,N,43265000,active
+C115,Amrit Foods & Co,Delhi,North,EDI,Tier 3,Y,15130000,active
+C116,Utsav Distributors Pvt Ltd,Mumbai,West,Email,Tier 3,N,10965000,active
+C117,Jharna Auto Parts Pvt Ltd,Gurugram,North,EDI,Tier 2,N,45560000,active
+C118,Jharna Cosmetics & Co,Gurugram,North,API,Tier 3,Y,14535000,active
+C119,Konkan Traders & Co,Delhi,North,API,Tier 2,N,83385000,active
+C120,Lakshya Apparel Pvt Ltd,Mumbai,West,EDI,Tier 3,N,16575000,active
+C121,Lakshya Cosmetics Pvt Ltd,Chennai,South,API,Tier 2,Y,28135000,active
+C122,Narmada Enterprises Pvt Ltd,Kolkata,East,API,Tier 3,N,14280000,active
+C123,Amrit Foods Pvt Ltd,Kolkata,East,Email,Tier 3,N,2805000,active
+C124,Malabar Hardware LLP,Chennai,South,Email,Tier 3,Y,4845000,active
+C125,Lakshya Mart & Co,Bhubaneswar,East,Email,Tier 2,N,28985000,active
+C126,Ganga Enterprises LLP,Mumbai,West,EDI,Tier 2,N,32385000,active
+C127,Megh Traders Pvt Ltd,Kolkata,East,API,Tier 2,N,35955000,active
+C128,Navya Textiles Pvt Ltd,Kolkata,East,Email,Tier 2,N,26265000,active
+C129,Prakash Mart & Co,Delhi,North,EDI,Tier 2,N,38250000,active
+C130,Pushpa Home Essentials Pvt Ltd,Bhubaneswar,East,Email,Tier 3,N,19380000,active
+C131,Indus Spices Pvt Ltd,Bengaluru,South,API,Tier 3,N,20570000,active
+C132,Kesari Appliances Pvt Ltd,Bhubaneswar,East,API,Tier 2,N,43180000,active
+C133,Ashoka Home Essentials Ltd,Kolkata,East,API,Tier 3,N,4420000,active
+C134,Pushpa Apparel Pvt Ltd,Surat,West,EDI,Tier 3,N,10625000,active
+C135,Narmada Hardware Pvt Ltd,Kolkata,East,EDI,Tier 3,N,12750000,active
+C136,Godavari Textiles Pvt Ltd,Gurugram,North,Email,Tier 2,N,21335000,active
+C137,Gulmohar Organics LLP,Gurugram,North,API,Tier 3,N,10455000,active
+C138,Panna Apparel & Co,Bhubaneswar,East,API,Tier 3,N,6800000,active
+C139,Nilgiri Hardware LLP,Delhi,North,Email,Tier 2,N,23035000,active
+C140,Deccan Mart Pvt Ltd,Gurugram,North,Email,Tier 3,N,19635000,active
+C141,Hira Cosmetics Pvt Ltd,Gurugram,North,EDI,Tier 3,N,14450000,active
+C142,Lakshya Hardware Pvt Ltd,Mumbai,West,API,Tier 2,N,29325000,active
+C143,Gulmohar Apparel Ltd,Delhi,North,EDI,Tier 3,N,13005000,active
+C144,Banyan Cosmetics Ltd,Mumbai,West,EDI,Tier 3,N,13430000,active
+C145,Ganga Apparel LLP,Kochi,South,EDI,Tier 2,Y,48705000,active
+C146,Suvarna Retail Ltd,Bhubaneswar,East,EDI,Tier 2,N,27795000,active
+C147,Vriksha Traders Ltd,Delhi,North,EDI,Tier 3,N,8415000,active
+C148,Kamal Auto Parts & Co,Mumbai,West,EDI,Tier 2,N,34340000,active
+C149,Konkan Appliances Ltd,Bhubaneswar,East,API,Tier 3,N,7480000,active
+C150,Shakti Appliances & Co,Kolkata,East,Email,Tier 2,N,41905000,active
+C151,Sapna Exports & Co,Mumbai,West,API,Tier 3,N,18445000,active
+C152,Vindhya Auto Parts Pvt Ltd,Surat,West,EDI,Tier 3,N,18700000,active
+C153,Ashoka Apparel Pvt Ltd,Hyderabad,South,API,Tier 3,Y,16745000,active
+C154,Deccan Organics Pvt Ltd,Gurugram,North,Email,Tier 3,N,15215000,active
+C155,Tulsi Industries Pvt Ltd,Mumbai,West,EDI,Tier 2,N,24310000,active
+C156,Konkan Agro Products Pvt Ltd,Mumbai,West,EDI,Tier 2,N,28985000,active
+C157,Prakash Cosmetics Pvt Ltd,Delhi,North,Email,Tier 2,N,32555000,active
+C158,Annapurna Mart LLP,Delhi,North,Email,Tier 3,Y,6800000,active
+C159,Suvarna Appliances Pvt Ltd,Surat,West,EDI,Tier 3,N,12155000,active
+C160,Shubh Mart Pvt Ltd,Kolkata,East,API,Tier 2,N,24565000,active
+C161,Lakshya Apparel & Co,Bhubaneswar,East,EDI,Tier 2,N,22865000,active
+C162,Vindhya Textiles Pvt Ltd,Bengaluru,South,EDI,Tier 2,N,30685000,active
+C163,Chandra FMCG & Co,Kolkata,East,EDI,Tier 3,N,12325000,active
+C164,Kamal Stationers Pvt Ltd,Mumbai,West,EDI,Tier 2,N,22015000,active
+C165,Sagar Agro Products Pvt Ltd,Delhi,North,Email,Tier 2,N,32300000,active
+C166,Kesari Foods Ltd,Kolkata,East,EDI,Tier 2,N,29920000,active
+C167,Narmada Industries & Co,Bengaluru,South,EDI,Tier 3,N,17170000,active
+C168,Sagar Apparel & Co,Bhubaneswar,East,API,Tier 3,N,20825000,active
+C169,Konkan Organics LLP,Hyderabad,South,API,Tier 2,N,60860000,active
+C170,Deccan Home Essentials LLP,Gurugram,North,API,Tier 2,N,36805000,active
+C171,Banyan FMCG Pvt Ltd,Delhi,North,Email,Tier 2,Y,22525000,active
+C172,Mayur Home Essentials & Co,Delhi,North,EDI,Tier 2,N,27965000,active
+C173,Deccan Wellness & Co,Bhubaneswar,East,API,Tier 3,N,16065000,active
+C174,Chandan Apparel Pvt Ltd,Gurugram,North,API,Tier 2,N,43860000,active
+C175,Moti Organics Pvt Ltd,Kolkata,East,Email,Tier 3,N,18615000,active
+C176,Godavari Electronics Pvt Ltd,Surat,West,EDI,Tier 1,N,97155000,active
+C177,Prakash Industries & Co,Kolkata,East,Email,Tier 2,N,41905000,active
+C178,Moti Industries & Co,Mumbai,West,EDI,Tier 2,N,53635000,active
+C179,Chandan Traders Ltd,Kolkata,East,EDI,Tier 3,Y,20060000,active
+C180,Navya Traders LLP,Mumbai,West,EDI,Tier 2,N,25925000,active
+C181,Navya Home Essentials Ltd,Delhi,North,API,Tier 1,Y,97750000,active
+C182,Vindhya FMCG Pvt Ltd,Delhi,North,API,Tier 3,N,16490000,active
+C183,Konkan Industries & Co,Kolkata,East,API,Tier 2,N,66300000,active
+C184,Ruchi Furnishings LLP,Bhubaneswar,East,EDI,Tier 3,N,16065000,active
+C185,Vasant Electronics Ltd,Surat,West,EDI,Tier 3,N,21165000,active
+C186,Pushpa Hardware Ltd,Kolkata,East,API,Tier 3,N,12665000,active
+C187,Shubh Pharma Pvt Ltd,Mumbai,West,API,Tier 3,N,16830000,active
+C188,Chandra Apparel LLP,Mumbai,West,API,Tier 3,Y,13940000,active
+C189,Sagar Wellness Pvt Ltd,Delhi,North,EDI,Tier 3,Y,3485000,active
+C190,Ashoka FMCG LLP,Bengaluru,South,Email,Tier 1,Y,106250000,threatening_to_leave
+C191,Aravalli Home Essentials Pvt Ltd,Bhubaneswar,East,EDI,Tier 3,N,9180000,active
+C192,Panna Organics Pvt Ltd,Mumbai,West,EDI,Tier 3,N,12750000,active
+C193,Deccan Retail Pvt Ltd,Delhi,North,EDI,Tier 2,N,84575000,active
+C194,Megh Pharma Ltd,Bhubaneswar,East,API,Tier 2,N,23375000,active
+C195,Kamal Traders Pvt Ltd,Kolkata,East,API,Tier 3,N,9775000,active
+C196,Ganga Agro Products Pvt Ltd,Mumbai,West,API,Tier 3,N,18615000,active
+C197,Tulsi Auto Parts & Co,Gurugram,North,API,Tier 3,N,19720000,active
+C198,Dhara Industries Pvt Ltd,Gurugram,North,Email,Tier 2,Y,23460000,active
+C199,Vriksha Mart & Co,Bhubaneswar,East,Email,Tier 3,N,9605000,active
+C200,Megh Home Essentials Pvt Ltd,Gurugram,North,EDI,Tier 2,Y,40885000,active
+C201,Kesari Pharma & Co,Mumbai,West,EDI,Tier 3,N,15725000,active
+C202,Kirti Exports LLP,Kolkata,East,Email,Tier 2,N,27115000,active
+C203,Prakash FMCG & Co,Surat,West,EDI,Tier 2,N,24735000,active
+C204,Vriksha Auto Parts Pvt Ltd,Delhi,North,API,Tier 1,N,85255000,active
+C205,Nilgiri Apparel Ltd,Mumbai,West,EDI,Tier 2,N,52360000,active
+C206,Kesari Electronics Pvt Ltd,Delhi,North,EDI,Tier 3,N,5610000,active
+C207,Vasant Industries LLP,Hyderabad,South,EDI,Tier 3,N,5865000,active
+C208,Shakti Spices Pvt Ltd,Chennai,South,EDI,Tier 3,N,10030000,active
+C209,Malabar Apparel Pvt Ltd,Surat,West,Email,Tier 2,N,25755000,active
+C210,Kashi Organics LLP,Delhi,North,Email,Tier 3,N,11730000,active
+C211,Gulmohar Furnishings Pvt Ltd,Mumbai,West,EDI,Tier 2,N,39270000,active
+C212,Banyan Retail Pvt Ltd,Hyderabad,South,EDI,Tier 3,N,5780000,active
+C213,Sindhu Stationers Ltd,Surat,West,API,Tier 2,N,24395000,active
+C214,Banyan Agro Products LLP,Delhi,North,API,Tier 3,Y,9180000,active
+C215,Sapna Enterprises Ltd,Mumbai,West,EDI,Tier 2,N,21505000,active
+C216,Megh Stationers Pvt Ltd,Hyderabad,South,API,Tier 2,N,71315000,active
+C217,Saffron Agro Products Pvt Ltd,Delhi,North,API,Tier 2,N,23800000,active
+C218,Suvarna Wellness Pvt Ltd,Delhi,North,EDI,Tier 2,N,32980000,active
+C219,Sapna Exports Pvt Ltd,Delhi,North,API,Tier 2,Y,46920000,active
+C220,Surya Exports & Co,Gurugram,North,EDI,Tier 3,N,12835000,active
+C221,Shubh Electronics Ltd,Bhubaneswar,East,EDI,Tier 2,N,26945000,active
+C222,Panna Organics & Co,Mumbai,West,Email,Tier 3,N,12495000,active
+C223,Tulsi Home Essentials Ltd,Chennai,South,EDI,Tier 2,N,31875000,active
+C224,Konkan Agro Products & Co,Surat,West,EDI,Tier 2,Y,61710000,active
+C225,Nilgiri Textiles Pvt Ltd,Surat,West,API,Tier 3,N,16320000,active
+C226,Tarang Furnishings Pvt Ltd,Surat,West,EDI,Tier 1,N,171700000,active
+C227,Kaveri Enterprises Ltd,Bhubaneswar,East,Email,Tier 2,N,25670000,active
+C228,Amrit Hardware Pvt Ltd,Surat,West,EDI,Tier 3,N,19550000,active
+C229,Tarang Stationers Pvt Ltd,Kolkata,East,Email,Tier 3,N,7055000,active
+C230,Jharna Stationers Pvt Ltd,Delhi,North,Email,Tier 2,N,31790000,active
+C231,Godavari Mart Ltd,Mumbai,West,API,Tier 2,Y,57035000,active
+C232,Malabar Wellness LLP,Kochi,South,EDI,Tier 3,N,7055000,active
+C233,Aravalli Cosmetics Pvt Ltd,Chennai,South,Email,Tier 3,N,10965000,active
+C234,Nilgiri Mart & Co,Delhi,North,Email,Tier 2,Y,43775000,active
+C235,Ashoka Mart Pvt Ltd,Kolkata,East,API,Tier 3,Y,15385000,active
+C236,Sahyadri Hardware Pvt Ltd,Kolkata,East,API,Tier 3,N,8755000,active
+C237,Gulmohar Enterprises Ltd,Kolkata,East,EDI,Tier 2,N,46835000,active
+C238,Hira FMCG Pvt Ltd,Surat,West,API,Tier 3,N,19465000,active
+C239,Nilgiri Exports Pvt Ltd,Gurugram,North,EDI,Tier 3,N,8245000,active
+C240,Tulsi Enterprises Pvt Ltd,Delhi,North,EDI,Tier 3,N,17170000,active
+C241,Kashi Foods Pvt Ltd,Mumbai,West,EDI,Tier 2,N,50150000,active
+C242,Ganga Exports LLP,Kolkata,East,EDI,Tier 3,N,7395000,active
+C243,Banyan Auto Parts LLP,Kolkata,East,Email,Tier 3,N,16320000,active
+C244,Ashoka Electronics Pvt Ltd,Gurugram,North,API,Tier 3,Y,20060000,active
+C245,Ashoka Auto Parts Ltd,Bhubaneswar,East,EDI,Tier 2,N,22610000,active
+C246,Kashi Organics Pvt Ltd,Mumbai,West,Email,Tier 2,Y,42585000,active
+C247,Tarang Cosmetics & Co,Kolkata,East,API,Tier 3,N,4845000,active
+C248,Ganga Electronics & Co,Delhi,North,Email,Tier 3,N,13940000,active
+C249,Chandra Appliances Ltd,Kolkata,East,API,Tier 3,N,15300000,active
+C250,Dhara Distributors Ltd,Mumbai,West,Email,Tier 2,Y,24735000,active
+C251,Deccan Wellness Pvt Ltd,Delhi,North,API,Tier 3,N,13855000,active
+C252,Malabar Retail Pvt Ltd,Bengaluru,South,EDI,Tier 1,N,93925000,active
+C253,Ganga Enterprises Pvt Ltd,Hyderabad,South,EDI,Tier 3,N,18870000,active
+C254,Prakash Auto Parts Pvt Ltd,Bengaluru,South,EDI,Tier 3,N,8840000,active
+C255,Surya Distributors Pvt Ltd,Delhi,North,EDI,Tier 2,N,52530000,active
+C256,Saffron Agro Products Ltd,Delhi,North,API,Tier 3,N,15470000,active
+C257,Jharna Pharma Pvt Ltd,Bhubaneswar,East,EDI,Tier 2,N,63580000,active
+C258,Megh Distributors Pvt Ltd,Kolkata,East,Email,Tier 3,N,12070000,active
+C259,Narmada Exports Pvt Ltd,Hyderabad,South,Email,Tier 3,Y,8840000,active
+C260,Konkan Exports & Co,Delhi,North,EDI,Tier 2,N,51255000,active
+C261,Ganga Traders LLP,Kolkata,East,API,Tier 2,Y,32810000,active
+C262,Neem Spices LLP,Kolkata,East,Email,Tier 3,N,13770000,active
+C263,Akash Home Essentials Ltd,Gurugram,North,Email,Tier 1,Y,191250000,threatening_to_leave
+C264,Kesari Distributors & Co,Kolkata,East,EDI,Tier 2,N,36040000,active
+C265,Hira Enterprises Pvt Ltd,Delhi,North,EDI,Tier 3,N,16915000,active
+C266,Chandan Cosmetics & Co,Gurugram,North,EDI,Tier 2,N,80325000,active
+C267,Banyan Textiles LLP,Gurugram,North,EDI,Tier 3,N,20570000,active
+C268,Tarang Textiles Pvt Ltd,Surat,West,API,Tier 3,N,20910000,active
+C269,Sagar Organics LLP,Delhi,North,EDI,Tier 3,N,16830000,active
+C270,Neem Exports Pvt Ltd,Kochi,South,API,Tier 3,N,11305000,active
+C271,Annapurna Spices Pvt Ltd,Bhubaneswar,East,Email,Tier 1,Y,94010000,active
+C272,Saffron Apparel Pvt Ltd,Gurugram,North,EDI,Tier 3,N,11305000,active
+C273,Lakshya FMCG Pvt Ltd,Bhubaneswar,East,Email,Tier 3,Y,14535000,active
+C274,Suvarna Apparel & Co,Mumbai,West,Email,Tier 2,N,27880000,active
+C275,Sahyadri Organics Pvt Ltd,Bhubaneswar,East,API,Tier 2,N,29750000,active
+C276,Utsav Traders Pvt Ltd,Mumbai,West,API,Tier 2,N,21335000,active
+C277,Vriksha Pharma Pvt Ltd,Surat,West,Email,Tier 3,N,14365000,active
+C278,Akash Organics Pvt Ltd,Kolkata,East,EDI,Tier 2,N,64855000,active
+C279,Vasant Hardware & Co,Bengaluru,South,API,Tier 3,N,14875000,active
+C280,Saffron FMCG Ltd,Gurugram,North,EDI,Tier 2,Y,22355000,active

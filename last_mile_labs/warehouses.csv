@@ -1,0 +1,11 @@
+warehouse_id,warehouse_name,city,state,region,pick_list_cutoff,carrier_collection_window
+W1,Delhi Hub,Delhi,Delhi,North,08:00,14:00-18:00
+W2,Gurugram Hub,Gurugram,Haryana,North,08:00,14:00-18:00
+W3,Hyderabad Hub,Hyderabad,Telangana,South,08:00,14:00-18:00
+W4,Bengaluru Hub,Bengaluru,Karnataka,South,08:00,14:00-18:00
+W5,Chennai Hub,Chennai,Tamil Nadu,South,08:00,14:00-18:00
+W6,Kochi Hub,Kochi,Kerala,South,08:00,14:00-18:00
+W7,Kolkata Hub,Kolkata,West Bengal,East,08:00,14:00-18:00
+W8,Mumbai Hub,Mumbai,Maharashtra,West,08:00,14:00-18:00
+W9,Surat Hub,Surat,Gujarat,West,08:00,14:00-18:00
+W10,Bhubaneswar Hub,Bhubaneswar,Odisha,East,08:00,14:00-18:00

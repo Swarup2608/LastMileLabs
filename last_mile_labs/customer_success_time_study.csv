@@ -1,0 +1,19 @@
+staff_id,staff_name,week_of,hours_total,hours_on_delivery_complaints,hours_keying_email_orders,hours_on_proactive_client_work
+CS01,Arjun Banerjee,2026-09-14,40,24.6,0.0,13.9
+CS02,Priya Rao,2026-09-14,42,26.9,7.4,5.1
+CS03,Priya Joshi,2026-09-14,38,24.7,0.0,11.6
+CS04,Rohan Joshi,2026-09-14,42,28.7,7.0,4.8
+CS05,Aarav Banerjee,2026-09-14,40,25.6,0.0,11.9
+CS06,Nikhil Iyer,2026-09-14,42,26.8,7.6,4.6
+CS07,Aarav Kulkarni,2026-09-14,40,28.3,0.0,9.4
+CS08,Sneha Banerjee,2026-09-14,38,22.1,0.0,13.5
+CS09,Nikhil Naidu,2026-09-14,38,21.0,0.0,14.8
+CS10,Rahul Menon,2026-09-14,40,24.5,0.0,13.6
+CS11,Pooja Verma,2026-09-14,40,28.2,7.9,1.8
+CS12,Pooja Chatterjee,2026-09-14,38,25.1,0.0,11.7
+CS13,Nikhil Verma,2026-09-14,40,26.8,0.0,12.0
+CS14,Arjun Chatterjee,2026-09-14,40,27.1,0.0,10.5
+CS15,Divya Gupta,2026-09-14,40,26.1,8.1,4.7
+CS16,Rahul Iyer,2026-09-14,40,21.7,0.0,16.8
+CS17,Vikram Das,2026-09-14,40,26.7,6.4,4.0
+CS18,Ananya Naidu,2026-09-14,42,25.9,0.0,14.8

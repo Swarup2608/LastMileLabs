@@ -1,0 +1,7 @@
+carrier_id,carrier_name,has_api,delivery_event_feed,preferred_supplier_agreement,base_rate_inr
+A,Vayuvega Express,Y,API,N,1190.0
+B,Sarathi Couriers,Y,API,N,1147.5
+C,Konark Freightways,Y,API,N,1275.0
+D,Tejpath Transport,N,Portal only,N,977.5
+E,Nandi Road Carriers,N,Batch file,N,1020.0
+F,Pavanputra Logistics,N,Batch file,Y,892.5
