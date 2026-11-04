@@ -11,9 +11,13 @@ info:
     - Success envelope `{ data, meta }`; error envelope `{ error: { code, message, details } }`.
     - JSON fields are snake_case. Timestamps are ISO 8601 UTC; business dates (`pick_list_date`, `promised_date`,
       `eta_date`) are IST calendar dates `YYYY-MM-DD`.
-    - Staff routes require `Authorization: Bearer <role token>` and an `X-Actor-Name` header (1–40 chars,
-      `[A-Za-z0-9 ._-]`) that is recorded in the audit log. `/api/public/*` and `/api/health` are unauthenticated;
-      `/api/internal/tick` uses `X-Tick-Secret`.
+    - Staff (human) routes require the `lml_session` cookie set by `POST /api/auth/login` (HS256 JWT, 8 h; BLUEPRINT
+      §8 R-AUTH). The audit actor is the session user (`user_id`, `email`, `name`, `role`); `X-Actor-Name` is no
+      longer read. Every cookie-authenticated POST/PATCH/PUT/DELETE also needs `X-CSRF-Token` equal to the
+      `lml_csrf` cookie and to the session's `csrf` claim, else 403 CSRF_INVALID.
+    - `Authorization: Bearer <INTAKE_API_TOKEN>` (machine-to-machine) is accepted only on `createOrder`
+      (structured API/EDI intake) and is exempt from CSRF. `/api/public/*`, `/api/health` and `POST /api/auth/login`
+      are unauthenticated; `/api/internal/tick` uses `X-Tick-Secret`.
     - `x-roles` lists the minimum roles allowed (admin inherits cs_agent, cs_agent inherits viewer).
     - `x-stories` links every operation to user stories in BLUEPRINT §4.
     - Every request body and query is parsed with a strict zod schema (unknown keys rejected, no objects where a
@@ -27,8 +31,10 @@ servers:
   - url: https://lml-api.onrender.com
     description: Render Free (final hostname set at deploy)
 security:
-  - roleToken: []
+  - sessionCookie: []
 tags:
+  - name: auth
+    description: Staff email/password login, cookie session, current user
   - name: system
     description: Health, scheduler tick
   - name: reference
@@ -51,6 +57,82 @@ tags:
     description: Append-only audit trail
 
 paths:
+  /api/auth/login:
+    post:
+      tags: [auth]
+      operationId: login
+      summary: Email + password login for seeded staff users; sets the session and CSRF cookies
+      description: |
+        Email is trimmed and lower-cased; the password is checked with `bcryptjs.compare` against `users.password_hash`
+        (a dummy hash is compared when the email is unknown, so timing does not reveal accounts). Any failure returns
+        the same 401 UNAUTHORIZED message "Email or password is incorrect". The `Origin` header must be in
+        `CORS_ORIGIN` (login-CSRF guard), else 403 CSRF_INVALID. Rate limits: 5 failed attempts per email per 15 min
+        and 20 requests per IP per 15 min → 429 with `Retry-After`. Success sets `users.last_login_at` and writes
+        audit `auth.login` (failures write `auth.login_failed` with the email hash, never the password).
+      security: []
+      x-roles: [public]
+      x-stories: [US-21, US-22]
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema: { $ref: '#/components/schemas/LoginInput' }
+      responses:
+        '200':
+          description: Logged in
+          headers:
+            Set-Cookie:
+              description: |
+                `lml_session=<jwt>; HttpOnly; Secure; SameSite=Lax; Path=/; Max-Age=28800` and
+                `lml_csrf=<random 32-byte base64url>; Secure; SameSite=Lax; Path=/; Max-Age=28800` (readable by JS)
+              schema: { type: string }
+            Cache-Control:
+              schema: { type: string, const: no-store }
+          content:
+            application/json:
+              schema: { $ref: '#/components/schemas/SessionEnvelope' }
+        '400': { $ref: '#/components/responses/ValidationError' }
+        '401': { $ref: '#/components/responses/Unauthorized' }
+        '403': { $ref: '#/components/responses/Forbidden' }
+        '429': { $ref: '#/components/responses/RateLimited' }
+
+  /api/auth/logout:
+    post:
+      tags: [auth]
+      operationId: logout
+      summary: End the session; revokes the session jti and clears both cookies
+      description: |
+        Requires `X-CSRF-Token`. Inserts the session `jti` into `revoked_sessions` (TTL = token exp), clears
+        `lml_session` and `lml_csrf` (`Max-Age=0`), writes audit `auth.logout`. A replay of the old cookie then returns 401.
+      x-roles: [viewer]
+      x-stories: [US-22]
+      responses:
+        '204':
+          description: Logged out
+          headers:
+            Set-Cookie:
+              schema: { type: string }
+        '401': { $ref: '#/components/responses/Unauthorized' }
+        '403': { $ref: '#/components/responses/Forbidden' }
+
+  /api/auth/me:
+    get:
+      tags: [auth]
+      operationId: getMe
+      summary: Current session user (drives the app-shell user menu, role-gated actions and the /login redirect)
+      x-roles: [viewer]
+      x-stories: [US-22, US-23]
+      responses:
+        '200':
+          description: Session valid
+          headers:
+            Cache-Control:
+              schema: { type: string, const: no-store }
+          content:
+            application/json:
+              schema: { $ref: '#/components/schemas/SessionEnvelope' }
+        '401': { $ref: '#/components/responses/Unauthorized' }
+
   /api/health:
     get:
       tags: [system]
@@ -179,7 +261,10 @@ paths:
         Idempotent on (`client_id`, `external_ref`): a repeat returns 200 with the existing order and
         `meta.duplicate = true`. Missing or invalid fields do not fail the call: the order is created with
         `status = needs_review` (201) and an address-fix draft is created.
-      x-roles: [cs_agent]
+      security:
+        - sessionCookie: []
+        - intakeToken: []
+      x-roles: [cs_agent, integration]
       x-stories: [US-02]
       requestBody:
         required: true
@@ -692,6 +777,31 @@ paths:
         '404': { $ref: '#/components/responses/NotFound' }
         '409': { $ref: '#/components/responses/Conflict' }
 
+  /api/public/headline:
+    get:
+      tags: [public]
+      operationId: getPublicHeadline
+      summary: Measured headline finding for the public landing page (aggregates only, from insights_cache); 60 req/min per IP
+      security: []
+      x-roles: [public]
+      x-stories: [US-21]
+      responses:
+        '200':
+          description: Measured headline
+          headers:
+            Cache-Control:
+              schema: { type: string, const: 'public, max-age=300' }
+          content:
+            application/json:
+              schema:
+                type: object
+                required: [data, meta]
+                properties:
+                  data: { $ref: '#/components/schemas/PublicHeadline' }
+                  meta: { $ref: '#/components/schemas/Meta' }
+        '429': { $ref: '#/components/responses/RateLimited' }
+        '503': { $ref: '#/components/responses/Unavailable' }
+
   /api/public/update/{token}:
     get:
       tags: [public]
@@ -1001,10 +1111,18 @@ paths:
 
 components:
   securitySchemes:
-    roleToken:
+    sessionCookie:
+      type: apiKey
+      in: cookie
+      name: lml_session
+      description: |
+        Staff session. HS256 JWT signed with `SESSION_SECRET` (jose), claims `sub` (user id), `email`, `name`, `role`,
+        `jti`, `csrf` (sha256 of the CSRF token), `aud = staff-session`, `exp = iat + 8 h`. Cookie attributes:
+        `HttpOnly; Secure; SameSite=Lax; Path=/; Max-Age=28800`. Mutating requests also need `X-CSRF-Token`.
+    intakeToken:
       type: http
       scheme: bearer
-      description: Demo role token (TOKEN_VIEWER / TOKEN_CS_AGENT / TOKEN_ADMIN), compared in constant time
+      description: Machine-to-machine structured intake token (`INTAKE_API_TOKEN`), compared in constant time; createOrder only
     tickSecret:
       type: apiKey
       in: header
@@ -1048,7 +1166,7 @@ components:
         application/json:
           schema: { $ref: '#/components/schemas/Error' }
     Forbidden:
-      description: FORBIDDEN
+      description: FORBIDDEN (role not allowed) or CSRF_INVALID (cookie-authenticated mutation without a matching X-CSRF-Token)
       content:
         application/json:
           schema: { $ref: '#/components/schemas/Error' }
@@ -1094,7 +1212,7 @@ components:
           properties:
             code:
               type: string
-              enum: [VALIDATION_ERROR, LLM_UNAVAILABLE, NOT_FOUND, NEEDS_REVIEW, UNAUTHORIZED, FORBIDDEN, TOKEN_EXPIRED, TOKEN_USED, RATE_LIMITED, CONFLICT, INTERNAL]
+              enum: [VALIDATION_ERROR, LLM_UNAVAILABLE, NOT_FOUND, NEEDS_REVIEW, UNAUTHORIZED, FORBIDDEN, TOKEN_EXPIRED, TOKEN_USED, RATE_LIMITED, CONFLICT, CSRF_INVALID, INTERNAL]
             message: { type: string }
             details: {}
 
@@ -1161,9 +1279,51 @@ components:
       type: object
       required: [type]
       properties:
-        type: { type: string, enum: [staff, system, client] }
+        type: { type: string, enum: [staff, system, client, integration] }
         role: { type: [string, 'null'], enum: [viewer, cs_agent, admin, null] }
-        name: { type: [string, 'null'] }
+        user_id: { type: [string, 'null'], description: 'users._id for staff (session user); null otherwise' }
+        email: { type: [string, 'null'], format: email, description: 'session user email for staff; null otherwise' }
+        name: { type: [string, 'null'], description: 'users.name for staff, "sweeper" for system, integration name for integration' }
+
+    LoginInput:
+      type: object
+      additionalProperties: false
+      required: [email, password]
+      properties:
+        email: { type: string, format: email, maxLength: 254 }
+        password: { type: string, minLength: 1, maxLength: 128 }
+    SessionUser:
+      type: object
+      required: [id, email, name, role, expires_at]
+      properties:
+        id: { type: string, pattern: '^USR-[0-9A-Z]{26}$' }
+        email: { type: string, format: email }
+        name: { type: string }
+        role: { type: string, enum: [viewer, cs_agent, admin] }
+        expires_at: { type: string, format: date-time, description: 'session exp (login time + 8 h)' }
+        csrf_token: { type: string, description: 'same value as the lml_csrf cookie; returned by login only' }
+    SessionEnvelope:
+      type: object
+      required: [data, meta]
+      properties:
+        data: { $ref: '#/components/schemas/SessionUser' }
+        meta: { $ref: '#/components/schemas/Meta' }
+    PublicHeadline:
+      type: object
+      required: [period, deliveries, late, late_rate, route_deviation_share, upstream_four_share, measured]
+      properties:
+        period:
+          type: object
+          required: [from, to]
+          properties:
+            from: { type: string, format: date }
+            to: { type: string, format: date }
+        deliveries: { type: integer, description: '48,340' }
+        late: { type: integer, description: '14,019' }
+        late_rate: { type: number, description: '0.290' }
+        route_deviation_share: { type: number, description: 'ROUTE_DEVIATION first-match share of late, 0.0956' }
+        upstream_four_share: { type: number, description: 'address + cutoff + bad lane + stock-out first-match shares, 0.8538' }
+        measured: { type: boolean, const: true }
 
     Health:
       type: object

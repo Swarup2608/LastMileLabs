@@ -30,7 +30,7 @@
 | `FixRequestStatus` | `draft`, `sent_simulated`, `completed`, `cancelled` |
 | `NotificationStatus` | `draft`, `approved`, `sent`, `rejected` (`sent` is always simulated) |
 | `LlmMode` | `llm`, `cache`, `fallback`, `disabled` |
-| `ActorType` | `staff`, `system`, `client` |
+| `ActorType` | `staff` (session user), `system`, `client`, `integration` (bearer `INTAKE_API_TOKEN` on `createOrder`) |
 | `Role` | `viewer`, `cs_agent`, `admin` |
 | `FieldSource` | `input`, `llm`, `rules`, `staff`, `client` |
 | `CarrierSource` | `input` (came with the order), `suggested` (advisor pick auto-applied), `staff` (changed by CS) |
@@ -57,6 +57,8 @@
 | `notifications` | live | notification agent, CS | per HIGH order |
 | `audit_log` | append-only | every state change | grows |
 | `llm_cache` | cache, TTL | LLM client | bounded by TTL |
+| `users` | auth (staff accounts) | seed (`seedUsers`), login (`last_login_at`) | 3 |
+| `revoked_sessions` | auth, TTL | logout | small |
 | `counters`, `demo_batches`, `migrations` | system | API | small |
 
 ---
@@ -294,17 +296,30 @@ Date|null; `revoked_at` Date|null. Index `{ order_id: 1 }`. Not TTL-deleted (kep
 risk_level }` (snapshot the draft was built from); `mode` LlmMode; `status` NotificationStatus; `stale` bool (risk changed
 since drafting); `created_by` Actor; `created_at`; `edits` `[{ by: Actor, at }]`; `approved_by` Actor|null;
 `approved_at`; `sent_at`; `simulated: true`; `rejected_by` Actor|null; `rejected_at`; `reject_reason` string|null.
-Validator rule: `status ∈ {approved, sent}` requires `approved_by.type = "staff"` and `approved_by.role ∈ {cs_agent, admin}`.
+Validator rule: `status ∈ {approved, sent}` requires `approved_by.type = "staff"`, `approved_by.role ∈ {cs_agent, admin}`
+and non-null `approved_by.user_id` and `approved_by.email` (the logged-in approver).
 Indexes `{ status: 1, created_at: -1 }`, `{ order_id: 1 }`, unique partial `{ order_id: 1 }` where `status = "draft"`.
 
 ### `audit_log`  (Validator, append-only)
-`_id` ObjectId; `ts` Date; `actor` `{ type: ActorType, role: Role|null, name: string|null }` (`name` from the
-`X-Actor-Name` header for staff, `"sweeper"` for system, `null` for client); `action` string (dot-namespaced, e.g.
+`_id` ObjectId; `ts` Date; `actor` `{ type: ActorType, role: Role|null, user_id: string|null, email: string|null,
+name: string|null }` (staff: `user_id`/`email`/`name`/`role` from the verified session; system: `name = "sweeper"`;
+integration: `name = "intake-api"`; client: all null except `type`). The same Actor shape is used by every `*_by` field
+in this file. `action` string (dot-namespaced, e.g. `auth.login`, `auth.login_failed`, `auth.logout`,
 `order.created`, `order.fields_updated`, `order.discarded`, `shipment.carrier_changed`, `fix_request.sent`,
 `fix_request.cancelled`, `update_token.used`, `inbound.matched`, `notification.approved`, `notification.sent`,
 `notification.rejected`, `rules.created`, `rules.activated`); `entity` `{ type, id }`; `before` object|null;
 `after` object|null; `reason` string|null (e.g. `timeout`); `meta` `{ request_id, due_at?, processed_at? }`.
 No API or code path updates or deletes audit entries. Indexes `{ "entity.type": 1, "entity.id": 1, ts: -1 }`, `{ ts: -1 }`.
+
+### `users`  (Validator)
+`_id` `USR-<ULID>`; `email` string, lower-cased and trimmed, max 254; `password_hash` string, bcrypt (`bcryptjs`, cost
+12, `^\$2[aby]\$12\$.{53}$`), never returned by any API or written to logs; `role` Role; `name` string 1–60;
+`created_at` Date; `last_login_at` Date|null (set on each successful login). Index **unique** `{ email: 1 }`.
+No self-signup or password-reset path; accounts come only from the seed.
+
+### `revoked_sessions`
+`_id` = session JWT `jti`; `user_id`; `revoked_at`; `expires_at` (= the token's `exp`). TTL index
+`{ expires_at: 1 }, expireAfterSeconds: 0`. Session verification rejects a `jti` found here (logout replay → 401).
 
 ### `llm_cache`
 `_id` = sha256(`task|prompt_version|deployment|normalised_input`); `task`; `prompt_version`; `value` (schema-valid
@@ -329,6 +344,14 @@ output only); `created_at`; `expires_at`. TTL index `{ expires_at: 1 }, expireAf
    `carriers.rate_model`, `insights_cache`.
 3. `skus` (40 synthetic items) and `inventory` (10 × 40), fixed-seed.
 4. Today's demo batch (BLUEPRINT §8 R-DEMO).
+5. `users`: 3 demo accounts, upserted by email (idempotent; re-seeding re-hashes the password from env):
+   | email | role | name | password env var |
+   |---|---|---|---|
+   | `viewer@lastmilelabs.example` | `viewer` | Demo Viewer | `SEED_PASSWORD_VIEWER` |
+   | `cs@lastmilelabs.example` | `cs_agent` | Demo CS Agent | `SEED_PASSWORD_CS_AGENT` |
+   | `admin@lastmilelabs.example` | `admin` | Demo Admin | `SEED_PASSWORD_ADMIN` |
+   Passwords are ≥ 12 chars, come only from env (never committed; `.env.example` holds placeholders) and the seed
+   refuses to run if one is missing or shorter than 12 chars.
 
 Assertions the seed regression suite runs (only values code must reproduce; evidence lives in SPEC §2 and NOTES):
 
@@ -341,3 +364,4 @@ Assertions the seed regression suite runs (only values code must reproduce; evid
 | `cause_combo_rates` full-scope `NONE` | n = 21,084, rate 0.034 ± 0.001 |
 | `account_status = threatening_to_leave` | 9 clients, Σ revenue ₹1,207,000,000 |
 | `rules_config` | exactly 1 document with `active: true` |
+| `users` | 3 documents, one per Role; every `password_hash` matches the bcrypt cost-12 pattern; no plaintext password field |
