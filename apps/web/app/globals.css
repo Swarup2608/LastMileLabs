@@ -1,0 +1,25 @@
+@import 'tailwindcss';
+@import './tokens.css';
+@import './components.css';
+
+/* Dark theme is a variable swap on <html data-theme="dark"> (handoff.md §0.1). */
+@custom-variant dark (&:where([data-theme="dark"], [data-theme="dark"] *));
+
+@layer base {
+  *, *::before, *::after { box-sizing: border-box; }
+  html { -webkit-text-size-adjust: 100%; }
+  body {
+    margin: 0;
+    background: var(--canvas);
+    color: var(--text);
+    font: 400 var(--text-base) / var(--text-base--line-height) var(--font-sans);
+    font-variant-numeric: tabular-nums;
+  }
+  a { color: var(--accent); text-underline-offset: 2px; }
+  a:hover { color: var(--accent-hover); }
+  h1, h2, h3, h4, p { margin: 0; }
+  button, input, select, textarea { font: inherit; color: inherit; }
+  button { cursor: pointer; }
+  :focus-visible { outline: var(--focus-ring-w) solid var(--focus); outline-offset: 2px; border-radius: var(--radius-xs); }
+  [hidden] { display: none !important; }
+}

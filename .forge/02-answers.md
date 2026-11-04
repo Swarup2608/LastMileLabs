@@ -76,3 +76,6 @@ Round-2 assumptions in `02-questions.md` (timer checks on a free host, and the 0
 - Design "Dispatch Ledger" (14 prototypes, 3D landing hero): **Approve, start build**.
 - India map: **Official boundary outline**. The product must use an outline matching the Survey of India boundary (sourced and credited); Natural Earth is not allowed in the shipped app.
 - Note: the design agent's "login vs demo tokens" conflict is stale. BLUEPRINT D-23 / §8 R-AUTH (real email+password login) governs.
+
+# Repo structure (user, 2026-11-04)
+- "dont keep any shared packages keep all at them selves". **No `packages/shared`.** apps/api and apps/web each own their own types, schemas and helpers. `.forge/contracts/openapi.yaml` is the only shared agreement, and the web app may generate its types from it. This overrides the CLAUDE.md monorepo line and BLUEPRINT/03-stack references to `packages/shared`.
