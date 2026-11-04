@@ -1,0 +1,46 @@
+<!doctype html>
+<html lang="en-IN">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>At-risk clients · Control Tower</title>
+<link rel="stylesheet" href="assets/tokens.css"><link rel="stylesheet" href="assets/app.css">
+<script src="assets/app.js"></script>
+<style>
+  .stack-bar span:nth-child(1) { background: var(--cause-incomplete-address); color: #fff; } .stack-bar span:nth-child(2) { background: var(--cause-cutoff-miss); }
+  .stack-bar span:nth-child(3) { background: var(--cause-bad-lane); } .stack-bar span:nth-child(4) { background: var(--cause-stock-out); }
+  .stack-bar span:nth-child(5) { background: var(--cause-route-deviation); } .stack-bar span:nth-child(6) { background: var(--cause-unexplained); }
+  [data-theme="dark"] .stack-bar span { color: #101216 !important; }
+</style>
+</head>
+<body data-screen="S-08 /clients" data-crumb="Evidence / At-risk clients">
+<main id="page" tabindex="-1">
+  <div class="page-head"><div><h1>Nine clients threatening to leave</h1><p>₹120.7 Cr a year between them, 13.5% of revenue. Only three are email-heavy, so intake alone doesn’t explain the churn: each client’s late deliveries are broken down by cause.</p></div><span class="tag tag-measured">Measured</span></div>
+  <section class="card">
+    <div class="card-pad legend" id="legend" aria-label="Cause colours"></div>
+    <div class="table-wrap" id="wrap"></div>
+    <div class="card-foot">Cause shares per client in this prototype are illustrative; the screen reads them from getClientsAtRisk. Revenue, channel and complaint counts are from the seed.</div>
+  </section>
+</main>
+<script>
+document.addEventListener('DOMContentLoaded', () => {
+  const L = LML;
+  const C = [ // id, revenue ₹, tier, channel, clause, complaints, shares[addr,cutoff,lane,stock,route,unexpl], open at-risk
+    ['C263', 191250000, 'T1', 'Email', 'Y', 3, [38, 30, 12, 11, 6, 3], 4], ['C049', 181050000, 'T1', 'EDI', 'Y', 2, [9, 22, 33, 21, 10, 5], 3],
+    ['C099', 170000000, 'T1', 'API', 'Y', 1, [8, 20, 30, 26, 11, 5], 2], ['C077', 153000000, 'T1', 'EDI', 'Y', 0, [10, 23, 24, 25, 12, 6], 2],
+    ['C033', 140250000, 'T1', 'API', 'N', 1, [9, 21, 26, 27, 11, 6], 1], ['C111', 120700000, 'T1', 'API', 'Y', 1, [8, 24, 29, 22, 12, 5], 2],
+    ['C190', 106250000, 'T1', 'Email', 'Y', 11, [40, 31, 10, 10, 6, 3], 5], ['C022', 78200000, 'T2', 'API', 'Y', 1, [10, 22, 25, 25, 12, 6], 1],
+    ['C055', 66300000, 'T2', 'Email', 'Y', 4, [37, 32, 14, 9, 5, 3], 3],
+  ];
+  document.getElementById('legend').innerHTML = L.CAUSES.map(([k, l]) => `<span><i style="background:var(--cause-${k.toLowerCase().replace(/_/g, '-')})"></i>${l}</span>`).join('');
+  L.mount(document.getElementById('wrap'), { cols: 7, empty: { title: 'No at-risk clients', body: 'No client is marked threatening_to_leave.' }, error: { title: 'Clients didn’t load', body: 'getClientsAtRisk failed.' } }, (el) => {
+    el.innerHTML = `<table class="data"><thead><tr><th>Client</th><th class="num">Revenue / yr</th><th>Channel</th><th>SLA clause</th><th class="num">Complaints</th><th style="width:34%">Late deliveries by cause</th><th>Open at-risk</th></tr></thead><tbody>
+      ${C.map(([id, rev, tier, ch, cl, comp, sh, open]) => `<tr><td><span class="mono subtle">${id}</span> ${L.CLIENTS[id]} <span class="tag tag-neutral" style="height:16px">${tier}</span></td>
+        <td class="num mono">${L.cr(rev)}</td><td>${ch === 'Email' ? '<b>Email</b>' : ch}</td><td>${cl}</td><td class="num mono">${comp}</td>
+        <td><div class="stack-bar" role="img" aria-label="${L.CAUSES.map(([, l], i) => `${l} ${sh[i]}%`).join(', ')}">${sh.map((v) => `<span style="width:${v}%">${v >= 8 ? v + '%' : ''}</span>`).join('')}</div></td>
+        <td><a href="s02-orders.html?client_id=${id}">${open} orders</a></td></tr>`).join('')}</tbody>
+      <tfoot><tr><td><b>9 clients</b></td><td class="num mono"><b>₹120.70 Cr</b></td><td colspan="2"></td><td class="num mono"><b>24</b></td><td colspan="2" class="subtle">C190, C055, C263 account for 18 of 34 complaints</td></tr></tfoot></table>`;
+  });
+});
+</script>
+</body>
+</html>

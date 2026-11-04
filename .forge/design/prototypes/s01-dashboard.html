@@ -1,0 +1,149 @@
+<!doctype html>
+<html lang="en-IN">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Dashboard · Control Tower</title>
+<link rel="stylesheet" href="assets/tokens.css"><link rel="stylesheet" href="assets/app.css">
+<script src="assets/app.js"></script>
+<style>
+  .hero { display: grid; grid-template-columns: 1fr auto; gap: 16px; padding: 20px 20px 16px; align-items: end; }
+  .hero .formula { font-size: 12px; color: var(--text-muted); max-width: 52ch; }
+  .queue { display: grid; grid-template-columns: 1fr auto; gap: 4px 12px; padding: 14px 20px; border-bottom: 1px solid var(--border); align-items: center; text-decoration: none; color: var(--text); }
+  .queue:last-child { border-bottom: 0; }
+  .queue:hover { background: var(--sunken); color: var(--text); }
+  .queue .q-n { font: 500 26px/30px var(--font-sans); grid-row: span 2; }
+  .queue .q-t { font-weight: 600; font-size: 13px; }
+  .queue .q-s { font-size: 12px; color: var(--text-muted); display: flex; gap: 8px; align-items: center; flex-wrap: wrap; }
+  .summary { display: grid; grid-template-columns: repeat(4, 1fr); }
+  .summary > div { padding: 14px 20px; border-right: 1px solid var(--border); }
+  .summary > div:last-child { border-right: 0; }
+  @media (max-width: 1023px) { .summary { grid-template-columns: repeat(2, 1fr); } .summary > div:nth-child(2) { border-right: 0; } .hero { grid-template-columns: 1fr; } }
+</style>
+</head>
+<body data-screen="S-01 /dashboard" data-crumb="Control tower / Dashboard" data-variants="after-demo-action">
+<main id="page" tabindex="-1">
+  <div class="page-head">
+    <div><h1 id="today-title">Today, 04 Nov 2026</h1><p>Orders scored before they ship. Work the HIGH rows first: each one says why it is at risk and what fixes it.</p></div>
+    <div class="row"><span class="tag tag-demo" title="Seeded demo batch for today's IST date (R-DEMO)">Demo data · 270 orders</span><a class="btn btn-primary" href="s03-new-order.html">New order</a></div>
+  </div>
+
+  <div class="kicker"><span class="n">01</span><h2>Today</h2><span class="aside">getInsightsToday · refreshed <span class="mono">10:38 IST</span></span></div>
+  <div class="grid">
+    <section class="c-8 card" aria-labelledby="h-risk">
+      <div class="hero">
+        <div class="kpi" id="hero-kpi">
+          <span class="label" id="h-risk">₹ at risk today <span class="tag tag-projected">Projected</span></span>
+          <span class="value display projected-num" id="kpi-inr">₹11,86,420</span>
+          <span class="formula">Sum over today’s at-risk shipments of p_late × (₹15,300 penalty if the client has an SLA clause + ₹2,890 redelivery). An estimate, not a booked cost.</span>
+        </div>
+        <div class="stack-sm" style="align-items:flex-end">
+          <span class="subtle" style="font-size:12px">Pick-list cutoff</span>
+          <span class="mono" style="font-size:13px">08:00 IST · passed</span>
+          <span class="subtle" style="font-size:12px">New same-day orders now go on the 05 Nov list</span>
+        </div>
+      </div>
+      <div class="kpi-strip" id="kpis">
+        <div class="kpi"><span class="label">Orders today</span><span class="value" id="kpi-orders">273</span><span class="sub">270 demo · 3 live</span></div>
+        <div class="kpi"><span class="label"><span data-risk-label="HIGH"></span></span><span class="value" id="kpi-high">41</span><span class="sub">15.0% of today</span></div>
+        <div class="kpi"><span class="label"><span data-risk-label="MEDIUM"></span></span><span class="value" id="kpi-med">77</span><span class="sub">28.2% of today</span></div>
+        <div class="kpi"><span class="label"><span data-risk-label="LOW"></span></span><span class="value" id="kpi-low">155</span><span class="sub">No action needed</span></div>
+      </div>
+    </section>
+
+    <section class="c-4 card" aria-labelledby="h-q">
+      <div class="card-head"><h3 id="h-q">Needs a person</h3><span class="subtle" style="font-size:12px">Oldest due first</span></div>
+      <a class="queue" href="s05-review.html"><span class="q-n" id="q-review">23</span><span class="q-t">Orders need review</span>
+        <span class="q-s">Next fix request <span class="countdown" data-due="2026-11-04T10:52:00+05:30"></span></span></a>
+      <a class="queue" href="s06-approvals.html"><span class="q-n" id="q-appr">6</span><span class="q-t">Delay notices awaiting approval</span>
+        <span class="q-s"><span class="tag tag-neutral">1 stale</span> Nothing is sent without approval</span></a>
+      <a class="queue" href="s02-orders.html?status=allocation_blocked"><span class="q-n">2</span><span class="q-t">Allocation blocked</span>
+        <span class="q-s">No warehouse combination within 4 shipments</span></a>
+    </section>
+
+    <section class="c-12 card" aria-labelledby="h-orders">
+      <div class="card-head">
+        <h3 id="h-orders">At-risk orders today <span class="subtle" style="font-weight:400">· sorted by ₹ at risk</span></h3>
+        <div class="row">
+          <div class="seg" role="radiogroup" aria-label="Filter by risk level">
+            <label><input type="radio" name="lvl" value="ALL" checked>All</label>
+            <label><input type="radio" name="lvl" value="HIGH">HIGH</label>
+            <label><input type="radio" name="lvl" value="MEDIUM">MEDIUM</label>
+          </div>
+          <a class="btn btn-sm" href="s02-orders.html">All orders</a>
+        </div>
+      </div>
+      <div class="table-wrap" id="orders-wrap">
+        <table class="data" aria-describedby="h-orders">
+          <thead><tr><th>Order</th><th>Client</th><th>City</th><th>Commitment</th><th>Causes</th><th>Risk</th><th class="num">p_late</th><th class="num">₹ at risk <span class="tag tag-projected" style="height:16px">Proj.</span></th><th>Status</th><th>Carrier</th></tr></thead>
+          <tbody id="orders"></tbody>
+        </table>
+      </div>
+      <div class="card-foot" id="orders-foot">Showing 10 of 118 · HIGH and MEDIUM only · click a row to open the order</div>
+    </section>
+  </div>
+
+  <div class="kicker"><span class="n">02</span><h2>Evidence: why deliveries are late</h2><span class="aside"><span class="tag tag-measured">Measured</span> 48,340 deliveries · 01 Apr – 30 Sep 2026</span></div>
+  <section class="card" aria-label="Measured summary" style="margin-bottom:24px">
+    <div class="summary" id="summary">
+      <div class="kpi"><span class="label">Deliveries</span><span class="value">48,340</span><span class="sub">6 carriers · 10 warehouses</span></div>
+      <div class="kpi"><span class="label">Late</span><span class="value">14,019 <span class="muted" style="font-size:16px">29.0%</span></span><span class="sub">Flat every month, 28.5–29.7%</span></div>
+      <div class="kpi"><span class="label">SLA penalties paid</span><span class="value">₹7.42 Cr</span><span class="sub mono">4,847 × ₹15,300</span></div>
+      <div class="kpi"><span class="label">Redelivery cost</span><span class="value">₹4.05 Cr</span><span class="sub">₹2,890 per late delivery</span></div>
+    </div>
+  </section>
+  <div class="grid">
+    <section class="c-7 card card-pad" aria-labelledby="h-causes">
+      <div class="row between" style="margin-bottom:16px"><h3 id="h-causes" style="font-size:14px">Share of late deliveries by first matching cause</h3><span class="tag tag-measured">Measured</span></div>
+      <div id="causes"></div>
+      <a class="callout-proj" href="s07-simulator.html">
+        <span><span class="tag tag-projected">Projected</span> Fix the four upstream causes and the late rate falls from <b>29.0%</b> to</span><span class="big">7.4%</span>
+        <span class="muted" style="font-size:12px">Fixing route deviation as well takes it to 3.4%. Open the simulator to try combinations.</span><span aria-hidden="true">→</span>
+      </a>
+    </section>
+    <section class="c-5 card card-pad" aria-labelledby="h-heat">
+      <div class="row between" style="margin-bottom:6px"><h3 id="h-heat" style="font-size:14px">Clean late rate, carrier × region</h3><span class="tag tag-measured">Measured</span></div>
+      <p class="muted" style="font-size:12px;margin-bottom:14px">Deliveries with a complete address, stock at the nearest warehouse and the cutoff met. Notched cells are bad lanes in rules v1.</p>
+      <div id="heat"></div>
+    </section>
+  </div>
+</main>
+
+<script>
+document.addEventListener('DOMContentLoaded', () => {
+  const L = LML, tb = document.getElementById('orders');
+  document.querySelectorAll('[data-risk-label]').forEach((e) => e.outerHTML = L.risk(e.dataset.riskLabel));
+  L.causeBars(document.getElementById('causes'));
+  L.heatmap(document.getElementById('heat'));
+  const statusTag = (s) => s === 'needs_review' ? L.tag('degraded', 'Needs review') : L.tag('neutral', 'Scored');
+  function render(filter) {
+    const rows = L.TODAY.filter((r) => filter === 'ALL' || r.level === filter);
+    tb.innerHTML = rows.map((r, i) => `
+      <tr class="clickable${L.VARIANT && i === 0 ? ' highlight' : ''}" data-risk="${r.level}" tabindex="0" onclick="location.href='s04-order-detail.html'" onkeydown="if(event.key==='Enter')location.href='s04-order-detail.html'">
+        <td><a class="row-link" href="s04-order-detail.html">${r.id}</a> ${r.demo ? '<span class="tag tag-demo" style="height:16px">Demo</span>' : '<span class="tag tag-accent" style="height:16px">Live</span>'}</td>
+        <td><span class="mono subtle">${r.client}</span> ${L.CLIENTS[r.client]}</td><td>${r.city}</td><td class="mono">${r.commitment}</td>
+        <td><span class="row" style="flex-wrap:nowrap;gap:4px">${r.causes.map((c) => L.cause(c)).join('')}</span></td>
+        <td>${L.risk(r.level)}</td><td class="num mono">${r.p.toFixed(2)}</td><td class="num mono">${L.inr(r.inr)}</td>
+        <td>${statusTag(r.status)}</td><td class="mono">${r.carrier || '<span class="subtle">pending</span>'}</td></tr>`).join('');
+  }
+  const st = L.STATE;
+  if (st === 'loading') {
+    tb.innerHTML = L.skeletonRows(6, 10);
+    document.querySelectorAll('#kpis .value, #kpi-inr, #q-review, #q-appr').forEach((v) => v.innerHTML = '<span class="skel" style="width:72px;height:24px;display:inline-block"></span>');
+    document.getElementById('orders-foot').textContent = 'Loading today’s orders…';
+  } else if (st === 'empty') {
+    document.getElementById('orders-wrap').innerHTML = L.stateBlock('empty', { title: 'No at-risk orders today', body: 'Every order received so far scores LOW. New orders are scored as they arrive.', action: '<a class="btn btn-sm" href="s03-new-order.html">Add an order</a>' });
+    ['kpi-high', 'kpi-med'].forEach((id) => document.getElementById(id).textContent = '0');
+    document.getElementById('kpi-inr').textContent = '₹0';
+    document.getElementById('orders-foot').textContent = '0 at-risk orders';
+  } else if (st === 'error') {
+    document.getElementById('orders-wrap').innerHTML = L.stateBlock('error', { title: 'Today’s orders didn’t load', body: 'listOrders failed. KPIs above may be up to 5 minutes old (insights cache).', code: 'INTERNAL · request_id 2b9e-4f10' });
+  } else render('ALL');
+  if (L.VARIANT === 'after-demo-action') { // dashboard update after the demo action (system.md §6.3)
+    const set = (id, v) => { const e = document.getElementById(id); e.textContent = v; e.classList.add('changed'); };
+    set('kpi-orders', '274'); set('kpi-high', '42'); set('kpi-inr', '₹12,04,428'); set('q-appr', '7');
+  }
+  document.querySelectorAll('input[name=lvl]').forEach((r) => r.addEventListener('change', () => render(r.value)));
+});
+</script>
+</body>
+</html>

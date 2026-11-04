@@ -1,0 +1,84 @@
+<!doctype html>
+<html lang="en-IN">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Sign in · Control Tower</title>
+<meta name="robots" content="noindex">
+<link rel="stylesheet" href="assets/tokens.css"><link rel="stylesheet" href="assets/app.css">
+<script src="assets/app.js"></script>
+<style>
+  .login { min-height: 100vh; display: grid; grid-template-columns: 1fr minmax(380px, 460px); }
+  .side { padding: 40px 56px; border-right: 1px solid var(--border); display: flex; flex-direction: column; justify-content: space-between; gap: 32px; }
+  .side blockquote { margin: 0; font: 400 34px/42px var(--font-display); letter-spacing: -0.01em; max-width: 18ch; }
+  .side blockquote span { color: var(--text-muted); }
+  .formcol { padding: 40px; display: flex; flex-direction: column; justify-content: center; gap: 24px; background: var(--surface); }
+  .formcol h1 { font: 500 26px/32px var(--font-display); }
+  .accounts { width: 100%; border-collapse: collapse; font-size: 12.5px; }
+  .accounts td { padding: 8px 0; border-top: 1px solid var(--border); vertical-align: middle; }
+  .accounts td:last-child { text-align: right; }
+  .pw { position: relative; }
+  .pw button { position: absolute; right: 4px; top: 4px; height: 28px; }
+  @media (max-width: 1023px) { .login { grid-template-columns: 1fr; } .side { border-right: 0; border-bottom: 1px solid var(--border); padding: 24px; } .side blockquote { font-size: 24px; line-height: 32px; } .formcol { padding: 24px; } .side .hide-sm { display: none; } }
+</style>
+</head>
+<body data-screen="S-14 /login" data-public="1" data-states="success,loading,error" data-variants="session-expired">
+<a class="skip" href="#email">Skip to sign in</a>
+<div class="login">
+  <aside class="side" aria-label="About">
+    <a class="brand" href="s13-landing.html"><span class="brand-mark">LML</span><span><b>Delivery Risk Control Tower</b><small>Last Mile Labs</small></span></a>
+    <blockquote>Every order scored before it ships. <span>Every client notice approved by a person.</span></blockquote>
+    <div class="hide-sm stack-sm" style="font-size:12px;color:var(--text-muted)">
+      <span class="row"><span class="tag tag-synthetic">Synthetic data</span> Demo environment. No real clients or messages.</span>
+      <a href="s13-landing.html">← Back to the overview</a>
+    </div>
+  </aside>
+
+  <main class="formcol" id="main">
+    <div><h1>Sign in</h1><p class="muted" style="margin-top:4px;font-size:13px">Use your Last Mile Labs work email.</p></div>
+    <div id="notice" aria-live="assertive"></div>
+    <form id="f" class="stack" novalidate>
+      <div class="field"><label for="email">Work email</label><input class="input" id="email" type="email" autocomplete="username" aria-describedby="email-err" required><span class="err" id="email-err" hidden></span></div>
+      <div class="field"><div class="row between"><label for="pw">Password</label></div>
+        <div class="pw"><input class="input" id="pw" type="password" autocomplete="current-password" aria-describedby="pw-err" required style="padding-right:64px"><button type="button" class="btn btn-sm btn-ghost" id="show" aria-pressed="false" aria-controls="pw">Show</button></div>
+        <span class="err" id="pw-err" hidden></span></div>
+      <button class="btn btn-primary" id="go" type="submit" style="height:40px">Sign in</button>
+    </form>
+
+    <section aria-labelledby="demo-h">
+      <h2 id="demo-h" style="font:600 11px/16px var(--font-sans);letter-spacing:.06em;text-transform:uppercase;color:var(--text-muted);margin-bottom:6px">Demo accounts</h2>
+      <table class="accounts">
+        <tbody>
+          <tr><td><span class="mono">viewer</span><br><span class="subtle">Reads dashboards and evidence</span></td><td class="mono" style="font-size:11.5px">leadership@lastmilelabs.in</td><td><button class="btn btn-sm" data-email="leadership@lastmilelabs.in">Use</button></td></tr>
+          <tr><td><span class="mono">cs_agent</span><br><span class="subtle">Creates orders, approves notices</span></td><td class="mono" style="font-size:11.5px">priya.raman@lastmilelabs.in</td><td><button class="btn btn-sm" data-email="priya.raman@lastmilelabs.in">Use</button></td></tr>
+          <tr><td><span class="mono">admin</span><br><span class="subtle">Everything, plus rules versions</span></td><td class="mono" style="font-size:11.5px">neha.iyer@lastmilelabs.in</td><td><button class="btn btn-sm" data-email="neha.iyer@lastmilelabs.in">Use</button></td></tr>
+        </tbody>
+      </table>
+      <p class="subtle" style="font-size:12px;margin-top:8px">Demo passwords are in the project README. “Use” fills the email only.</p>
+    </section>
+  </main>
+</div>
+<script>
+document.addEventListener('DOMContentLoaded', () => {
+  const L = LML, $ = (id) => document.getElementById(id);
+  const err = (k, msg) => { const i = $(k), e = $(k + '-err'); i.setAttribute('aria-invalid', msg ? 'true' : 'false'); e.hidden = !msg; e.textContent = msg || ''; };
+  const busy = (on) => { $('go').disabled = on; $('go').textContent = on ? 'Signing in…' : 'Sign in'; $('go').setAttribute('aria-busy', on); $('email').disabled = on; $('pw').disabled = on; };
+  const fail = () => { $('notice').innerHTML = `<div class="notice notice-error" role="alert">${L.I.alert}<div><strong>Email or password is wrong.</strong> Check both and try again. After 5 attempts in a minute, sign-in pauses for 60 s.</div></div>`; $('pw').value = ''; $('pw').focus(); };
+  document.querySelectorAll('[data-email]').forEach((b) => b.onclick = () => { $('email').value = b.dataset.email; err('email'); $('pw').focus(); });
+  $('show').onclick = () => { const on = $('pw').type === 'password'; $('pw').type = on ? 'text' : 'password'; $('show').textContent = on ? 'Hide' : 'Show'; $('show').setAttribute('aria-pressed', on); };
+  $('f').addEventListener('submit', (e) => {
+    e.preventDefault(); $('notice').innerHTML = '';
+    const em = $('email').value.trim(), pw = $('pw').value;
+    let bad = false;
+    if (!/^[^@\s]+@[^@\s]+\.[^@\s]+$/.test(em)) { err('email', em ? 'That doesn’t look like an email address.' : 'Enter your work email.'); bad = true; } else err('email');
+    if (!pw) { err('pw', 'Enter your password.'); bad = true; } else err('pw');
+    if (bad) { (em && !$('email').getAttribute('aria-invalid').includes('true') ? $('pw') : $('email')).focus(); return; }
+    busy(true);
+    setTimeout(() => { busy(false); if (pw === 'wrong') return fail(); sessionStorage.setItem('lml-role', em.startsWith('leadership') ? 'viewer' : em.startsWith('neha') ? 'admin' : 'cs_agent'); location.href = 's01-dashboard.html'; }, 900);
+  });
+  if (L.VARIANT === 'session-expired') $('notice').innerHTML = `<div class="notice notice-info" role="status">${L.I.info}<div>Your session ended after 12 hours. Sign in again to continue where you left off.</div></div>`;
+  if (L.STATE === 'loading') { $('email').value = 'priya.raman@lastmilelabs.in'; $('pw').value = '••••••••••'; busy(true); }
+  if (L.STATE === 'error') { $('email').value = 'priya.raman@lastmilelabs.in'; fail(); }
+});
+</script>
+</body>
+</html>

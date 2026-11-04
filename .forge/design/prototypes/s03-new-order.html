@@ -1,0 +1,230 @@
+<!doctype html>
+<html lang="en-IN">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>New order · Control Tower</title>
+<link rel="stylesheet" href="assets/tokens.css"><link rel="stylesheet" href="assets/app.css">
+<script src="assets/app.js"></script>
+<style>
+  .combo { position: relative; }
+  .combo ul { position: absolute; z-index: 40; left: 0; right: 0; top: calc(100% + 4px); margin: 0; padding: 4px; list-style: none; background: var(--surface); box-shadow: var(--e2); border-radius: var(--radius-sm); max-height: 240px; overflow: auto; display: none; }
+  .combo[data-open="true"] ul { display: block; }
+  .combo li { padding: 6px 8px; border-radius: 3px; font-size: 13px; cursor: pointer; display: flex; justify-content: space-between; gap: 8px; }
+  .combo li[aria-selected="true"], .combo li:hover { background: var(--sunken); }
+  .counter { font: 500 11.5px var(--font-mono); color: var(--text-subtle); }
+  .counter[data-over="true"] { color: var(--danger-fg); }
+  .extract { font-size: 13px; }
+  .extract tr td:first-child { color: var(--text-muted); width: 38%; }
+  .extract td { padding: 6px 0; border-bottom: 1px solid var(--border); vertical-align: top; }
+  .missing-val { color: var(--danger-fg); font-family: var(--font-mono); font-size: 12px; }
+  .panel-sticky { position: sticky; top: 72px; }
+  .form-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 16px; }
+  @media (max-width: 639px) { .form-grid { grid-template-columns: 1fr; } }
+</style>
+</head>
+<body data-screen="S-03 /orders/new" data-crumb="Control tower / Orders / New order" data-nav="s03-new-order.html" data-states="success,loading,error" data-variants="submitted,rate-limited,duplicate,too-long">
+<main id="page" tabindex="-1">
+  <div class="page-head">
+    <div><h1>New order</h1><p>Paste the client’s message as it arrived. Nothing is guessed: any value not found in the text is left empty and goes to review.</p></div>
+  </div>
+
+  <div class="grid">
+    <section class="c-7 card" aria-label="Order input">
+      <div class="tabs" role="tablist" aria-label="Input type" style="padding:0 12px">
+        <button role="tab" id="t-free" aria-selected="true" aria-controls="p-free">Free text (email / other)</button>
+        <button role="tab" id="t-struct" aria-selected="false" aria-controls="p-struct" tabindex="-1">Structured (API / EDI)</button>
+      </div>
+
+      <form id="p-free" role="tabpanel" aria-labelledby="t-free" class="card-pad stack" novalidate>
+        <div class="form-grid">
+          <div class="field combo" id="combo">
+            <label for="client">Client <span class="subtle">(required)</span></label>
+            <input class="input" id="client" role="combobox" aria-expanded="false" aria-controls="client-list" aria-autocomplete="list" autocomplete="off" placeholder="Search by name or ID, e.g. C263">
+            <ul id="client-list" role="listbox"></ul>
+            <span class="err" id="client-err" hidden></span>
+          </div>
+          <div class="field">
+            <span class="label" id="ch-l">Channel</span>
+            <div class="seg" role="radiogroup" aria-labelledby="ch-l">
+              <label><input type="radio" name="channel" value="email" checked>Email</label>
+              <label><input type="radio" name="channel" value="other">Other (WhatsApp, phone note)</label>
+            </div>
+          </div>
+        </div>
+        <div class="field">
+          <div class="row between"><label for="raw">Message text <span class="subtle">(required)</span></label><span class="counter" id="counter" aria-live="polite">0 / 12,000</span></div>
+          <textarea class="textarea" id="raw" aria-describedby="raw-hint raw-err" spellcheck="false"></textarea>
+          <span class="hint" id="raw-hint">Include the subject line and signature if you have them. Over 12,000 characters is not sent to the LLM; the order goes straight to review.</span>
+          <span class="err" id="raw-err" hidden></span>
+        </div>
+        <div id="form-notice"></div>
+        <div class="row between">
+          <span class="subtle" style="font-size:12px">Submitting as <b class="mono">Priya Raman · cs_agent</b> · createEmailOrder</span>
+          <div class="row"><button type="button" class="btn" id="sample">Paste sample email</button><button type="submit" class="btn btn-primary" id="submit">Parse and score</button></div>
+        </div>
+      </form>
+
+      <form id="p-struct" role="tabpanel" aria-labelledby="t-struct" class="card-pad stack" hidden novalidate>
+        <div class="form-grid">
+          <div class="field"><label for="s-client">Client</label><select class="select" id="s-client"><option>C049 · Suvarna Enterprises &amp; Co</option></select></div>
+          <div class="field"><label for="s-ref">External reference</label><input class="input mono" id="s-ref" value="SUV-PO-88213"><span class="hint">Same client + reference = the same order (idempotent).</span></div>
+          <div class="field"><label for="s-com">Commitment</label><select class="select" id="s-com"><option>same_day</option><option selected>next_day</option><option>standard</option></select></div>
+          <div class="field"><label for="s-car">Requested carrier <span class="subtle">(optional)</span></label><select class="select" id="s-car"><option value="">Let the system suggest</option><option>A · Vayuvega Express</option><option>D · Tejpath Transport</option></select></div>
+          <div class="field" style="grid-column:1/-1"><label for="s-street">Street address</label><input class="input" id="s-street" value="Unit 7, Udyog Vihar Phase IV"></div>
+          <div class="field"><label for="s-city">City</label><select class="select" id="s-city"><option>Gurugram</option><option>Delhi</option></select></div>
+          <div class="field"><label for="s-pin">Pincode</label><input class="input mono" id="s-pin" value="122015" inputmode="numeric"></div>
+          <div class="field" style="grid-column:1/-1"><span class="label">Line items</span>
+            <table class="data"><thead><tr><th>SKU</th><th class="num">Qty</th><th></th></tr></thead><tbody>
+              <tr><td class="mono">SKU-TX-0310 · Cotton bedsheet set, double</td><td class="num mono">120</td><td class="num"><button type="button" class="btn btn-sm btn-ghost" aria-label="Remove line">Remove</button></td></tr>
+            </tbody></table></div>
+        </div>
+        <div class="row" style="justify-content:flex-end"><button type="submit" class="btn btn-primary">Create and score</button></div>
+      </form>
+    </section>
+
+    <aside class="c-5" aria-label="Processing">
+      <div class="panel-sticky stack">
+        <section class="card card-pad stack-sm" aria-labelledby="h-pipe">
+          <div class="row between"><h3 id="h-pipe" style="font-size:14px">Pipeline</h3><span class="subtle" style="font-size:12px" id="pipe-status">Waiting for input</span></div>
+          <ol class="steps" id="steps" aria-live="polite">
+            <li data-s="idle">Intake</li><li data-s="idle">Address check</li><li data-s="idle">Warehouse rank</li><li data-s="idle">Stock check</li>
+            <li data-s="idle">Carrier</li><li data-s="idle">Risk</li><li data-s="idle">Explain</li><li data-s="idle">Notify</li>
+          </ol>
+          <p class="subtle" style="font-size:12px">With the LLM on this can take up to 47 s. You can leave the page; the order keeps processing.</p>
+        </section>
+        <section class="card" id="result" aria-live="polite">
+          <div class="state" style="padding:28px 20px"><h4>Nothing parsed yet</h4><p>Extracted fields appear here with where each value came from. Missing fields are shown as missing, never filled in.</p></div>
+        </section>
+      </div>
+    </aside>
+  </div>
+</main>
+
+<script>
+const SAMPLE = `Subject: Urgent dispatch - Sector 29 store replenishment
+From: rohit.bansal@akashhome.example
+Date: Tue, 4 Nov 2026 09:42 IST
+
+Hi team,
+
+Please arrange SAME DAY dispatch for our Sector 29 store, stock is running low before the weekend:
+
+- Steel storage rack 5-tier x 40
+- Modular shoe cabinet (walnut) x 25
+
+Deliver to: Akash Home Essentials, Plot 14, Sector 29, Gurugram
+Contact: Rohit Bansal, 98110 42276
+
+Please send via Tejpath as usual.
+
+Thanks,
+Rohit Bansal
+Purchase, Akash Home Essentials Ltd`;
+
+document.addEventListener('DOMContentLoaded', () => {
+  const L = LML, $ = (id) => document.getElementById(id);
+  document.querySelectorAll('[hidden]').forEach((e) => { if (e.textContent === '${\'\'}') e.textContent = ''; });
+  // Tabs (roving tabindex, arrow keys)
+  const tabs = [...document.querySelectorAll('[role=tab]')];
+  const sel = (t) => { tabs.forEach((x) => { const on = x === t; x.setAttribute('aria-selected', on); x.tabIndex = on ? 0 : -1; $(x.getAttribute('aria-controls')).hidden = !on; }); t.focus(); };
+  tabs.forEach((t, i) => { t.onclick = () => sel(t); t.onkeydown = (e) => { if (e.key === 'ArrowRight' || e.key === 'ArrowLeft') sel(tabs[(i + (e.key === 'ArrowRight' ? 1 : tabs.length - 1)) % tabs.length]); }; });
+
+  // Client combobox (listClients)
+  const combo = $('combo'), input = $('client'), list = $('client-list');
+  let chosen = null, active = -1;
+  const opts = () => Object.entries(L.CLIENTS).filter(([id, n]) => (id + ' ' + n).toLowerCase().includes(input.value.toLowerCase()));
+  function draw() {
+    const o = opts(); active = Math.min(active, o.length - 1);
+    list.innerHTML = o.length ? o.map(([id, n], i) => `<li role="option" id="opt-${id}" aria-selected="${i === active}" data-id="${id}"><span>${n}</span><span class="mono subtle">${id}</span></li>`).join('') : '<li aria-disabled="true" class="subtle">No client matches</li>';
+    combo.dataset.open = 'true'; input.setAttribute('aria-expanded', 'true');
+    input.setAttribute('aria-activedescendant', active >= 0 && o[active] ? 'opt-' + o[active][0] : '');
+  }
+  const pick = (id) => { chosen = id; input.value = `${id} · ${L.CLIENTS[id]}`; combo.dataset.open = 'false'; input.setAttribute('aria-expanded', 'false'); setErr('client', ''); };
+  input.addEventListener('input', () => { chosen = null; active = 0; draw(); });
+  input.addEventListener('focus', draw);
+  input.addEventListener('blur', () => setTimeout(() => { combo.dataset.open = 'false'; input.setAttribute('aria-expanded', 'false'); }, 150));
+  input.addEventListener('keydown', (e) => {
+    const o = opts();
+    if (e.key === 'ArrowDown') { active = Math.min(active + 1, o.length - 1); draw(); e.preventDefault(); }
+    if (e.key === 'ArrowUp') { active = Math.max(active - 1, 0); draw(); e.preventDefault(); }
+    if (e.key === 'Enter' && combo.dataset.open === 'true' && o[active]) { pick(o[active][0]); e.preventDefault(); }
+    if (e.key === 'Escape') { combo.dataset.open = 'false'; }
+  });
+  list.addEventListener('mousedown', (e) => { const li = e.target.closest('li[data-id]'); if (li) pick(li.dataset.id); });
+
+  // Counter + validation
+  const raw = $('raw'), counter = $('counter');
+  const count = () => { const n = raw.value.length; counter.textContent = `${n.toLocaleString('en-IN')} / 12,000`; counter.dataset.over = n > 12000; };
+  raw.addEventListener('input', () => { count(); if (raw.value.trim()) setErr('raw', ''); });
+  function setErr(k, msg) {
+    const f = k === 'client' ? input : raw, e = $(k + '-err');
+    f.setAttribute('aria-invalid', msg ? 'true' : 'false'); e.hidden = !msg; e.innerHTML = msg ? L.I.alert.replace('<svg', '<svg width="13" height="13"') + msg : '';
+    if (msg) f.setAttribute('aria-describedby', (f.getAttribute('aria-describedby') || '') + ' ' + k + '-err');
+  }
+  $('sample').onclick = () => { raw.value = SAMPLE; count(); pick('C263'); raw.focus(); };
+
+  const steps = [...document.querySelectorAll('#steps li')];
+  const setStep = (i, s, ms) => { steps[i].dataset.s = s; if (ms) steps[i].insertAdjacentHTML('beforeend', ` <span class="ms">${ms}</span>`); };
+  const degraded = document.documentElement.dataset.degraded === '1';
+
+  function showNeedsReview() {
+    $('result').innerHTML = `
+      <div class="card-head"><h3>Parsed · needs review</h3><a class="mono" href="s04-order-detail.html?variant=needs-review">ORD-20261104-0274</a></div>
+      <div class="card-pad stack-sm">
+        <div class="notice notice-review" role="status">${L.I.alert}<div><strong>1 field missing: destination pincode.</strong> A fix request to the client was drafted. It auto-sends at <b class="mono">11:08 IST</b> unless you complete or send it first. <span class="countdown" data-due="${new Date(L.now().getTime() + 30 * 60000).toISOString()}"></span></div></div>
+        <table class="extract"><tbody>
+          <tr><td>Client</td><td>C263 · Akash Home Essentials Ltd ${L.prov('staff', 'picked')}</td></tr>
+          <tr><td>Commitment</td><td class="mono">same_day ${L.prov('email', 'in text')}</td></tr>
+          <tr><td>Street</td><td>Plot 14, Sector 29 ${L.prov('email', 'in text')}</td></tr>
+          <tr><td>City</td><td>Gurugram ${L.prov('email', 'in text')}</td></tr>
+          <tr><td>Pincode</td><td><span class="missing-val">missing</span> ${L.prov('missing', 'not in text')}</td></tr>
+          <tr><td>Contact</td><td class="mono">9811042276 ${L.prov('email', 'in text')}</td></tr>
+          <tr><td>Line 1</td><td><span class="mono">SKU-HE-0142</span> Steel storage rack 5-tier × 40 ${L.prov('email', 'alias match')}</td></tr>
+          <tr><td>Line 2</td><td><span class="mono">SKU-HE-0377</span> Modular shoe cabinet, walnut × 25 ${L.prov('email', 'alias match')}</td></tr>
+          <tr><td>Requested carrier</td><td class="mono">D · Tejpath Transport ${L.prov('email', 'in text')}</td></tr>
+        </tbody></table>
+        <p class="subtle" style="font-size:12px">Received 09:42 IST, after the 08:00 cutoff: CUTOFF_MISS is already known. ${degraded ? L.tag('degraded', 'Rule-based extractor') : L.tag('ok', 'LLM extractor')}</p>
+        <div class="row"><a class="btn btn-primary" href="s04-order-detail.html?variant=needs-review">Open order and fill pincode</a><a class="btn" href="s05-review.html">Go to review queue</a></div>
+      </div>`;
+    L.countdowns();
+  }
+
+  async function run() {
+    $('pipe-status').textContent = 'Processing…';
+    $('submit').disabled = true; $('submit').textContent = 'Parsing…';
+    $('result').innerHTML = `<div class="card-pad stack-sm">${Array.from({ length: 7 }, (_, i) => `<span class="skel" style="width:${[60, 85, 70, 90, 50, 75, 65][i]}%"></span>`).join('')}</div>`;
+    const wait = (ms) => new Promise((r) => setTimeout(r, matchMedia('(prefers-reduced-motion: reduce)').matches ? 0 : ms));
+    setStep(0, 'running'); await wait(700); setStep(0, degraded ? 'degraded' : 'ok', degraded ? 'rules · 38 ms' : 'llm · 6.2 s');
+    setStep(1, 'running'); await wait(400); setStep(1, 'ok', '4 ms');
+    for (let i = 2; i < 8; i++) setStep(i, 'stopped');
+    $('pipe-status').innerHTML = 'Stopped at address check: <b>needs_review</b>';
+    $('submit').disabled = false; $('submit').textContent = 'Parse and score';
+    showNeedsReview();
+    if (degraded) L.toast('LLM unavailable: parsed with the rule-based extractor. Risk scoring is unaffected.', 'degraded');
+  }
+
+  $('p-free').addEventListener('submit', (e) => {
+    e.preventDefault();
+    let bad = false;
+    if (!chosen) { setErr('client', 'Pick the client this order is from.'); bad = true; }
+    if (!raw.value.trim()) { setErr('raw', 'Paste the message text.'); bad = true; }
+    if (bad) { (chosen ? raw : input).focus(); return; }
+    if (L.VARIANT === 'rate-limited') {
+      $('form-notice').innerHTML = `<div class="notice notice-error" role="alert">${L.I.alert}<div><strong>Too many submissions (429).</strong> Email intake allows 30 per minute per user. Try again in <span class="mono">41 s</span>. Your text is kept.</div></div>`; return;
+    }
+    if (L.VARIANT === 'duplicate') {
+      $('form-notice').innerHTML = `<div class="notice notice-info" role="status">${L.I.info}<div><strong>Already received.</strong> This client sent the same message at 09:42 IST. No second order was created. <a href="s04-order-detail.html">Open ORD-20261104-0007</a></div></div>`; return;
+    }
+    run();
+  });
+
+  // Prototype states
+  if (L.VARIANT === 'too-long') { raw.value = SAMPLE.repeat(26).slice(0, 12480); count(); pick('C190'); $('form-notice').innerHTML = `<div class="notice notice-review" role="status">${L.I.alert}<div><strong>12,480 characters.</strong> Over 12,000 the text is not sent to the LLM: the order is saved with every field missing and goes to review. Trim quoted replies to parse it.</div></div>`; }
+  if (L.STATE === 'loading' || ['rate-limited', 'duplicate'].includes(L.VARIANT)) { raw.value = SAMPLE; count(); pick('C263'); }
+  if (L.STATE === 'loading') { setStep(0, degraded ? 'degraded' : 'ok', 'rules · 38 ms'); setStep(1, 'running'); $('pipe-status').textContent = 'Processing… 2 of 8'; $('submit').disabled = true; $('submit').textContent = 'Parsing…'; $('result').innerHTML = `<div class="card-pad stack-sm">${Array.from({ length: 7 }, (_, i) => `<span class="skel" style="width:${[60, 85, 70, 90, 50, 75, 65][i]}%"></span>`).join('')}</div>`; }
+  if (L.STATE === 'error') { raw.value = SAMPLE; count(); pick('C263'); setStep(0, 'ok'); L.toast('Order not saved: database unavailable (503). Your text is kept.', 'error'); $('form-notice').innerHTML = `<div class="notice notice-error" role="alert">${L.I.alert}<div><strong>The order wasn’t saved.</strong> The API returned 503 (database unavailable). Your text is kept here; retry in a moment. <span class="mono subtle">request_id 0c41-7d2a</span></div></div>`; }
+  if (L.VARIANT === 'submitted') { raw.value = SAMPLE; count(); pick('C263'); setStep(0, degraded ? 'degraded' : 'ok', degraded ? 'rules · 38 ms' : 'llm · 6.2 s'); setStep(1, 'ok', '4 ms'); for (let i = 2; i < 8; i++) setStep(i, 'stopped'); $('pipe-status').innerHTML = 'Stopped at address check: <b>needs_review</b>'; showNeedsReview(); }
+});
+</script>
+</body>
+</html>

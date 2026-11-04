@@ -1,0 +1,42 @@
+<!doctype html>
+<html lang="en-IN">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Simulated inbox · Control Tower</title>
+<link rel="stylesheet" href="assets/tokens.css"><link rel="stylesheet" href="assets/app.css">
+<script src="assets/app.js"></script>
+</head>
+<body data-screen="S-11 /inbox" data-crumb="Act / Simulated inbox" data-states="success,loading,error" data-variants="no-order-ref,not-in-review">
+<main id="page" tabindex="-1">
+  <div class="page-head"><div><h1>Simulated inbox</h1><p>Stand in for a client replying to a fix request. The reply is matched by the order reference in the subject, and only the missing fields can be filled.</p></div><span class="tag tag-neutral">No real mailbox</span></div>
+  <div class="grid">
+    <form class="c-6 card card-pad stack" id="f" novalidate aria-label="Compose reply">
+      <div class="field"><label for="from">From</label><input class="input mono" id="from" value="karthik.rao@ashokafmcg.example"></div>
+      <div class="field"><label for="sub">Subject</label><input class="input" id="sub" value="Re: ORD-20261104-0142 address" aria-describedby="sub-h"><span class="hint" id="sub-h">Must contain an ORD-… reference.</span></div>
+      <div class="field"><label for="body">Body</label><textarea class="textarea" id="body" style="min-height:160px">Hi, pincode is 560034 and you can call me on 9845012345. Thanks, Karthik</textarea></div>
+      <div class="row" style="justify-content:flex-end"><button class="btn btn-primary" type="submit">Send reply</button></div>
+    </form>
+    <section class="c-6 card" id="res" aria-live="polite"><div class="state"><h4>No reply sent yet</h4><p>The matched order and the fields it filled appear here.</p></div></section>
+  </div>
+</main>
+<script>
+document.addEventListener('DOMContentLoaded', () => {
+  const L = LML, $ = (id) => document.getElementById(id);
+  $('f').querySelector('button').innerHTML = L.I.send + 'Send reply';
+  const show = () => {
+    if (L.STATE === 'loading') return $('res').innerHTML = '<div class="card-pad stack-sm"><span class="skel" style="width:50%"></span><span class="skel" style="width:80%"></span></div>';
+    if (L.STATE === 'error') return $('res').innerHTML = L.stateBlock('error', { title: 'Reply not processed', body: 'simulateInboundReply failed. Nothing was changed.' });
+    if (L.VARIANT === 'no-order-ref' || !/ORD-\d{8}-\d{4}/.test($('sub').value)) return $('res').innerHTML = `<div class="card-pad"><div class="notice notice-error" role="alert">${L.I.alert}<div><strong>No order reference found (404).</strong> Add the order ID, like ORD-20261104-0142, to the subject.</div></div></div>`;
+    if (L.VARIANT === 'not-in-review') return $('res').innerHTML = `<div class="card-pad"><div class="notice notice-info" role="status">${L.I.info}<div><strong>ORD-20261104-0007 isn’t waiting for client details (409).</strong> It was completed at 10:31, so the reply was not applied.</div></div></div>`;
+    $('res').innerHTML = `<div class="card-head"><h3>Matched <a class="mono" href="s04-order-detail.html">ORD-20261104-0142</a></h3>${L.tag('ok', 'Fix request completed')}</div>
+      <div class="card-pad stack-sm"><table class="data"><thead><tr><th>Field</th><th>Value</th><th>Source</th></tr></thead><tbody>
+      <tr><td class="mono">destination.pincode</td><td class="mono">560034</td><td>${L.prov('client', 'client · reply')}</td></tr>
+      <tr><td class="mono">contact</td><td class="mono">9845012345</td><td>${L.prov('client', 'client · reply')}</td></tr></tbody></table>
+      <p class="muted" style="font-size:13px">Order re-validated and re-scored: still <b>HIGH</b> (cutoff miss). Update link revoked. Audit actor <span class="mono">client</span>.</p></div>`;
+  };
+  $('f').addEventListener('submit', (e) => { e.preventDefault(); show(); });
+  if (L.STATE !== 'success' || L.VARIANT) show();
+});
+</script>
+</body>
+</html>

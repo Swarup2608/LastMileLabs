@@ -1,0 +1,283 @@
+<!doctype html>
+<html lang="en-IN">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>ORD-20261104-0007 · Control Tower</title>
+<link rel="stylesheet" href="assets/tokens.css"><link rel="stylesheet" href="assets/app.css">
+<script>if (new URLSearchParams(location.search).get('variant') === 'needs-review') window.LML_NOW = '2026-11-04T09:58:00+05:30';</script>
+<script src="assets/app.js"></script>
+<style>
+  .verdict { display: grid; grid-template-columns: auto 1fr auto; gap: 24px; padding: 20px; align-items: start; }
+  .verdict .figs { display: flex; gap: 28px; }
+  .verdict .explain { font-size: 14px; line-height: 22px; max-width: 72ch; }
+  .actions-list { list-style: none; margin: 8px 0 0; padding: 0; display: flex; flex-direction: column; gap: 6px; font-size: 13px; }
+  .actions-list li { display: flex; gap: 8px; align-items: baseline; }
+  .actions-list .mono { font-size: 11.5px; color: var(--text-muted); min-width: 120px; }
+  .rank { font-size: 12.5px; }
+  .rank td { height: 30px; }
+  .ship-meta { display: flex; flex-wrap: wrap; gap: 6px 16px; font-size: 12.5px; color: var(--text-muted); }
+  .ship-meta b { color: var(--text); font-weight: 500; }
+  .rationale { font-size: 12.5px; padding: 8px 12px; background: var(--sunken); border-radius: var(--radius-sm); }
+  .eta { display: grid; grid-template-columns: repeat(3, 1fr); gap: 0; border: 1px solid var(--border); border-radius: var(--radius-sm); }
+  .eta > div { padding: 8px 12px; border-right: 1px solid var(--border); } .eta > div:last-child { border-right: 0; }
+  .eta .label { font: 600 10.5px/16px var(--font-sans); letter-spacing: .06em; text-transform: uppercase; color: var(--text-muted); }
+  .eta .v { font: 500 13px var(--font-mono); white-space: nowrap; }
+  .fillrow { display: grid; grid-template-columns: 1fr auto; gap: 8px; align-items: end; }
+  @media (max-width: 1023px) { .verdict { grid-template-columns: 1fr; } .verdict .figs { flex-wrap: wrap; } }
+</style>
+</head>
+<body data-screen="S-04 /orders/[id]" data-crumb="Control tower / Orders / ORD-20261104-0007" data-nav="s02-orders.html" data-variants="needs-review,allocation-blocked,stale-409">
+<main id="page" tabindex="-1">
+  <div class="page-head">
+    <div>
+      <div class="row" style="margin-bottom:6px"><span class="tag tag-accent">Live</span><span class="tag tag-neutral">Email</span><span class="tag tag-neutral" id="status-tag">Scored</span><span class="subtle" style="font-size:12px">Received <span class="mono">04 Nov 2026, 09:42 IST</span> · version <span class="mono" id="ver">v4</span></span></div>
+      <h1><span class="mono" style="font-family:var(--font-mono);font-size:22px;font-weight:500">ORD-20261104-0007</span></h1>
+      <p><span class="mono subtle">C263</span> Akash Home Essentials Ltd · Tier 1 · SLA penalty clause <b>Y</b> · <a href="s08-clients.html">at-risk client</a></p>
+    </div>
+    <div class="row"><button class="btn" id="rerun">Rerun pipeline</button><button class="btn btn-danger" id="discard">Discard order</button></div>
+  </div>
+
+  <div id="top-notice"></div>
+
+  <!-- Verdict: the focal point -->
+  <section class="card" aria-labelledby="h-verdict" style="margin:16px 0 24px">
+    <div class="verdict" id="verdict"></div>
+  </section>
+
+  <div class="grid">
+    <div class="c-8 stack">
+      <div class="kicker"><span class="n">01</span><h2>Allocation &amp; shipments</h2><span class="aside">Nearest warehouse can’t fill everything: split into 2 · <span class="tag tag-synthetic">Synthetic stock</span></span></div>
+      <div id="ships" class="stack"></div>
+
+      <div class="kicker"><span class="n">02</span><h2>Parsed order</h2><span class="aside">Every value shows where it came from</span></div>
+      <section class="card" id="parsed"></section>
+
+      <div class="kicker"><span class="n">03</span><h2>Warehouse ranking</h2><span class="aside">By distance to Gurugram · checkInventory is read-only</span></div>
+      <section class="card table-wrap"><table class="data rank" aria-label="Warehouse ranking"><thead><tr><th>Rank</th><th>Warehouse</th><th class="num">km</th><th class="num">Extra transit</th><th>SKU-HE-0142 ×40</th><th>SKU-HE-0377 ×25</th></tr></thead><tbody id="rank"></tbody></table></section>
+    </div>
+
+    <aside class="c-4 stack" aria-label="Communication and history">
+      <div class="kicker"><span class="n">04</span><h2>Client messages</h2></div>
+      <section class="card" id="notice-card"></section>
+      <section class="card" id="fix-card"></section>
+      <div class="kicker"><span class="n">05</span><h2>Pipeline</h2><span class="aside">rules v1</span></div>
+      <section class="card card-pad"><ol class="steps" id="steps"></ol></section>
+      <div class="kicker"><span class="n">06</span><h2>Audit timeline</h2><span class="aside">listAudit(order)</span></div>
+      <section class="card card-pad"><ol class="timeline" id="audit"></ol></section>
+    </aside>
+  </div>
+
+  <!-- Discard dialog -->
+  <div class="scrim" id="dlg-discard" role="dialog" aria-modal="true" aria-labelledby="dd-h">
+    <div class="dialog">
+      <header><h2 id="dd-h">Discard ORD-20261104-0007?</h2></header>
+      <div class="body"><p>The order stops processing, any open fix request is cancelled and its update link is revoked. The audit log keeps everything.</p>
+        <div class="field"><label for="dd-r">Reason (required)</label><input class="input" id="dd-r" placeholder="e.g. Client confirmed duplicate of PO 88213"></div></div>
+      <footer><button class="btn" onclick="LML.dialog('dlg-discard',false)">Keep order</button><button class="btn btn-danger" id="dd-go" style="background:var(--danger-solid);color:var(--text-inverse);border-color:var(--danger-solid)" disabled>Discard order</button></footer>
+    </div>
+  </div>
+  <!-- Change carrier dialog (BAD_LANE pick needs a reason) -->
+  <div class="scrim" id="dlg-carrier" role="dialog" aria-modal="true" aria-labelledby="dc-h">
+    <div class="dialog">
+      <header><h2 id="dc-h">Change carrier for S1</h2></header>
+      <div class="body">
+        <div class="field"><label for="dc-c">Carrier</label><select class="select" id="dc-c"><option value="F">F · Pavanputra Logistics · ₹1,052 risk-adjusted (suggested)</option><option value="E">E · Nandi Road Carriers · ₹1,199</option><option value="B">B · Sarathi Couriers · ₹1,324</option><option value="A">A · Vayuvega Express · ₹1,343</option><option value="C">C · Konark Freightways · ₹1,437</option><option value="D">D · Tejpath Transport · BAD LANE</option></select></div>
+        <div class="field" id="dc-why" hidden><label for="dc-r">Override reason (required for a bad lane)</label><input class="input" id="dc-r"></div>
+        <p class="subtle" style="font-size:12px">Saving re-scores this shipment (setShipmentCarrier, expected_version v4).</p>
+      </div>
+      <footer><button class="btn" onclick="LML.dialog('dlg-carrier',false)">Cancel</button><button class="btn btn-primary" id="dc-go">Save and re-score</button></footer>
+    </div>
+  </div>
+</main>
+
+<script>
+document.addEventListener('DOMContentLoaded', () => {
+  const L = LML, $ = (id) => document.getElementById(id), V = L.VARIANT;
+  $('rerun').innerHTML = L.I.refresh + 'Rerun pipeline';
+  const degraded = document.documentElement.dataset.degraded === '1';
+  const PEN = 18190; // ₹15,300 clause Y + ₹2,890 redelivery (D-06)
+
+  const CAND = [ // W2 Gurugram -> North; clean late from lane_stats; risk-adj = rate + late × ₹2,890 (D-20)
+    ['F', 893, 18, 0.055, 1052, false], ['E', 1020, 18, 0.062, 1199, false], ['B', 1148, 18, 0.061, 1324, false],
+    ['A', 1190, 18, 0.053, 1343, false], ['C', 1275, 18, 0.056, 1437, false], ['D', 978, 18, 0.457, 2299, true],
+  ];
+  const S = {
+    applied: false,
+    ships: [
+      { id: 'S1', wh: 'W2 Gurugram', rank: 1, km: 18, line: 'SKU-HE-0142 · Steel storage rack 5-tier × 40', stockOut: false, carrier: 'D', src: 'input',
+        before: { causes: ['CUTOFF_MISS', 'BAD_LANE'], p: 0.71 }, after: { causes: ['CUTOFF_MISS'], p: 0.41 } },
+      { id: 'S2', wh: 'W1 Delhi', rank: 2, km: 32, line: 'SKU-HE-0377 · Modular shoe cabinet, walnut × 25', stockOut: true, carrier: 'D', src: 'input',
+        before: { causes: ['CUTOFF_MISS', 'BAD_LANE', 'STOCK_OUT'], p: 0.79 }, after: { causes: ['CUTOFF_MISS', 'STOCK_OUT'], p: 0.58 } },
+    ],
+  };
+  const cur = (sh) => (sh.carrier === 'D' ? sh.before : sh.after);
+
+  function verdict(animate) {
+    if (V === 'needs-review') {
+      $('verdict').innerHTML = `<div>${L.risk('HIGH', true)}</div>
+        <div class="stack-sm"><h2 id="h-verdict" style="font:500 20px/28px var(--font-display)">Order-level risk only: waiting for the pincode</h2>
+          <div class="row">${L.cause('CUTOFF_MISS')}${L.cause('INCOMPLETE_ADDRESS')}${L.cause('STOCK_OUT', true)}${L.cause('BAD_LANE', true)}</div>
+          <p class="explain muted">Received at 09:42 IST, after the 08:00 cutoff, and the address has no pincode. Stock and carrier can’t be checked until the address is complete, so those causes are <b>unknown</b>, not cleared.</p></div>
+        <div class="kpi"><span class="label">₹ at risk <span class="tag tag-projected">Projected</span></span><span class="value projected-num">₹12,915</span><span class="sub">p_late 0.71 · order level</span></div>`;
+      return;
+    }
+    const p = Math.max(...S.ships.map((s) => cur(s).p)), inr = S.ships.reduce((a, s) => a + Math.round(cur(s).p * PEN), 0);
+    const causes = [...new Set(S.ships.flatMap((s) => cur(s).causes))];
+    const text = S.applied
+      ? 'This same-day order arrived at 09:42, after the 08:00 pick-list cutoff, so it is picked on 05 Nov and arrives 06 Nov, a day after the promised 05 Nov. The cabinets are not stocked in Gurugram and ship from Delhi. Carrier F replaces the requested Tejpath (D), which runs 45.7% late on North lanes.'
+      : 'This same-day order arrived at 09:42, after the 08:00 pick-list cutoff, so it is picked on 05 Nov and arrives 06 Nov, a day after the promised 05 Nov. The client asked for Tejpath (D), which runs 45.7% late on North lanes; switching both shipments to F removes that cause. The cabinets are not stocked in Gurugram and ship from Delhi.';
+    $('verdict').innerHTML = `<div>${L.risk('HIGH', true).replace('class="risk', `class="risk${animate ? ' enter' : ''}`)}</div>
+      <div class="stack-sm">
+        <h2 id="h-verdict" style="font:500 20px/28px var(--font-display)">Will miss the promised date unless re-promised</h2>
+        <div class="row">${causes.map((c) => L.cause(c)).join('')}</div>
+        <p class="explain">${text} <span class="tag ${degraded ? 'tag-degraded' : 'tag-ok'}">${degraded ? 'Template explanation' : 'LLM explanation'}</span></p>
+        <ul class="actions-list" aria-label="Recommended actions">
+          <li><span class="mono">REPROMISE</span><span>Tell the client the new date, 06 Nov (draft ready in Approvals)</span></li>
+          ${S.applied ? '' : '<li><span class="mono">SWITCH_CARRIER</span><span>Use the suggested carrier F on S1 and S2 <button class="btn btn-sm" id="apply-all" style="margin-left:6px">Apply suggestion to both</button></span></li>'}
+          <li><span class="mono">REVIEW_STOCK_SOURCE</span><span>S2 ships from W1 Delhi (rank 2), +14 km</span></li>
+        </ul>
+      </div>
+      <div class="figs">
+        <div class="kpi"><span class="label">p_late</span><span class="value mono${animate ? ' changed' : ''}">${p.toFixed(2)}</span><span class="sub">max over shipments</span></div>
+        <div class="kpi"><span class="label">₹ at risk <span class="tag tag-projected">Projected</span></span><span class="value projected-num${animate ? ' changed' : ''}">${L.inr(inr)}</span><span class="sub">sum over shipments</span></div>
+      </div>`;
+    $('apply-all')?.addEventListener('click', applyAll);
+  }
+
+  function ships() {
+    if (V === 'needs-review') { $('ships').innerHTML = `<section class="card">${L.stateBlock('empty', { title: 'Allocation waits for a complete address', body: 'Warehouses are ranked by distance to the destination city, so stock and carriers are checked once the pincode is filled.' })}</section>`; return; }
+    if (V === 'allocation-blocked') { $('ships').innerHTML = `<section class="card card-pad"><div class="notice notice-error" role="status">${L.I.alert}<div><strong>Allocation blocked.</strong> SKU-HE-0377 × 25 is not fully stocked at any warehouse (largest: W6 Kochi, 18). Action <span class="mono">REVIEW_STOCK_SOURCE</span>: change the quantity with the client or split the line manually.</div></div></section>`; return; }
+    $('ships').innerHTML = S.ships.map((sh) => {
+      const c = cur(sh), level = 'HIGH';
+      return `<article class="ship" aria-labelledby="h-${sh.id}">
+        <div class="ship-head">
+          <h4 id="h-${sh.id}">${sh.id}</h4>${L.risk(level)}<span class="row" style="gap:4px">${c.causes.map((x) => L.cause(x)).join('')}</span>
+          <span style="margin-left:auto" class="mono">p_late ${c.p.toFixed(2)} · <span class="projected-num" style="padding-bottom:2px">${L.inr(Math.round(c.p * PEN))}</span></span>
+        </div>
+        <div class="ship-body">
+          <div class="stack-sm">
+            <div class="ship-meta"><span>From <b>${sh.wh}</b> (rank ${sh.rank})</span><span><b>${sh.km} km</b> · local</span>${sh.stockOut ? '<span><b>Stock-out at nearest</b></span>' : ''}</div>
+            <div style="font-size:13px">${sh.line}</div>
+            <div class="eta"><div><div class="label">Pick list</div><div class="v">05 Nov</div></div><div><div class="label">Promised</div><div class="v">05 Nov</div></div><div><div class="label">ETA <span class="tag tag-projected" style="height:15px;font-size:9px">Proj.</span></div><div class="v" style="color:var(--risk-high-fg)">06 Nov +1d</div></div></div>
+            <div class="rationale"><b>Carrier:</b> <span class="mono">${sh.carrier}</span> ${L.prov(sh.carrier === 'D' ? 'input' : 'staff', sh.carrier === 'D' ? 'requested in email' : 'changed by Priya Raman')}
+              ${sh.carrier === 'D' ? `<br><b>Suggestion:</b> <span class="mono">F</span> ${L.prov('suggested', degraded ? 'fallback' : 'llm')} Lowest risk-adjusted cost among eligible carriers (₹1,052). D is a bad lane on North (45.7% clean late).` : ''}</div>
+            <div class="row"><button class="btn btn-sm" data-change="${sh.id}">Change carrier</button><button class="btn btn-sm btn-ghost" data-inv="${sh.id}">Check stock</button></div>
+          </div>
+          <div class="table-wrap"><table class="data cand" aria-label="Carrier candidates for ${sh.id}"><thead><tr><th>Carrier</th><th class="num">Rate</th><th class="num">Late</th><th class="num">Risk-adj.</th></tr></thead><tbody>
+            ${CAND.map(([id, rate, km, late, adj, bad]) => `<tr class="${bad ? 'ineligible' : ''}${id === sh.carrier ? ' chosen' : ''}">
+              <td class="carrier mono">${id}${id === 'F' ? ' <span class="tag tag-projected" style="height:15px;font-size:9px">Pick</span>' : ''}${bad ? ' <span class="tag tag-danger" style="height:15px;font-size:9px">Bad lane</span>' : ''}${id === sh.carrier ? ' <span class="tag tag-neutral" style="height:15px;font-size:9px">Current</span>' : ''}</td>
+              <td class="num mono">${L.inr(rate)}</td><td class="num mono">${(late * 100).toFixed(1)}%</td><td class="num mono">${bad ? '—' : L.inr(adj)}</td></tr>`).join('')}
+          </tbody></table></div>
+        </div></article>`;
+    }).join('');
+    document.querySelectorAll('[data-change]').forEach((b) => b.onclick = () => L.dialog('dlg-carrier', true));
+    document.querySelectorAll('[data-inv]').forEach((b) => b.onclick = () => L.toast('checkInventory: W2 Gurugram has 64 × SKU-HE-0142, 0 × SKU-HE-0377 (synthetic, read-only)'));
+  }
+
+  function applyAll() {
+    S.ships.forEach((s) => (s.carrier = 'F')); S.applied = true;
+    $('ver').textContent = 'v5';
+    verdict(true); ships();
+    audit.unshift(['10:39', 'Carrier changed D → F on S1, S2. Re-scored: BAD_LANE cleared, still HIGH (cutoff miss)', 'Priya Raman · cs_agent', 'staff']);
+    drawAudit(true);
+    L.toast('Carrier F applied to S1 and S2. Risk re-scored: still HIGH because of the cutoff miss.');
+  }
+
+  function parsed() {
+    const rows = [
+      ['Commitment', 'same_day', 'email'], ['Street', 'Plot 14, Sector 29', 'email'], ['City', 'Gurugram', 'email'],
+      ['Pincode', V === 'needs-review' ? null : '122001', V === 'needs-review' ? 'missing' : 'client'],
+      ['Contact', '9811042276', 'email'], ['Requested carrier', 'D', 'email'],
+      ['Line 1', 'SKU-HE-0142 × 40', 'email'], ['Line 2', 'SKU-HE-0377 × 25', 'email'],
+    ];
+    $('parsed').innerHTML = `<div class="table-wrap"><table class="data"><thead><tr><th>Field</th><th>Value</th><th>Source</th></tr></thead><tbody>
+      ${rows.map(([k, v, src]) => `<tr><td>${k}</td><td class="mono">${v ?? '<span style="color:var(--danger-fg)">missing</span>'}</td><td>${L.prov(src, src === 'client' ? 'client · update link' : src === 'missing' ? 'not in email' : 'email text')}</td></tr>`).join('')}
+    </tbody></table></div>
+    ${V === 'needs-review' ? `<form class="card-pad fillrow" id="fill" novalidate style="border-top:1px solid var(--border)">
+      <div class="field"><label for="pin">Fill destination pincode</label><input class="input mono" id="pin" inputmode="numeric" placeholder="6 digits, e.g. 122001" aria-describedby="pin-err"><span class="err" id="pin-err" hidden></span></div>
+      <button class="btn btn-primary" type="submit">Save and score</button></form>` : `<div class="card-foot">Address status <b>complete</b> · 0 values dropped by the no-invention check · injection flags: none</div>`}`;
+    $('fill')?.addEventListener('submit', (e) => {
+      e.preventDefault(); const v = $('pin').value.trim(), err = $('pin-err');
+      if (!/^[1-9][0-9]{5}$/.test(v)) { $('pin').setAttribute('aria-invalid', 'true'); err.hidden = false; err.textContent = 'Pincode must be 6 digits and not start with 0.'; $('pin').focus(); return; }
+      location.search = '?variant=';
+    });
+  }
+
+  function rank() {
+    const W = [['W2 Gurugram', 18, 0, '64', '0'], ['W1 Delhi', 32, 0, '22', '41'], ['W8 Mumbai', 1415, 3, '88', '12'], ['W9 Surat', 1150, 2, '0', '57'], ['W3 Hyderabad', 1560, 3, '73', '30'],
+      ['W4 Bengaluru', 2080, 4, '51', '66'], ['W7 Kolkata', 1490, 3, '19', '0'], ['W10 Bhubaneswar', 1700, 3, '0', '26'], ['W5 Chennai', 2180, 4, '58', '9'], ['W6 Kochi', 2650, 5, '40', '18']]
+      .sort((a, b) => a[1] - b[1]);
+    $('rank').innerHTML = W.map(([w, km, x, a, b], i) => {
+      const cell = (q, need) => +q >= need ? `<span class="mono">${q}</span> <span class="subtle">✓</span>` : `<span class="mono" style="color:var(--text-muted)">${q}</span> <span class="tag tag-neutral" style="height:16px">short</span>`;
+      const used = (V !== 'needs-review' && V !== 'allocation-blocked') && (i === 0 || i === 1);
+      return `<tr${used ? ' style="background:var(--projected-bg)"' : ''}><td class="mono">${i + 1}</td><td>${w}${used ? ` <span class="tag tag-neutral" style="height:16px">${i === 0 ? 'S1' : 'S2'}</span>` : ''}</td><td class="num mono">${km.toLocaleString('en-IN')}</td><td class="num mono">${x ? '+' + x + ' d' : '0'}</td><td>${cell(a, 40)}</td><td>${cell(b, 25)}</td></tr>`;
+    }).join('');
+    if (V === 'needs-review') $('rank').innerHTML = `<tr><td colspan="6">${L.stateBlock('empty', { title: 'Not ranked yet', body: 'Ranking needs the destination city and a complete address.' })}</td></tr>`;
+  }
+
+  function messages() {
+    if (V === 'needs-review') {
+      $('notice-card').innerHTML = `<div class="card-head"><h3>Delay notice</h3>${L.tag('neutral', 'None')}</div><div class="card-pad muted" style="font-size:13px">Drafted automatically once the order scores HIGH. It can’t be approved while the order needs review.</div>`;
+      $('fix-card').innerHTML = `<div class="card-head"><h3>Address-fix request</h3>${L.tag('degraded', 'Draft')}</div>
+        <div class="card-pad stack-sm"><div class="countdown" data-due="2026-11-04T10:12:00+05:30"></div>
+        <p class="muted" style="font-size:13px">Asks Rohit Bansal for the <b>destination pincode</b> only, with an update link. No ETA, risk or ₹ content.</p>
+        <div><button class="seal" id="send-now">${L.I.send}Send fix request now</button><p class="seal-note">Sends as Priya Raman · cs_agent (simulated)</p></div></div>`;
+      $('send-now').onclick = () => { $('fix-card').querySelector('.card-pad').innerHTML = `<div class="notice notice-ok" role="status">${L.I.check}<div><strong>Sent (simulated) at ${L.ist(L.now())} IST.</strong> Update link valid for 72 h.</div></div>`; L.toast('Fix request sent (simulated). Audit: fix_request.sent · manual'); };
+      return;
+    }
+    $('notice-card').innerHTML = `<div class="card-head"><h3>Delay notice</h3><span class="tag tag-degraded">Awaiting approval</span></div>
+      <div class="card-pad stack-sm" style="font-size:13px"><p>New date <b class="mono">06 Nov 2026</b> for both shipments. Drafted by <span class="mono">system</span> at 10:31 from the template.</p>
+      <div class="row"><a class="btn btn-primary btn-sm" href="s06-approvals.html">Review in Approvals</a></div><p class="subtle" style="font-size:12px">Nothing reaches the client until a cs_agent or admin approves it.</p></div>`;
+    $('fix-card').innerHTML = `<div class="card-head"><h3>Address-fix request</h3><span class="tag tag-ok">Completed</span></div>
+      <div class="card-pad" style="font-size:13px"><p>Sent by <span class="mono">system</span> at 10:12 (timeout). Client filled the pincode at 10:31 via the update link. Link revoked.</p></div>`;
+  }
+
+  function stepsDraw() {
+    const st = V === 'needs-review' ? [['Intake', degraded ? 'degraded' : 'ok'], ['Address check', 'ok'], ['Warehouse rank', 'stopped'], ['Stock check', 'stopped'], ['Carrier', 'stopped'], ['Risk', 'ok'], ['Explain', 'stopped'], ['Notify', 'stopped']]
+      : [['Intake', degraded ? 'degraded' : 'ok'], ['Address check', 'ok'], ['Warehouse rank', 'ok'], ['Stock check', V === 'allocation-blocked' ? 'stopped' : 'ok'], ['Carrier', degraded ? 'degraded' : 'ok'], ['Risk', 'ok'], ['Explain', degraded ? 'degraded' : 'ok'], ['Notify', 'ok']];
+    $('steps').innerHTML = st.map(([n, s]) => `<li data-s="${s}">${n}${s === 'degraded' ? ' <span class="ms">fallback</span>' : ''}</li>`).join('');
+  }
+
+  const audit = [
+    ['10:31', 'Delay notice drafted (template)', 'system', 'sys'],
+    ['10:31', 'Risk scored HIGH · rules v1 · p_late 0.79', 'system', 'sys'],
+    ['10:31', 'Split into 2 shipments: W2 Gurugram, W1 Delhi. Carrier D kept as requested; F suggested', 'system', 'sys'],
+    ['10:31', 'Pincode 122001 submitted via update link', 'client · Rohit Bansal', 'client'],
+    ['10:12', 'Fix request sent (timeout, due 10:12)', 'system', 'sys'],
+    ['09:42', 'Needs review: destination.pincode missing. Fix request drafted', 'system', 'sys'],
+    ['09:42', 'Order created from email (rule-based extractor)', 'Priya Raman · cs_agent', 'staff'],
+  ];
+  function drawAudit(fresh) {
+    const list = V === 'needs-review' ? audit.slice(5) : audit;
+    $('audit').innerHTML = list.map(([t, w, who, k], i) => `<li${fresh && i === 0 ? ' style="animation:wash 1.2s"' : ''}><time>${t}</time><span class="dot ${k}"></span><div><div class="what">${w}</div><div class="who">${who}</div></div></li>`).join('');
+  }
+
+  // States
+  if (L.STATE === 'loading') {
+    $('verdict').innerHTML = '<span class="skel" style="width:90px;height:30px"></span><div class="stack-sm"><span class="skel" style="width:60%;height:20px"></span><span class="skel" style="width:90%"></span><span class="skel" style="width:80%"></span></div><span class="skel" style="width:120px;height:40px"></span>';
+    ['ships', 'parsed', 'notice-card', 'fix-card'].forEach((id) => $(id).innerHTML = `<div class="card-pad stack-sm"><span class="skel" style="width:40%"></span><span class="skel" style="width:85%"></span><span class="skel" style="width:70%"></span></div>`);
+    $('rank').innerHTML = L.skeletonRows(4, 6); $('audit').innerHTML = '<li><span class="skel" style="width:200px"></span></li>';
+    return;
+  }
+  if (L.STATE === 'error' || L.STATE === 'empty') {
+    document.querySelector('.grid').innerHTML = `<section class="c-12 card">${L.STATE === 'error' ? L.stateBlock('error', { title: 'This order didn’t load', body: 'getOrder failed. Nothing was changed.', code: 'INTERNAL · request_id 51aa-0e3c' }) : L.stateBlock('empty', { title: 'Order not found', body: 'ORD-20261104-9999 doesn’t exist or was discarded.', action: '<a class="btn btn-sm" href="s02-orders.html">Back to orders</a>' })}</section>`;
+    $('verdict').closest('section').remove(); return;
+  }
+  if (V === 'needs-review') {
+    $('status-tag').outerHTML = L.tag('degraded', 'Needs review'); $('ver').textContent = 'v1';
+    $('top-notice').innerHTML = `<div class="notice notice-review" role="status">${L.I.alert}<div><strong>Needs review: destination pincode is missing.</strong> Fill it below, or the fix request goes to the client automatically. <span class="countdown" data-due="2026-11-04T10:12:00+05:30"></span></div></div>`;
+  }
+  if (V === 'stale-409') $('top-notice').innerHTML = `<div class="notice notice-error" role="alert">${L.I.refresh}<div><strong>This order changed while you were looking (409).</strong> The client submitted a pincode at 10:31, so your edit wasn’t saved. <button class="btn btn-sm" onclick="location.search='?variant='">Reload order</button></div></div>`;
+  if (V === 'allocation-blocked') { $('status-tag').outerHTML = L.tag('danger', 'Allocation blocked'); }
+
+  verdict(false); ships(); parsed(); rank(); messages(); stepsDraw(); drawAudit(false); L.countdowns();
+
+  $('discard').onclick = () => L.dialog('dlg-discard', true);
+  $('dd-r').oninput = (e) => ($('dd-go').disabled = !e.target.value.trim());
+  $('dd-go').onclick = () => { L.dialog('dlg-discard', false); L.toast('Order discarded. Fix request cancelled, link revoked.'); };
+  $('dc-c').onchange = (e) => ($('dc-why').hidden = e.target.value !== 'D');
+  $('dc-go').onclick = () => { if ($('dc-c').value === 'D' && !$('dc-r').value.trim()) { $('dc-r').setAttribute('aria-invalid', 'true'); $('dc-r').focus(); return; } L.dialog('dlg-carrier', false); if ($('dc-c').value === 'F') applyAll(); };
+});
+</script>
+</body>
+</html>

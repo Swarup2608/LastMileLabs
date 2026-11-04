@@ -1,0 +1,37 @@
+<!doctype html>
+<html lang="en-IN">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Review queue · Control Tower</title>
+<link rel="stylesheet" href="assets/tokens.css"><link rel="stylesheet" href="assets/app.css">
+<script src="assets/app.js"></script>
+<style> .fill { display: flex; gap: 6px; } .fill .input { height: 30px; min-height: 30px; width: 130px; font-family: var(--font-mono); font-size: 12.5px; padding: 4px 8px; } </style>
+</head>
+<body data-screen="S-05 /review" data-crumb="Act / Review queue">
+<main id="page" tabindex="-1">
+  <div class="page-head"><div><h1>Review queue</h1><p>Orders missing a field. Fill it here, or the fix request goes to the client automatically when its timer runs out (30 min, or 07:30 IST on the pick-list day).</p></div>
+    <span class="tag tag-neutral">Sorted by due time</span></div>
+  <section class="card"><div class="table-wrap" id="wrap"></div><div class="card-foot">Demo-batch orders never auto-send, so the demo doesn’t flood the audit log.</div></section>
+</main>
+<script>
+document.addEventListener('DOMContentLoaded', () => {
+  const L = LML;
+  const ROWS = [
+    ['ORD-20261104-0274', 'C263', ['destination.pincode'], 'draft', '2026-11-04T10:42:00+05:30', false],
+    ['ORD-20261104-0142', 'C190', ['destination.pincode', 'contact'], 'draft', '2026-11-04T10:52:00+05:30', true],
+    ['ORD-20261104-0019', 'C077', ['destination.street'], 'sent_simulated', null, true],
+    ['ORD-20261104-0254', 'C002', ['line_items[1].sku'], 'draft', '2026-11-04T11:20:00+05:30', true],
+  ];
+  L.mount(document.getElementById('wrap'), { cols: 6, empty: { title: 'Nothing to review', body: 'Every order today has a complete address, contact, commitment and line items.' }, error: { title: 'The queue didn’t load', body: 'listOrders?status=needs_review failed.' } }, (el) => {
+    el.innerHTML = `<table class="data"><thead><tr><th>Order</th><th>Client</th><th>Missing</th><th>Fix request</th><th>Fill in</th><th></th></tr></thead><tbody>
+      ${ROWS.map(([id, c, miss, st, due, demo], i) => `<tr data-risk="HIGH"><td><a class="row-link" href="s04-order-detail.html?variant=needs-review">${id}</a> ${demo ? '<span class="tag tag-demo" style="height:16px">Demo</span>' : ''}</td>
+        <td>${L.CLIENTS[c]}</td><td>${miss.map((m) => `<span class="prov prov-missing">${m}</span>`).join(' ')}</td>
+        <td>${st === 'draft' ? `<span class="countdown" data-due="${due}"></span>` : L.tag('ok', 'Sent 09:31 · waiting for client')}</td>
+        <td><form class="fill" onsubmit="event.preventDefault();LML.toast('${id}: saved. Re-scoring… fix request cancelled (staff_completed).')"><label class="sr-only" for="f${i}">${miss[0]}</label><input class="input" id="f${i}" placeholder="${miss[0].includes('pincode') ? '6-digit pincode' : 'value'}"><button class="btn btn-sm">Save</button></form></td>
+        <td class="num">${st === 'draft' ? `<button class="btn btn-sm" onclick="LML.toast('${id}: fix request sent now (simulated) by ${L.USER.name}.')">${L.I.send}Send now</button>` : ''} <button class="btn btn-sm btn-ghost" style="color:var(--danger-fg)">Discard</button></td></tr>`).join('')}</tbody></table>`;
+    L.countdowns();
+  });
+});
+</script>
+</body>
+</html>

@@ -1,0 +1,74 @@
+<!doctype html>
+<html lang="en-IN">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Simulator · Control Tower</title>
+<link rel="stylesheet" href="assets/tokens.css"><link rel="stylesheet" href="assets/app.css">
+<script src="assets/app.js"></script>
+<style>
+  .ctl { display: grid; grid-template-columns: 1fr 140px; gap: 8px 16px; align-items: center; padding: 12px 0; border-bottom: 1px solid var(--border); font-size: 13px; }
+  .ctl:last-child { border-bottom: 0; }
+  .ctl small { grid-column: 1 / -1; color: var(--text-muted); font-size: 12px; }
+  input[type=range] { width: 100%; accent-color: var(--ink); }
+  .compare { display: grid; grid-template-columns: 1fr 1fr; gap: 0; }
+  .compare > div { padding: 20px; }
+  .compare > div:first-child { border-right: 1px solid var(--border); }
+  .vbar { height: 160px; display: flex; align-items: flex-end; gap: 24px; padding: 0 20px 0; border-bottom: 1px solid var(--border-strong); margin: 0 20px; }
+  .vbar div { flex: 1; display: flex; flex-direction: column; align-items: center; justify-content: flex-end; gap: 6px; height: 100%; font: 500 12px var(--font-mono); }
+  .vbar span { width: 100%; max-width: 120px; transition: height var(--dur-base) var(--ease-standard); }
+  .vbar .m span { background: var(--ink); }
+  .vbar .p span { border: 2px dashed var(--projected-line); background: var(--projected-bg); }
+</style>
+</head>
+<body data-screen="S-07 /simulator" data-crumb="Evidence / Simulator" data-states="success,loading,error">
+<main id="page" tabindex="-1">
+  <div class="page-head"><div><h1>What if we fixed the causes?</h1><p>Re-weights the 48,340 seed deliveries using the observed late rate of each cause combination. Every output here is a projection.</p></div><span class="tag tag-projected">Projected</span></div>
+  <div class="grid">
+    <section class="c-5 card card-pad" aria-labelledby="h-c">
+      <h3 id="h-c" style="font-size:14px;margin-bottom:4px">Fixes</h3>
+      <div class="ctl"><label class="switch" for="cut"><input type="checkbox" id="cut"> Enforce the 08:00 cutoff on same-day promises</label><span></span><small>Same-day orders after 08:00 are promised for the next day instead.</small></div>
+      <div class="ctl"><label for="addr">Fix incomplete addresses</label><output class="mono num" id="addr-o">0%</output><input type="range" id="addr" min="0" max="100" step="10" value="0" style="grid-column:1/-1" aria-describedby="addr-o"></div>
+      <div class="ctl"><label for="stock">Fix stock-outs at the nearest warehouse</label><output class="mono num" id="stock-o">0%</output><input type="range" id="stock" min="0" max="100" step="10" value="0" style="grid-column:1/-1"></div>
+      <div class="ctl"><label class="switch" for="lane"><input type="checkbox" id="lane"> Block the 5 bad lanes</label><span></span><small>D-North, D-South, E-West, F-East, F-South.</small></div>
+      <div class="ctl"><label class="switch" for="route"><input type="checkbox" id="route"> Fix route deviation</label><span></span><small>What a routing product could achieve at most.</small></div>
+      <div class="row" style="margin-top:12px"><button class="btn btn-sm" id="all4">The four upstream fixes</button><button class="btn btn-sm btn-ghost" id="reset">Reset</button></div>
+    </section>
+    <section class="c-7 card" aria-labelledby="h-r" id="out">
+      <div class="card-head"><h3 id="h-r">Late rate</h3><span class="subtle" style="font-size:12px" aria-live="polite" id="status">simulate · debounced 300 ms</span></div>
+      <div class="vbar" aria-hidden="true"><div class="m"><b>29.0%</b><span style="height:100%"></span>Measured</div><div class="p"><b id="pv">29.0%</b><span id="pb" style="height:100%"></span>Projected</div></div>
+      <div class="compare">
+        <div class="kpi"><span class="label">Baseline <span class="tag tag-measured">Measured</span></span><span class="value">29.0%</span><span class="sub">14,019 of 48,340 late</span></div>
+        <div class="kpi"><span class="label">With these fixes <span class="tag tag-projected">Projected</span></span><span class="value projected-num" id="proj" aria-live="polite">29.0%</span><span class="sub" id="avoid">₹0 cost avoided over six months</span></div>
+      </div>
+      <div class="card-foot">Routing-only ceiling: fixing route deviation alone can address at most <b>9.56%</b> of late deliveries (its first-match share). <span class="tag tag-measured">Measured</span></div>
+    </section>
+  </div>
+</main>
+<script>
+document.addEventListener('DOMContentLoaded', () => {
+  const L = LML, $ = (id) => document.getElementById(id);
+  if (L.STATE !== 'success') { $('out').innerHTML = L.STATE === 'loading' ? '<div class="card-pad stack-sm"><span class="skel" style="width:30%;height:20px"></span><span class="skel" style="height:160px"></span></div>' : L.stateBlock('error', { title: 'Projection failed', body: 'simulate returned an error. The controls keep your settings.' }); return; }
+  // Prototype approximation anchored to AT-11 (0.290 → 0.074 with four fixes → 0.034 with route). The API computes the real value.
+  const D = { cut: 0.0531, addr: 0.0665, stock: 0.0454, lane: 0.0511, route: 0.040 };
+  let t;
+  function calc() {
+    $('addr-o').textContent = $('addr').value + '%'; $('stock-o').textContent = $('stock').value + '%';
+    $('status').textContent = 'Projecting…';
+    clearTimeout(t); t = setTimeout(() => {
+      let r = 0.290 - ($('cut').checked ? D.cut : 0) - D.addr * $('addr').value / 100 - D.stock * $('stock').value / 100 - ($('lane').checked ? D.lane : 0) - ($('route').checked ? D.route : 0);
+      r = Math.max(r, 0.034);
+      const late = Math.round((0.290 - r) * 48340), inr = late * (2890 + 15300 * 0.494);
+      $('proj').textContent = $('pv').textContent = (r * 100).toFixed(1) + '%';
+      $('pb').style.height = (r / 0.29 * 100) + '%';
+      $('avoid').textContent = `${late.toLocaleString('en-IN')} late deliveries and ${L.cr(inr)} avoided over six months`;
+      $('status').textContent = 'Updated';
+    }, 300);
+  }
+  document.querySelectorAll('input').forEach((i) => i.addEventListener('input', calc));
+  $('all4').onclick = () => { $('cut').checked = $('lane').checked = true; $('addr').value = $('stock').value = 100; $('route').checked = false; calc(); };
+  $('reset').onclick = () => { document.querySelectorAll('input[type=checkbox]').forEach((c) => c.checked = false); $('addr').value = $('stock').value = 0; calc(); };
+  if (L.P.get('preset') === '4') $('all4').click();
+});
+</script>
+</body>
+</html>

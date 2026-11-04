@@ -1,0 +1,42 @@
+<!doctype html>
+<html lang="en-IN">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Orders · Control Tower</title>
+<link rel="stylesheet" href="assets/tokens.css"><link rel="stylesheet" href="assets/app.css">
+<script src="assets/app.js"></script>
+</head>
+<body data-screen="S-02 /orders" data-crumb="Control tower / Orders">
+<main id="page" tabindex="-1">
+  <div class="page-head"><div><h1>Orders</h1><p>Every live and demo order, newest first. Filters are kept in the URL so a view can be shared.</p></div><a class="btn btn-primary" href="s03-new-order.html">New order</a></div>
+  <section class="card">
+    <form class="card-pad row" id="filters" role="search" aria-label="Filter orders" style="gap:12px;border-bottom:1px solid var(--border)">
+      <div class="field" style="flex:1;min-width:220px"><label for="q" class="sr-only">Search</label><input class="input" id="q" placeholder="Search order ID, client or city"></div>
+      <div class="seg" role="radiogroup" aria-label="Risk level"><label><input type="radio" name="lvl" value="" checked>Any risk</label><label><input type="radio" name="lvl" value="HIGH">HIGH</label><label><input type="radio" name="lvl" value="MEDIUM">MEDIUM</label><label><input type="radio" name="lvl" value="LOW">LOW</label></div>
+      <label class="sr-only" for="st">Status</label><select class="select" id="st" style="width:auto"><option value="">Any status</option><option value="scored">Scored</option><option value="needs_review">Needs review</option><option value="allocation_blocked">Allocation blocked</option></select>
+      <label class="switch"><input type="checkbox" id="live">Live only</label>
+    </form>
+    <div class="table-wrap" id="wrap"></div>
+    <div class="card-foot" id="foot"></div>
+  </section>
+</main>
+<script>
+document.addEventListener('DOMContentLoaded', () => {
+  const L = LML, $ = (id) => document.getElementById(id);
+  const LOW = [['ORD-20261104-0012', 'C001', 'Bhubaneswar', 'standard'], ['ORD-20261104-0031', 'C002', 'Kolkata', 'next_day'], ['ORD-20261104-0046', 'C033', 'Hyderabad', 'standard']]
+    .map(([id, client, city, commitment]) => ({ id, client, city, commitment, causes: [], level: 'LOW', p: 0.05, inr: 145, status: 'scored', carrier: 'A', demo: true }));
+  const ALL = [...L.TODAY, ...LOW];
+  function draw() {
+    const q = $('q').value.toLowerCase(), lvl = document.querySelector('input[name=lvl]:checked').value, st = $('st').value, live = $('live').checked;
+    const rows = ALL.filter((r) => (!q || (r.id + L.CLIENTS[r.client] + r.city).toLowerCase().includes(q)) && (!lvl || r.level === lvl) && (!st || r.status === st) && (!live || !r.demo));
+    $('wrap').innerHTML = rows.length ? `<table class="data"><thead><tr><th>Order</th><th>Client</th><th>City</th><th>Commitment</th><th>Causes</th><th>Risk</th><th class="num">₹ at risk <span class="tag tag-projected" style="height:16px">Proj.</span></th><th>Status</th></tr></thead><tbody>
+      ${rows.map((r) => `<tr class="clickable" data-risk="${r.level}" onclick="location.href='s04-order-detail.html'"><td><a class="row-link" href="s04-order-detail.html">${r.id}</a> ${r.demo ? '<span class="tag tag-demo" style="height:16px">Demo</span>' : '<span class="tag tag-accent" style="height:16px">Live</span>'}</td><td>${L.CLIENTS[r.client]}</td><td>${r.city}</td><td class="mono">${r.commitment}</td><td>${r.causes.map((c) => L.cause(c)).join(' ') || '<span class="subtle">none</span>'}</td><td>${L.risk(r.level)}</td><td class="num mono">${L.inr(r.inr)}</td><td>${r.status === 'needs_review' ? L.tag('degraded', 'Needs review') : L.tag('neutral', 'Scored')}</td></tr>`).join('')}</tbody></table>`
+      : L.stateBlock('empty', { title: 'No orders match these filters', body: 'Clear a filter or search for a different order ID.', action: '<button class="btn btn-sm" onclick="document.getElementById(\'filters\').reset();this.dispatchEvent(new Event(\'input\',{bubbles:true}))">Clear filters</button>' });
+    $('foot').textContent = `${rows.length} of 273 orders today · page 1`;
+  }
+  L.mount($('wrap'), { cols: 8, empty: { title: 'No orders yet today', body: 'The demo batch is created on the first tick after midnight IST.' }, error: { title: 'Orders didn’t load', body: 'listOrders failed.' } }, draw);
+  if (L.STATE === 'success') $('filters').addEventListener('input', draw), $('filters').addEventListener('change', draw);
+});
+</script>
+</body>
+</html>

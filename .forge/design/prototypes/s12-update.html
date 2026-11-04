@@ -1,0 +1,47 @@
+<!doctype html>
+<html lang="en-IN">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex">
+<title>Complete your delivery details · Last Mile Labs</title>
+<link rel="stylesheet" href="assets/tokens.css"><link rel="stylesheet" href="assets/app.css">
+<script src="assets/app.js"></script>
+<style>
+  .pub { max-width: 560px; margin: 0 auto; padding: 24px 18px 48px; }
+  .pub header { display: flex; justify-content: space-between; align-items: center; padding-bottom: 14px; border-bottom: 1.5px solid var(--ink); margin-bottom: 24px; }
+  .pub h1 { font: 500 26px/32px var(--font-display); }
+  .pub .input { height: 44px; font-size: 16px; }
+  .pub .btn-primary { height: 44px; width: 100%; font-size: 15px; }
+</style>
+</head>
+<body data-screen="S-12 /update/[token]" data-public="1" data-states="success,loading,error" data-variants="expired,used,invalid,submitted">
+<main class="pub" id="main">
+  <header><span class="brand"><span class="brand-mark">LML</span><span><b>Last Mile Labs</b></span></span><span class="tag tag-synthetic">Demo</span></header>
+  <div id="view"></div>
+</main>
+<script>
+document.addEventListener('DOMContentLoaded', () => {
+  const L = LML, v = document.getElementById('view'), V = L.VARIANT;
+  const end = (title, body, kind = 'info') => v.innerHTML = `<div class="stack"><h1>${title}</h1><div class="notice notice-${kind}" role="status">${kind === 'ok' ? L.I.check : L.I.info}<div>${body}</div></div><p class="muted" style="font-size:13px">Questions? Reply to the email this link came in, quoting ORD-20261104-0007.</p></div>`;
+  if (L.STATE === 'loading') return v.innerHTML = '<div class="stack-sm"><span class="skel" style="width:70%;height:26px"></span><span class="skel" style="width:90%"></span><span class="skel" style="height:44px"></span></div>';
+  if (L.STATE === 'error') return end('Something went wrong', 'We couldn’t load this page. Please try again in a minute.', 'error');
+  if (V === 'expired') return end('This link has expired', 'Links work for 72 hours. Our team has your order and will contact you.');
+  if (V === 'used') return end('Already received', 'These details were already submitted. Thank you.', 'ok');
+  if (V === 'invalid') return end('This link isn’t valid', 'Please use the latest link from our email, or reply to that email with the details.', 'error');
+  if (V === 'submitted') return end('Thank you, Rohit', 'We have your pincode. Your order is being scheduled now. Nothing else is missing.', 'ok');
+  v.innerHTML = `<form class="stack" id="f" novalidate>
+    <div><p class="subtle mono" style="font-size:12px">ORD-20261104-0007 · Akash Home Essentials Ltd</p><h1 style="margin-top:6px">One detail is missing from your order</h1>
+      <p class="muted" style="margin-top:8px">We need it to schedule delivery to Plot 14, Sector 29, Gurugram.</p></div>
+    <div class="field"><label for="pin">Delivery pincode</label><input class="input mono" id="pin" inputmode="numeric" autocomplete="postal-code" maxlength="6" aria-describedby="pin-h pin-err" required>
+      <span class="hint" id="pin-h">6 digits, for example 122001</span><span class="err" id="pin-err" hidden></span></div>
+    <button class="btn btn-primary" type="submit">Send</button>
+    <p class="subtle" style="font-size:12px">This link works once and expires on <span class="mono">07 Nov 2026, 10:12 IST</span>.</p></form>`;
+  document.getElementById('f').addEventListener('submit', (e) => {
+    e.preventDefault(); const p = document.getElementById('pin'), er = document.getElementById('pin-err');
+    if (!/^[1-9][0-9]{5}$/.test(p.value.trim())) { p.setAttribute('aria-invalid', 'true'); er.hidden = false; er.textContent = 'Enter 6 digits; a pincode doesn’t start with 0.'; p.focus(); return; }
+    end('Thank you, Rohit', 'We have your pincode. Your order is being scheduled now. Nothing else is missing.', 'ok');
+  });
+});
+</script>
+</body>
+</html>

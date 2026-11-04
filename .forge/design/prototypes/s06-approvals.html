@@ -1,0 +1,186 @@
+<!doctype html>
+<html lang="en-IN">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Approvals · Control Tower</title>
+<link rel="stylesheet" href="assets/tokens.css"><link rel="stylesheet" href="assets/app.css">
+<script src="assets/app.js"></script>
+<style>
+  .inbox { list-style: none; margin: 0; padding: 0; }
+  .inbox li { border-bottom: 1px solid var(--border); overflow: hidden; transition: max-height var(--dur-base) var(--ease-standard), opacity var(--dur-base) var(--ease-standard); max-height: 120px; }
+  .inbox li.leaving { max-height: 0; opacity: 0; border-bottom-width: 0; }
+  .inbox button { all: unset; box-sizing: border-box; display: grid; grid-template-columns: auto 1fr auto; gap: 4px 10px; width: 100%; padding: 12px 16px; cursor: pointer; box-shadow: inset 3px 0 0 transparent; }
+  .inbox button:hover { background: var(--sunken); }
+  .inbox button:focus-visible { outline: 2px solid var(--focus); outline-offset: -2px; }
+  .inbox button[aria-current="true"] { background: var(--surface); box-shadow: inset 3px 0 0 var(--ink); }
+  .inbox .o { font: 500 12.5px var(--font-mono); }
+  .inbox .c { grid-column: 2 / 4; font-size: 12.5px; color: var(--text-muted); }
+  .inbox .t { font: 400 11.5px var(--font-mono); color: var(--text-subtle); text-align: right; }
+  .letter { font: 400 14px/23px var(--font-sans); white-space: pre-wrap; padding: 20px 24px; border: 1px solid var(--border); border-radius: var(--radius-sm); background: var(--canvas); max-width: 72ch; }
+  .letter-edit { min-height: 300px; font: 400 14px/23px var(--font-sans); }
+  .snap { display: grid; grid-template-columns: repeat(4, 1fr); border: 1px solid var(--border); border-radius: var(--radius-sm); }
+  .snap > div { padding: 10px 14px; border-right: 1px solid var(--border); } .snap > div:last-child { border-right: 0; }
+  .snap .label { font: 600 10.5px/16px var(--font-sans); letter-spacing: .06em; text-transform: uppercase; color: var(--text-muted); display: flex; gap: 4px; align-items: center; }
+  .snap .v { font: 500 14px/22px var(--font-mono); }
+  .decide { display: flex; gap: 16px; align-items: center; justify-content: space-between; padding: 16px 20px; border-top: 1px solid var(--border); background: var(--sunken); border-radius: 0 0 var(--radius-md) var(--radius-md); flex-wrap: wrap; }
+  .stamp { display: inline-flex; gap: 6px; align-items: center; font: 600 11px var(--font-mono); letter-spacing: .06em; border: 1.5px solid var(--success-fg); color: var(--success-fg); padding: 3px 7px; border-radius: 2px; transform: rotate(-1.5deg); }
+  .stamp.rej { border-color: var(--danger-fg); color: var(--danger-fg); }
+  @media (max-width: 1023px) { .snap { grid-template-columns: repeat(2, 1fr); } .snap > div:nth-child(2) { border-right: 0; } }
+</style>
+</head>
+<body data-screen="S-06 /notifications" data-crumb="Act / Approvals" data-variants="stale-draft,blocked-needs-review,viewer-role">
+<main id="page" tabindex="-1">
+  <div class="page-head">
+    <div><h1>Approvals</h1><p>Delay notices drafted from each order’s facts. Nothing is sent to a client until you approve it, and every decision is recorded with your name.</p></div>
+    <div class="row"><span class="tag tag-neutral">Sending is simulated</span></div>
+  </div>
+
+  <div class="grid">
+    <section class="c-4 card" aria-label="Notification list" style="align-self:start">
+      <div class="tabs" role="tablist" style="padding:0 8px">
+        <button role="tab" id="tab-d" aria-selected="true" aria-controls="panel">Drafts <span class="mono" id="n-drafts">6</span></button>
+        <button role="tab" id="tab-h" aria-selected="false" aria-controls="panel" tabindex="-1">History</button>
+      </div>
+      <div role="tabpanel" id="panel" aria-labelledby="tab-d"><ul class="inbox" id="list"></ul></div>
+    </section>
+
+    <section class="c-8 card" id="detail" aria-live="polite" style="align-self:start"></section>
+  </div>
+
+  <div class="scrim" id="dlg-approve" role="dialog" aria-modal="true" aria-labelledby="da-h" aria-describedby="da-d">
+    <div class="dialog">
+      <header><h2 id="da-h">Approve and send this notice?</h2></header>
+      <div class="body" id="da-d"></div>
+      <footer>
+        <button class="btn" onclick="LML.dialog('dlg-approve',false)" autofocus>Go back</button>
+        <button class="seal" id="da-go"></button>
+      </footer>
+    </div>
+  </div>
+  <div class="scrim" id="dlg-reject" role="dialog" aria-modal="true" aria-labelledby="dr-h">
+    <div class="dialog">
+      <header><h2 id="dr-h">Reject this draft</h2></header>
+      <div class="body"><p>The draft is closed and not sent. The order keeps its risk and actions.</p>
+        <div class="field"><label for="dr-r">Reason (required, saved in the audit log)</label><textarea class="input" id="dr-r" rows="3" style="min-height:80px" placeholder="e.g. Called Rohit at 10:45; he accepted 05 Nov on the phone."></textarea><span class="err" id="dr-err" hidden>Give a reason so the next person knows why.</span></div></div>
+      <footer><button class="btn" onclick="LML.dialog('dlg-reject',false)">Cancel</button><button class="btn btn-danger" id="dr-go">Reject draft</button></footer>
+    </div>
+  </div>
+</main>
+
+<script>
+document.addEventListener('DOMContentLoaded', () => {
+  const L = LML, $ = (id) => document.getElementById(id), V = L.VARIANT;
+  const role = V === 'viewer-role' ? 'viewer' : 'cs_agent';
+  const DRAFTS = [
+    { id: 'N-7731', order: 'ORD-20261104-0007', client: 'C263', contact: 'Rohit Bansal', level: 'HIGH', at: '10:31', by: 'system', mode: 'template', promised: '05 Nov', eta: '06 Nov', p: 0.79, causes: ['CUTOFF_MISS', 'BAD_LANE', 'STOCK_OUT'], items: 'Steel storage rack 5-tier × 40; Modular shoe cabinet, walnut × 25', why: 'was received at 09:42 IST, after our 08:00 dispatch cutoff for same-day orders, and part of it ships from our Delhi warehouse', status: 'scored', stale: V === 'stale-draft' },
+    { id: 'N-7718', order: 'ORD-20261104-0211', client: 'C055', contact: 'Sneha Ghosh', level: 'HIGH', at: '09:15', by: 'system', mode: 'template', promised: '05 Nov', eta: '06 Nov', p: 0.64, causes: ['CUTOFF_MISS'], items: 'Mixer grinder 750 W × 60', staleWhy: 'The order was re-scored at 09:58 when the stock check found the nearest warehouse short.', why: 'was received at 08:47 IST, after our 08:00 dispatch cutoff for same-day orders', status: 'scored', stale: true },
+    { id: 'N-7702', order: 'ORD-20261104-0142', client: 'C190', contact: 'Karthik Rao', level: 'HIGH', at: '09:04', by: 'system', mode: 'template', promised: '05 Nov', eta: '—', p: 0.71, causes: ['CUTOFF_MISS', 'INCOMPLETE_ADDRESS'], items: 'Instant noodles carton × 300', why: 'was received after our 08:00 dispatch cutoff for same-day orders', status: 'needs_review', stale: false },
+    { id: 'N-7695', order: 'ORD-20261104-0088', client: 'C049', contact: 'Anita Verma', level: 'HIGH', at: '08:52', by: 'system', mode: 'template', promised: '06 Nov', eta: '07 Nov', p: 0.46, causes: ['BAD_LANE'], items: 'Office chair, mesh × 80', why: 'is booked on a carrier lane that is running late in your region', status: 'scored', stale: false },
+    { id: 'N-7688', order: 'ORD-20261104-0063', client: 'C099', contact: 'Hiral Shah', level: 'HIGH', at: '08:40', by: 'system', mode: 'template', promised: '08 Nov', eta: '10 Nov', p: 0.62, causes: ['STOCK_OUT', 'BAD_LANE'], items: 'A4 copier paper, 500 sheets × 400', why: 'has to ship from a warehouse further away because Surat is out of stock', status: 'scored', stale: false },
+    { id: 'N-7671', order: 'ORD-20261104-0175', client: 'C111', contact: 'Joseph Mathew', level: 'MEDIUM', at: '08:21', by: 'Arjun Mehta · cs_agent', mode: 'manual', promised: '06 Nov', eta: '08 Nov', p: 0.48, causes: ['STOCK_OUT'], items: 'Coconut oil 1 L × 240', why: 'has to ship from a warehouse further away because Kochi is out of stock', status: 'scored', stale: false },
+  ];
+  const HISTORY = [
+    { order: 'ORD-20261103-0412', client: 'C263', result: 'sent', who: 'Priya Raman · cs_agent', at: '03 Nov, 17:20' },
+    { order: 'ORD-20261103-0388', client: 'C022', result: 'rejected', who: 'Arjun Mehta · cs_agent', at: '03 Nov, 15:02', reason: 'Client already informed by phone; accepted 05 Nov.' },
+    { order: 'ORD-20261103-0301', client: 'C190', result: 'sent', who: 'Priya Raman · cs_agent', at: '03 Nov, 11:47' },
+    { order: 'ORD-20261103-0255', client: 'C077', result: 'sent', who: 'Neha Iyer · admin', at: '03 Nov, 09:30' },
+  ];
+  let sel = 0, tab = 'd', editing = false;
+  const body = (d) => `Subject: ${d.order}: new delivery date ${d.eta} 2026
+
+Dear ${d.contact.split(' ')[0]},
+
+Your order ${d.order} (${d.items}) ${d.why}. We now expect to deliver it on ${d.eta} 2026, instead of ${d.promised} 2026 as we promised.
+
+We are sorry for the change. If the new date doesn't work for you, reply to this email and we will look at the options with you today.
+
+Regards,
+${L.USER.name}
+Customer Success, Last Mile Labs`;
+
+  function list() {
+    const ul = $('list');
+    if (L.STATE === 'loading') { ul.innerHTML = Array.from({ length: 5 }, () => '<li style="padding:14px 16px"><span class="skel" style="width:70%"></span><span class="skel" style="width:45%;margin-top:8px"></span></li>').join(''); return; }
+    if (L.STATE === 'error') { ul.innerHTML = `<li>${L.stateBlock('error', { title: 'Drafts didn’t load', body: 'listNotifications failed.', code: 'INTERNAL · request_id 9d02-be71' })}</li>`; return; }
+    if (L.STATE === 'empty' && tab === 'd') { ul.innerHTML = `<li>${L.stateBlock('empty', { title: 'No drafts to approve', body: 'A draft appears here when an order becomes HIGH, or when someone drafts one for a MEDIUM order.' })}</li>`; return; }
+    if (tab === 'h') {
+      ul.innerHTML = HISTORY.map((h) => `<li><button><span class="o">${h.order}</span><span class="t">${h.at}</span><span>${h.result === 'sent' ? '<span class="stamp">APPROVED → SENT</span>' : '<span class="stamp rej">REJECTED</span>'}</span><span class="c">${h.client} ${L.CLIENTS[h.client]} · ${h.who}${h.reason ? '<br>“' + h.reason + '”' : ''}</span></button></li>`).join(''); return;
+    }
+    ul.innerHTML = DRAFTS.map((d, i) => `<li data-i="${i}"><button aria-current="${i === sel}" data-i="${i}">
+      ${L.risk(d.level)}<span class="o">${d.order}</span><span class="t">${d.at}</span>
+      <span class="c">${L.CLIENTS[d.client]} · new date ${d.eta} ${d.stale ? L.tag('degraded', 'Stale') : ''}${d.status === 'needs_review' ? ' ' + L.tag('neutral', 'Order needs review') : ''}</span></button></li>`).join('');
+    ul.querySelectorAll('button[data-i]').forEach((b) => b.onclick = () => { sel = +b.dataset.i; editing = false; list(); detail(); });
+  }
+
+  function detail() {
+    const el = $('detail');
+    if (L.STATE === 'loading') { el.innerHTML = '<div class="card-pad stack-sm"><span class="skel" style="width:40%;height:20px"></span><span class="skel" style="width:100%;height:60px"></span><span class="skel" style="width:100%;height:220px"></span></div>'; return; }
+    if (L.STATE !== 'success' || tab === 'h' || !DRAFTS[sel]) { el.innerHTML = L.stateBlock('empty', { title: tab === 'h' ? 'History is read-only' : 'Nothing selected', body: tab === 'h' ? 'Each entry links to its evidence in the audit log.' : 'Pick a draft on the left.' }); return; }
+    const d = DRAFTS[sel];
+    const blocked = d.status === 'needs_review' ? 'This order needs review, so the notice can’t be approved yet (409 NEEDS_REVIEW). Complete the order first.' : null;
+    const viewer = role === 'viewer' ? 'Your role is viewer. Only cs_agent or admin can approve or reject (403).' : null;
+    el.innerHTML = `
+      <div class="card-head"><div class="row">${L.risk(d.level)}<h3><a class="mono" href="s04-order-detail.html" style="color:var(--text)">${d.order}</a></h3><span class="muted" style="font-size:13px">${L.CLIENTS[d.client]} · to ${d.contact}</span></div>
+        <span class="subtle" style="font-size:12px">Draft <span class="mono">${d.id}</span> · ${d.by === 'system' ? 'auto-drafted' : 'drafted by ' + d.by} at ${d.at} · ${d.mode}</span></div>
+      <div class="card-pad stack">
+        ${d.stale ? `<div class="notice notice-review" role="status">${L.I.refresh}<div><strong>Facts changed after this draft was written.</strong> ${d.staleWhy || 'The order was re-scored at 10:39 (carrier changed D → F).'} The new date is still ${d.eta}, but check the text before approving. <button class="btn btn-sm" id="regen">Redraft from current facts</button></div></div>` : ''}
+        ${blocked ? `<div class="notice notice-error" role="status">${L.I.alert}<div><strong>Can’t approve yet.</strong> ${blocked} <a href="s04-order-detail.html?variant=needs-review">Open the order</a></div></div>` : ''}
+        <div><div class="row between" style="margin-bottom:8px"><h4 style="font-size:13px">Facts this draft was written from</h4><span class="subtle" style="font-size:12px">Snapshot at ${d.at}</span></div>
+          <div class="snap">
+            <div><div class="label">Promised</div><div class="v">${d.promised}</div></div>
+            <div><div class="label">New ETA <span class="tag tag-projected" style="height:15px;font-size:9px">Proj.</span></div><div class="v" style="color:var(--risk-high-fg)">${d.eta}</div></div>
+            <div><div class="label">p_late</div><div class="v">${d.p.toFixed(2)}</div></div>
+            <div><div class="label">Causes</div><div class="row" style="gap:4px;margin-top:2px">${d.causes.map((c) => L.cause(c)).join('')}</div></div>
+          </div></div>
+        <div><div class="row between" style="margin-bottom:8px"><h4 style="font-size:13px" id="msg-h">Message</h4>
+          <button class="btn btn-sm" id="edit" ${viewer ? 'disabled' : ''}>${editing ? 'Done editing' : L.I.edit + 'Edit text'}</button></div>
+          ${editing ? `<textarea class="textarea letter-edit" id="letter" aria-labelledby="msg-h">${body(d)}</textarea><p class="subtle" style="font-size:12px;margin-top:6px">Saved as you type (updateNotificationDraft). Facts above are not changed by editing.</p>` : `<div class="letter" aria-labelledby="msg-h">${L.esc(body(d))}</div>`}
+        </div>
+        <details><summary style="cursor:pointer;font-size:13px;font-weight:500">Evidence: audit log for this notice (3)</summary>
+          <ol class="timeline" style="margin-top:10px"><li><time>${d.at}</time><span class="dot sys"></span><div><div class="what">notification.drafted (${d.mode})</div><div class="who">${d.by}</div></div></li>
+          <li><time>${d.at}</time><span class="dot sys"></span><div><div class="what">risk.scored ${d.level} · rules v1</div><div class="who">system</div></div></li>
+          <li><time>${d.at}</time><span class="dot sys"></span><div><div class="what">facts snapshot stored</div><div class="who">system</div></div></li></ol></details>
+      </div>
+      <div class="decide">
+        <button class="btn btn-danger" id="reject" ${viewer ? 'disabled' : ''}>${L.I.x}Reject</button>
+        <div style="text-align:right">
+          <button class="seal" id="approve" ${blocked || viewer ? 'disabled aria-describedby="why-off"' : ''}>${L.I.stamp}Approve and send</button>
+          <p class="seal-note" id="why-off">${viewer || blocked ? (viewer || 'Blocked until the order is complete.') : `Approving as <b>${L.USER.name}</b> · ${L.USER.role}. Recorded in the audit log.`}</p>
+        </div>
+      </div>`;
+    $('edit').onclick = () => { editing = !editing; detail(); if (editing) $('letter').focus(); };
+    $('approve').onclick = () => {
+      $('da-d').innerHTML = `<p>${L.esc(d.contact)} at ${L.CLIENTS[d.client]} will be told the new date is <b class="mono">${d.eta} 2026</b>.</p>
+        <dl class="facts"><dt>Order</dt><dd class="mono">${d.order}</dd><dt>Approved by</dt><dd>${L.USER.name} · ${L.USER.role}</dd><dt>Channel</dt><dd>Email (simulated)</dd></dl>
+        ${d.stale ? `<div class="notice notice-review">${L.I.alert}<div>This draft is <b>stale</b>. You are approving the text as it is now.</div></div>` : ''}`;
+      $('da-go').innerHTML = L.I.stamp + 'Approve and send';
+      L.dialog('dlg-approve', true);
+    };
+    $('reject').onclick = () => { $('dr-r').value = ''; $('dr-err').hidden = true; $('dr-r').removeAttribute('aria-invalid'); L.dialog('dlg-reject', true); };
+    $('regen')?.addEventListener('click', () => { d.stale = false; d.at = L.ist(L.now()); list(); detail(); L.toast('Redrafted from current facts.'); });
+  }
+
+  function resolve(result, reason) {
+    const d = DRAFTS[sel];
+    const li = document.querySelector(`#list li[data-i="${sel}"]`);
+    li?.classList.add('leaving'); // collapse into history (system.md §6.2)
+    setTimeout(() => {
+      DRAFTS.splice(sel, 1); sel = Math.min(sel, DRAFTS.length - 1);
+      HISTORY.unshift({ order: d.order, client: d.client, result, who: `${L.USER.name} · ${L.USER.role}`, at: '04 Nov, ' + L.ist(L.now()), reason });
+      $('n-drafts').textContent = DRAFTS.length; document.querySelector('.nav a[href="s06-approvals.html"] .count').textContent = DRAFTS.length;
+      list(); detail();
+    }, matchMedia('(prefers-reduced-motion: reduce)').matches ? 0 : 200);
+    if (result === 'sent') L.toastPromise(700, { loading: `Sending notice for ${d.order}…`, success: `${d.order}: approved by ${L.USER.name} and sent (simulated) at ${L.ist(L.now())} IST.` });
+    else L.toast(`${d.order}: draft rejected. Reason saved in the audit log.`, 'success');
+  }
+  $('da-go').onclick = () => { L.dialog('dlg-approve', false); resolve('sent'); };
+  $('dr-go').onclick = () => { const r = $('dr-r').value.trim(); if (!r) { $('dr-err').hidden = false; $('dr-r').setAttribute('aria-invalid', 'true'); $('dr-r').focus(); return; } L.dialog('dlg-reject', false); resolve('rejected', r); };
+
+  const tabs = [$('tab-d'), $('tab-h')];
+  tabs.forEach((t) => t.onclick = () => { tab = t.id === 'tab-d' ? 'd' : 'h'; tabs.forEach((x) => { x.setAttribute('aria-selected', x === t); x.tabIndex = x === t ? 0 : -1; }); $('panel').setAttribute('aria-labelledby', t.id); list(); detail(); });
+  if (V === 'blocked-needs-review') sel = 2;
+  list(); detail();
+});
+</script>
+</body>
+</html>

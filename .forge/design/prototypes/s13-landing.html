@@ -1,0 +1,367 @@
+<!doctype html>
+<html lang="en-IN">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Delivery Risk Control Tower · Last Mile Labs</title>
+<meta name="description" content="Score every order's late-delivery risk before it ships, fix the cause upstream, and tell clients early, with a person approving every notice.">
+<link rel="stylesheet" href="assets/tokens.css"><link rel="stylesheet" href="assets/app.css">
+<script src="assets/app.js"></script>
+<style>
+  body { background: var(--canvas); }
+  .wrap { max-width: 1200px; margin: 0 auto; padding: 0 32px; }
+  .mast { display: flex; align-items: center; justify-content: space-between; padding: 18px 0; border-bottom: 1.5px solid var(--ink); }
+  .mast nav { display: flex; gap: 20px; align-items: center; font-size: 13px; }
+  .mast nav a:not(.btn) { color: var(--text-muted); text-decoration: none; }
+  .mast nav a:not(.btn):hover { color: var(--text); }
+  .dateline { display: flex; justify-content: space-between; padding: 8px 0; border-bottom: 1px solid var(--border); font: 500 11.5px var(--font-mono); color: var(--text-subtle); }
+  .hero-band { position: relative; width: 100vw; margin-left: calc(50% - 50vw); height: 780px; overflow: hidden; border-bottom: 1px solid var(--border); background: radial-gradient(ellipse 60% 70% at 68% 55%, var(--surface) 0%, var(--canvas) 70%); }
+  .hero-band .stage { position: absolute; inset: 0; }
+  .hero-band .stage canvas, .hero-band .stage img { position: absolute; inset: 0; width: 100%; height: 100%; display: block; object-fit: cover; object-position: 70% 50%; }
+  .hero-band::before { content: ''; position: absolute; inset: 0; z-index: 1; pointer-events: none; background: linear-gradient(90deg, var(--canvas) 0%, color-mix(in srgb, var(--canvas) 88%, transparent) 30%, transparent 52%); }
+  .hero-inner { position: relative; z-index: 2; max-width: 1200px; margin: 0 auto; padding: 64px 32px 0; height: 100%; pointer-events: none; }
+  .hero-copy { max-width: 560px; pointer-events: auto; }
+  .hero-copy h1 { font: 400 56px/60px var(--font-display); font-variation-settings: 'opsz' 72; letter-spacing: -0.02em; }
+  .hero-copy h1 em { font-style: italic; color: var(--accent); }
+  .hero-copy .lede { font-size: 17px; line-height: 28px; color: var(--text-muted); margin-top: 20px; max-width: 52ch; }
+  .hero-copy .ctas { display: flex; gap: 12px; margin-top: 28px; align-items: center; flex-wrap: wrap; }
+  .net-cap { position: absolute; right: 32px; bottom: 18px; z-index: 2; max-width: 460px; font-size: 12px; line-height: 18px; color: var(--text-muted); text-align: right; }
+  .callout { position: absolute; z-index: 2; transform: translate(-50%, calc(-100% - 14px)); background: var(--surface); box-shadow: var(--e2); border-radius: var(--radius-sm); padding: 8px 10px; font-size: 12px; line-height: 18px; white-space: nowrap; pointer-events: none; opacity: 0; transition: opacity var(--dur-base) var(--ease-standard); }
+  .callout[data-on="1"] { opacity: 1; }
+  .callout .mono { font-size: 11.5px; }
+  .callout::after { content: ''; position: absolute; left: 50%; bottom: -5px; width: 9px; height: 9px; background: var(--surface); transform: translateX(-50%) rotate(45deg); }
+  .tip { position: absolute; z-index: 3; transform: translate(-50%, calc(-100% - 10px)); background: var(--ink); color: var(--text-inverse); font: 500 11.5px/1 var(--font-mono); padding: 6px 8px; border-radius: 3px; pointer-events: none; display: none; white-space: nowrap; }
+  .btn-lg { height: 44px; padding: 0 20px; font-size: 15px; }
+  .figure { border-top: 1.5px solid var(--ink); padding-top: 12px; }
+  .figure figcaption { font-size: 12px; color: var(--text-muted); margin-top: 12px; line-height: 18px; }
+  .figure h2 { font: 600 12px/18px var(--font-sans); letter-spacing: .06em; text-transform: uppercase; margin-bottom: 14px; display: flex; justify-content: space-between; align-items: center; }
+  .facts4 { display: grid; grid-template-columns: repeat(4, 1fr); border-top: 1px solid var(--border); border-bottom: 1px solid var(--border); }
+  .facts4 > div { padding: 20px 24px 20px 0; border-right: 1px solid var(--border); }
+  .facts4 > div + div { padding-left: 24px; }
+  .facts4 > div:last-child { border-right: 0; }
+  .facts4 .big { font: 400 40px/44px var(--font-display); letter-spacing: -0.01em; }
+  .facts4 p { font-size: 13px; color: var(--text-muted); margin-top: 6px; line-height: 20px; }
+  .flow { display: grid; grid-template-columns: repeat(4, 1fr); gap: 0; margin-top: 8px; counter-reset: f; }
+  .flow article { padding: 20px 24px 24px 0; border-right: 1px solid var(--border); display: flex; flex-direction: column; gap: 10px; }
+  .flow article + article { padding-left: 24px; }
+  .flow article:last-child { border-right: 0; }
+  .flow .n { font: 500 12px var(--font-mono); color: var(--text-subtle); }
+  .flow h3 { font: 500 22px/28px var(--font-display); }
+  .flow p { font-size: 13.5px; line-height: 21px; color: var(--text-muted); }
+  .flow .demo { margin-top: auto; padding: 12px; background: var(--surface); box-shadow: var(--e1); border-radius: var(--radius-sm); font-size: 12px; display: flex; flex-direction: column; gap: 8px; min-height: 96px; justify-content: center; }
+  .sec-h { display: flex; align-items: baseline; gap: 12px; border-top: 1.5px solid var(--ink); padding-top: 10px; margin-top: 64px; }
+  .sec-h .n { font: 500 12px var(--font-mono); color: var(--text-subtle); }
+  .sec-h h2 { font: 600 13px/20px var(--font-sans); letter-spacing: .06em; text-transform: uppercase; }
+  .decision { display: grid; grid-template-columns: 5fr 7fr; gap: 56px; margin-top: 20px; align-items: start; }
+  .decision blockquote { margin: 0; font: 400 30px/38px var(--font-display); letter-spacing: -0.01em; }
+  .decision ul { margin: 0; padding: 0; list-style: none; display: flex; flex-direction: column; gap: 12px; font-size: 14px; }
+  .decision li { display: grid; grid-template-columns: 20px 1fr; gap: 8px; }
+  .decision li svg { width: 16px; height: 16px; margin-top: 3px; color: var(--success-fg); }
+  .ev { display: grid; grid-template-columns: 7fr 5fr; gap: 56px; margin-top: 20px; align-items: start; }
+  .ev-side p { font: 400 20px/30px var(--font-display); color: var(--text); }
+  .ev .figure { border-top: 0; padding-top: 0; }
+  @media (max-width: 1023px) {
+    .ev { grid-template-columns: 1fr; gap: 24px; }
+    .hero-band { height: auto; }
+    .hero-band::before { display: none; }
+    .hero-inner { padding: 40px 32px 0; height: auto; }
+    .hero-band .stage { position: relative; height: 420px; }
+    .net-cap { position: static; text-align: left; padding: 0 32px 18px; max-width: none; }
+  }
+  @media (max-width: 639px) { .hero-inner { padding: 28px 18px 0; } .hero-band .stage { height: 300px; } .net-cap { padding: 0 18px 16px; } .hero-copy h1 { font-size: 36px; line-height: 42px; } }
+  .landing-foot { margin-top: 72px; padding: 20px 0 40px; border-top: 1px solid var(--border); display: flex; gap: 16px; align-items: center; justify-content: space-between; font-size: 12px; color: var(--text-subtle); flex-wrap: wrap; }
+  @media (max-width: 1023px) {
+    .hero, .decision { grid-template-columns: 1fr; gap: 36px; }
+    .hero-copy h1 { font-size: 46px; line-height: 50px; }
+    .facts4, .flow { grid-template-columns: 1fr 1fr; }
+    .facts4 > div, .flow article { padding: 20px 16px 20px 0; border-bottom: 1px solid var(--border); }
+    .facts4 > div + div, .flow article + article { padding-left: 0; }
+    .facts4 > div:nth-child(even), .flow article:nth-child(even) { padding-left: 16px; border-right: 0; }
+  }
+  @media (max-width: 639px) {
+    .wrap { padding: 0 18px; }
+    .facts4, .flow { grid-template-columns: 1fr; }
+    .facts4 > div, .flow article, .facts4 > div:nth-child(even), .flow article:nth-child(even) { padding-left: 0; border-right: 0; }
+    .mast nav a:not(.btn) { display: none; }
+    .dateline span:last-child { display: none; }
+    .decision blockquote { font-size: 24px; line-height: 32px; }
+  }
+</style>
+</head>
+<body data-screen="S-13 /" data-public="1" data-states="success">
+<a class="skip" href="#main">Skip to content</a>
+<div class="wrap">
+  <header class="mast">
+    <a class="brand" href="s13-landing.html"><span class="brand-mark">LML</span><span><b>Delivery Risk Control Tower</b><small>Last Mile Labs</small></span></a>
+    <nav aria-label="Site"><a href="#evidence">Evidence</a><a href="#how">How it works</a><a href="#decision">The decision</a><a class="btn btn-primary" href="s14-login.html">Sign in</a></nav>
+  </header>
+  <div class="dateline"><span>48,340 deliveries · 01 Apr – 30 Sep 2026 · 6 carriers · 10 warehouses</span><span>All data synthetic</span></div>
+
+  <main id="main">
+    <section class="hero-band" aria-labelledby="h1">
+      <div class="stage" id="net" role="img" aria-label="3D map of India with the 10 warehouse cities. Shipment lanes connect them; five bad lanes are highlighted: Tejpath (D) to North and South, Nandi Road (E) to West, Pavanputra (F) to East and South."></div>
+      <div class="callout" id="callout" aria-hidden="true"></div><div class="tip" id="tip" aria-hidden="true"></div>
+      <div class="hero-inner"><div class="hero-copy">
+        <span class="tag tag-measured" style="margin-bottom:18px">Measured finding</span>
+        <h1 id="h1">Routing explains <em>9.6%</em> of late deliveries. The other 85% is decided before the truck leaves.</h1>
+        <p class="lede">29% of deliveries arrive late. Incomplete addresses, same-day orders taken after the 08:00 cutoff, bad carrier lanes and stock-outs cause most of it. The Control Tower scores every order for these causes as it arrives, fixes what it can upstream, and tells the client early, with a person approving every notice.</p>
+        <div class="ctas"><a class="btn btn-primary btn-lg" href="s14-login.html">Sign in</a><a class="btn btn-lg" href="#evidence">See the evidence</a>
+      </div></div></div>
+      <p class="net-cap"><span class="tag tag-synthetic">Synthetic network</span> The 10 warehouse cities. Red lanes are the five carrier × region pairs that run 43–46% late on clean orders <span class="tag tag-measured">Measured</span>. Hover a city for its name.</p>
+    </section>
+
+    <section class="facts4" aria-label="Key numbers (measured)">
+      <div><div class="big">29.0%</div><p>of deliveries late, flat every month (28.5–29.7%). No region is better: this is not a routing pattern.</p></div>
+      <div><div class="big">₹11.5 Cr</div><p>cost of lateness in six months: ₹7.42 Cr SLA penalties plus ₹4.05 Cr redelivery.</p></div>
+      <div><div class="big">₹120.7 Cr</div><p>a year from the 9 clients threatening to leave, 13.5% of revenue. Seven are Tier 1.</p></div>
+      <div><div class="big">3.4%</div><p>late rate when an order has none of the risk factors. The network works when its inputs are clean.</p></div>
+    </section>
+
+
+    <div class="sec-h" id="evidence"><span class="n">01</span><h2>The evidence</h2></div>
+    <div class="ev">
+      <figure class="figure" style="margin:0">
+        <h2><span>Share of late deliveries, first matching cause</span><span class="tag tag-measured">Measured</span></h2>
+        <div id="causes"></div>
+        <figcaption>Each late delivery is counted once, under the first cause it matches, in the order shown. Source: 14,019 late deliveries in the seed data.</figcaption>
+      </figure>
+      <div class="ev-side"><p>A routing optimiser can only act on deliveries that went wrong <em>on the road</em>. Most late deliveries were already late when the order was accepted: no pincode, a same-day promise after the pick list closed, a carrier that is slow in that region, or stock in the wrong city.</p></div>
+    </div>
+    <div class="sec-h" id="how"><span class="n">02</span><h2>How it works</h2></div>
+    <div class="flow">
+      <article><span class="n">Step 1</span><h3>Intake</h3><p>Paste an email or WhatsApp note. Fields are extracted only if they appear in the text; a missing pincode stays missing.</p>
+        <div class="demo"><div class="row" style="justify-content:space-between"><span class="muted">Pincode</span><span><span class="mono" style="color:var(--danger-fg)">missing</span> <span class="prov prov-missing">not in text</span></span></div><div class="row" style="justify-content:space-between"><span class="muted">City</span><span>Gurugram <span class="prov">email text</span></span></div></div></article>
+      <article><span class="n">Step 2</span><h3>Risk</h3><p>Deterministic rules score each shipment: which causes apply, the chance it’s late, and the ₹ at stake. The same input always gives the same score.</p>
+        <div class="demo"><div class="row" id="risk-demo"></div><div class="row"><span class="cause">CUTOFF_MISS</span><span class="cause">BAD_LANE</span></div></div></article>
+      <article><span class="n">Step 3</span><h3>Fix</h3><p>Missing details go back to the client with a one-time link. Bad lanes get a safer carrier suggested; stock is sourced from the next warehouse.</p>
+        <div class="demo"><div class="row" style="justify-content:space-between"><span><span class="mono">D</span> → <span class="mono">F</span> carrier</span><span class="prov prov-suggested">suggested</span></div><div class="row" style="justify-content:space-between"><span>Fix request</span><span class="countdown"><span class="mono">sent 10:12</span></span></div></div></article>
+      <article><span class="n">Step 4</span><h3>Approved notice</h3><p>When an order will be late, a notice is drafted from its facts. It goes out only after a person approves it, and their name is logged.</p>
+        <div class="demo" style="align-items:flex-start"><span class="seal" style="height:34px;font-size:13px;pointer-events:none" id="seal-demo">Approve and send</span><span class="subtle">Approving as Priya Raman · cs_agent</span></div></article>
+    </div>
+
+    <div class="sec-h" id="decision"><span class="n">03</span><h2>The decision this supports</h2></div>
+    <div class="decision">
+      <blockquote>Pause the routing contract. Spend the effort where 85% of the lateness starts.</blockquote>
+      <ul>
+        <li><span id="c1"></span><span>Fixing the four upstream causes takes the late rate from 29.0% to <b>7.4%</b> <span class="tag tag-projected">Projected</span>. Fixing route deviation as well reaches 3.4%.</span></li>
+        <li><span id="c2"></span><span>Every number on screen says whether it is <b>measured</b> from the data or <b>projected</b> by the simulator.</span></li>
+        <li><span id="c3"></span><span>Risk scores never depend on the language model. If it is unavailable, everything still works, with a visible “LLM degraded” notice.</span></li>
+        <li><span id="c4"></span><span>No message reaches a client without a staff approval in the audit log.</span></li>
+      </ul>
+    </div>
+
+    <footer class="landing-foot">
+      <span class="row"><span class="tag tag-synthetic">Synthetic data</span> Last Mile Labs is fictional. Every client, order and message here is synthetic, and sending is simulated.</span>
+      <a href="s14-login.html">Sign in to the Control Tower →</a>
+    </footer>
+  </main>
+</div>
+<script>
+document.addEventListener('DOMContentLoaded', () => {
+  const L = LML;
+  L.causeBars(document.getElementById('causes'));
+  document.querySelector('#causes .annot').innerHTML = `${L.tag('measured')} The routing product would address the highlighted bar: <b>9.56%</b> of late deliveries. Address, cutoff, lane and stock: <b>85.38%</b>.`;
+  document.getElementById('risk-demo').innerHTML = L.risk('HIGH') + '<span class="mono">p_late 0.79</span><span class="projected-num mono" style="padding-bottom:2px">₹27,285</span>';
+  document.getElementById('seal-demo').insertAdjacentHTML('afterbegin', L.I.stamp);
+  ['c1', 'c2', 'c3', 'c4'].forEach((id) => document.getElementById(id).innerHTML = L.I.check);
+});
+</script>
+<script type="module">
+// S-13 hero: 3D logistics network over an extruded India map. three@0.170.0 + topojson-client@3.1.0 + world-atlas@2.0.2 (pinned CDN).
+// Spec: handoff.md "S-13 hero 3D". Motion easing = tokens.motion.ease.standard.
+const stage = document.getElementById('net'), callout = document.getElementById('callout'), tip = document.getElementById('tip');
+const CITIES = { W1: ['Delhi', 'North', 28.61, 77.21], W2: ['Gurugram', 'North', 28.46, 77.03], W3: ['Hyderabad', 'South', 17.39, 78.49], W4: ['Bengaluru', 'South', 12.97, 77.59], W5: ['Chennai', 'South', 13.08, 80.27],
+  W6: ['Kochi', 'South', 9.93, 76.27], W7: ['Kolkata', 'East', 22.57, 88.36], W8: ['Mumbai', 'West', 19.08, 72.88], W9: ['Surat', 'West', 21.17, 72.83], W10: ['Bhubaneswar', 'East', 20.30, 85.82] };
+// [from, to, bad-lane fact, fix fact]. Bad lanes = rules v1; fix = cheapest eligible carrier's clean late rate (lane_stats).
+const LANES = [
+  ['W8', 'W1', 'D → North · 45.7% late', 'A → North · 5.3% late'], ['W3', 'W5', 'D → South · 44.5% late', 'C → South · 5.2% late'],
+  ['W1', 'W9', 'E → West · 45.9% late', 'C → West · 5.1% late'], ['W3', 'W7', 'F → East · 43.3% late', 'E → East · 3.9% late'],
+  ['W9', 'W4', 'F → South · 46.1% late', 'B → South · 5.4% late'],
+  ['W1', 'W7'], ['W8', 'W9'], ['W5', 'W6'], ['W7', 'W10'], ['W2', 'W3'], ['W8', 'W4'], ['W10', 'W5'], ['W4', 'W6'], ['W3', 'W8'], ['W1', 'W2'], ['W2', 'W8']];
+const css = (v) => getComputedStyle(document.documentElement).getPropertyValue(v).trim();
+const reduced = matchMedia('(prefers-reduced-motion: reduce)').matches;
+const forceFallback = new URLSearchParams(location.search).get('webgl') === '0';
+const hasGL = (() => { try { const c = document.createElement('canvas'); return !!(c.getContext('webgl2') || c.getContext('webgl')); } catch { return false; } })();
+// cubic-bezier(0.2, 0, 0, 1) solver (tokens.motion.ease.standard)
+const ease = (() => { const x1 = .2, y1 = 0, x2 = 0, y2 = 1; const B = (t, a, b) => 3 * a * t * (1 - t) ** 2 + 3 * b * t * t * (1 - t) + t ** 3;
+  return (x) => { if (x <= 0) return 0; if (x >= 1) return 1; let lo = 0, hi = 1, t = x; for (let i = 0; i < 20; i++) { t = (lo + hi) / 2; B(t, x1, x2) < x ? lo = t : hi = t; } return B(t, y1, y2); }; })();
+
+function fallbackImage() { // no WebGL / small screens: pre-rendered still of the same scene
+  stage.innerHTML = '<img src="assets/hero-india-network.png" alt="" width="1440" height="700">';
+}
+
+async function scene() {
+  const [THREE, topo, world] = await Promise.all([
+    import('https://cdn.jsdelivr.net/npm/three@0.170.0/build/three.module.js'),
+    import('https://cdn.jsdelivr.net/npm/topojson-client@3.1.0/+esm'),
+    fetch('https://cdn.jsdelivr.net/npm/world-atlas@2.0.2/countries-50m.json').then((r) => r.json()),
+  ]);
+  const india = topo.feature(world, world.objects.countries).features.find((f) => f.id === '356');
+  const K = 0.36, P = (lon, lat) => new THREE.Vector2((lon - 80.6) * K * Math.cos(22 * Math.PI / 180), (lat - 21.5) * K);
+  const polys = india.geometry.type === 'Polygon' ? [india.geometry.coordinates] : india.geometry.coordinates;
+  const main = polys.sort((a, b) => b[0].length - a[0].length)[0][0]; // mainland outline
+
+  const renderer = new THREE.WebGLRenderer({ antialias: true, alpha: true, powerPreference: 'high-performance' });
+  renderer.setPixelRatio(Math.min(devicePixelRatio, 1.5));
+  renderer.shadowMap.enabled = true; renderer.shadowMap.type = THREE.PCFSoftShadowMap;
+  stage.appendChild(renderer.domElement);
+  const sceneG = new THREE.Scene(), worldG = new THREE.Group(); sceneG.add(worldG);
+  const cam = new THREE.PerspectiveCamera(30, 1, 0.1, 100); cam.up.set(0, 0, 1);
+  const C = (v) => new THREE.Color(css(v));
+
+  // lights: soft key with shadow, warm hemisphere fill, cool rim from behind
+  sceneG.add(new THREE.HemisphereLight(0xffffff, new THREE.Color(css('--canvas')), 1.6));
+  const key = new THREE.DirectionalLight(0xffffff, 1.6); key.position.set(-5, -7, 12); key.castShadow = true;
+  key.shadow.mapSize.set(1024, 1024); key.shadow.radius = 6; Object.assign(key.shadow.camera, { left: -8, right: 8, top: 8, bottom: -8 }); key.shadow.bias = -0.0005;
+  sceneG.add(key);
+  const rim = new THREE.DirectionalLight(C('--accent'), 1.1); rim.position.set(4, 9, 2.5); sceneG.add(rim);
+
+  // ground that only shows the shadow
+  const ground = new THREE.Mesh(new THREE.PlaneGeometry(40, 40), new THREE.ShadowMaterial({ opacity: 0.16 })); ground.receiveShadow = true; worldG.add(ground);
+
+  // extruded India
+  const shape = new THREE.Shape(main.map(([lon, lat]) => P(lon, lat)));
+  const DEPTH = 0.22;
+  const geo = new THREE.ExtrudeGeometry(shape, { depth: DEPTH, bevelEnabled: true, bevelThickness: 0.035, bevelSize: 0.03, bevelSegments: 4, curveSegments: 1 });
+  const land = new THREE.Mesh(geo, [
+    new THREE.MeshStandardMaterial({ color: C('--surface'), roughness: 0.82, metalness: 0 }),
+    new THREE.MeshStandardMaterial({ color: C('--border'), roughness: 0.9, metalness: 0 }),
+  ]);
+  land.castShadow = true; land.receiveShadow = true;
+  const landG = new THREE.Group(); landG.add(land);
+  const edge = new THREE.LineLoop(new THREE.BufferGeometry().setFromPoints(main.map(([lon, lat]) => { const v = P(lon, lat); return new THREE.Vector3(v.x, v.y, DEPTH + 0.036); })),
+    new THREE.LineBasicMaterial({ color: C('--border-strong'), transparent: true, opacity: 0.9 }));
+  landG.add(edge); worldG.add(landG);
+  const TOP = DEPTH + 0.035;
+
+  // city pillars, caps and ground rings
+  const V = {}, pick = [], rings = [];
+  const ink = C('--ink'), acc = C('--accent');
+  for (const [id, [name, region, lat, lon]] of Object.entries(CITIES)) {
+    const p = P(lon, lat), h = 0.34;
+    const pillar = new THREE.Mesh(new THREE.CylinderGeometry(0.028, 0.028, h, 16), new THREE.MeshStandardMaterial({ color: ink, roughness: 0.5 }));
+    pillar.rotation.x = Math.PI / 2; pillar.position.set(p.x, p.y, TOP + h / 2); pillar.castShadow = true;
+    const cap = new THREE.Mesh(new THREE.SphereGeometry(0.06, 24, 16), new THREE.MeshBasicMaterial({ color: acc }));
+    cap.position.set(p.x, p.y, TOP + h + 0.02);
+    const ring = new THREE.Mesh(new THREE.RingGeometry(0.07, 0.085, 40), new THREE.MeshBasicMaterial({ color: acc, transparent: true, opacity: 0.5, depthWrite: false }));
+    ring.position.set(p.x, p.y, TOP + 0.003);
+    pillar.userData = cap.userData = { id, name, region };
+    worldG.add(pillar, cap, ring); pick.push(pillar, cap); rings.push(ring);
+    V[id] = cap.position.clone();
+  }
+
+  // lanes: arcs between caps, tube geometry so they read at any DPR
+  const vermillion = C('--risk-high-solid');
+  const lanes = LANES.map(([a, b, bad, fix], i) => {
+    const A = V[a], B = V[b], d = A.distanceTo(B), mid = A.clone().add(B).multiplyScalar(0.5); mid.z += 0.35 + d * 0.22;
+    const curve = new THREE.QuadraticBezierCurve3(A, mid, B);
+    const g = new THREE.TubeGeometry(curve, 64, bad ? 0.017 : 0.011, 8, false);
+    const m = new THREE.MeshBasicMaterial({ color: bad ? vermillion.clone() : acc, transparent: true, opacity: bad ? 0.95 : 0.55 });
+    const mesh = new THREE.Mesh(g, m); worldG.add(mesh);
+    return { curve, mesh, g, total: g.index.count, bad: !!bad, badText: bad, fixText: fix, fixed: 0, delay: i * 0.06 };
+  });
+
+  // shipments: 3 per lane in one InstancedMesh (single draw call)
+  const PER = 3, ships = new THREE.InstancedMesh(new THREE.SphereGeometry(0.032, 12, 8), new THREE.MeshBasicMaterial(), lanes.length * PER);
+  const white = new THREE.Color(0xffffff);
+  worldG.add(ships);
+  const tmp = new THREE.Object3D(), col = new THREE.Color();
+
+  // camera rig
+  let aspect = 1, mapShift = 0;
+  function size() {
+    const w = stage.clientWidth, h = stage.clientHeight; renderer.setSize(w, h, false); aspect = w / h; cam.aspect = aspect; cam.updateProjectionMatrix();
+    mapShift = aspect > 1.4 ? Math.min(4.2, (aspect - 1) * 3.4) : 0; // keep India to the right of the headline on wide screens
+  }
+  const rig = { az: 0, el: 0, px: 0, py: 0 };
+  function placeCamera(t, scroll) {
+    const az = -Math.PI / 2 + 0.11 * Math.sin(t * 2 * Math.PI / 24) + rig.px;   // slow 24 s drift, ±6°
+    const el = (34 + scroll * 14) * Math.PI / 180 + rig.py;                     // scroll tilts the map toward the reader
+    const r = aspect > 1.4 ? 16.5 : 17.5;
+    const target = new THREE.Vector3(-mapShift, -0.2, 0.3);
+    cam.position.set(target.x + r * Math.cos(el) * Math.cos(az), target.y + r * Math.cos(el) * Math.sin(az), target.z + r * Math.sin(el));
+    cam.lookAt(target);
+  }
+  worldG.position.x = 0;
+
+  const v3 = new THREE.Vector3();
+  const screen = (p) => { v3.copy(p).applyMatrix4(worldG.matrixWorld).project(cam); return [(v3.x + 1) / 2 * stage.clientWidth, (1 - v3.y) / 2 * stage.clientHeight]; };
+
+  // the "fix" beat: every 7 s one bad lane re-routes to its cheapest good carrier, holds, then reverts
+  let beat = { lane: 0, start: 2.2 };
+  function fixState(t) {
+    const L = lanes.filter((l) => l.bad), cyc = 7, k = Math.floor((t - beat.start) / cyc), local = (t - beat.start) - k * cyc;
+    if (t < beat.start) return null;
+    const lane = L[((k % L.length) + L.length) % L.length];
+    const f = local < 0.9 ? ease(local / 0.9) : local < 4.6 ? 1 : local < 5.5 ? 1 - ease((local - 4.6) / 0.9) : 0;
+    L.forEach((l) => (l.fixed = l === lane ? f : 0));
+    return { lane, f, phase: local };
+  }
+
+  function frame(t, scroll) {
+    // entrance (0–1.6 s): land rises, lanes draw in with stagger
+    const rise = reduced ? 1 : ease(Math.min(t / 1.1, 1));
+    landG.scale.z = 0.02 + 0.98 * rise;
+    lanes.forEach((l) => { const p = reduced ? 1 : ease(Math.min(Math.max((t - 0.5 - l.delay) / 0.9, 0), 1)); l.g.setDrawRange(0, Math.floor(l.total * p / 6) * 6); });
+    rings.forEach((r, i) => { const s = reduced ? 1 : 1 + 0.35 * ((t * 0.5 + i * 0.13) % 1); r.scale.set(s, s, 1); r.material.opacity = reduced ? 0.45 : 0.55 * (1 - ((t * 0.5 + i * 0.13) % 1)); });
+    const fx = reduced ? null : fixState(t);
+    lanes.forEach((l, i) => {
+      if (l.bad) {
+        const pulse = reduced ? 1 : 0.78 + 0.22 * Math.sin(t * 2 * Math.PI / 2.4 + i);
+        l.mesh.material.color.copy(vermillion).lerp(acc, l.fixed); l.mesh.material.opacity = (0.95 * pulse) * (1 - l.fixed) + 0.75 * l.fixed;
+      }
+      for (let k = 0; k < PER; k++) {
+        const speed = l.bad ? 0.05 + 0.1 * l.fixed : 0.16;
+        let u = ((k / PER) + i * 0.137 + (reduced ? 0 : t * speed)) % 1;
+        if (l.bad && l.fixed < 0.5 && u > 0.42 && u < 0.62) u = 0.42 + (u - 0.42) * 0.25; // bad lanes bunch up mid-route
+        const appear = reduced ? 1 : Math.min(Math.max((t - 1.4) / 0.6, 0), 1);
+        tmp.position.copy(l.curve.getPoint(u)); tmp.scale.setScalar(appear * (0.6 + 0.4 * Math.sin(Math.PI * u))); tmp.updateMatrix();
+        ships.setMatrixAt(i * PER + k, tmp.matrix);
+        col.copy(l.bad ? vermillion : acc).lerp(acc, l.bad ? l.fixed : 0).lerp(white, 0.25); ships.setColorAt(i * PER + k, col);
+      }
+    });
+    ships.instanceMatrix.needsUpdate = true; ships.instanceColor.needsUpdate = true;
+    placeCamera(reduced ? 0 : t, scroll);
+    worldG.updateMatrixWorld(); renderer.render(sceneG, cam);
+    // callout for the lane being fixed (or the first bad lane when static)
+    const lane = fx ? fx.lane : lanes[0];
+    const [x, y] = screen(lane.curve.getPoint(0.5));
+    const fixed = fx ? fx.f > 0.5 : false;
+    callout.style.left = x + 'px'; callout.style.top = y + 'px';
+    callout.dataset.on = fx ? (fx.phase > 0.2 && fx.phase < 5.4 ? '1' : '0') : '1';
+    const html = fixed ? `<span class="risk risk-low" style="height:18px">${'Re-routed'}</span> <span class="mono">${lane.fixText}</span>` : `<span class="risk risk-high" style="height:18px">Bad lane</span> <span class="mono">${lane.badText}</span>`;
+    if (callout._h !== html) { callout.innerHTML = html; callout._h = html; }
+  }
+
+  // hover labels (raycast on pillars and caps)
+  const ray = new THREE.Raycaster(), ndc = new THREE.Vector2();
+  stage.addEventListener('pointermove', (e) => {
+    const r = stage.getBoundingClientRect();
+    ndc.set(((e.clientX - r.left) / r.width) * 2 - 1, -((e.clientY - r.top) / r.height) * 2 + 1);
+    rig.tx = (ndc.x) * 0.05; rig.ty = (ndc.y) * 0.03;
+    ray.setFromCamera(ndc, cam);
+    const hit = ray.intersectObjects(pick)[0];
+    if (hit) { const d = hit.object.userData, [x, y] = screen(V[d.id]); tip.style.display = 'block'; tip.style.left = x + 'px'; tip.style.top = y + 'px'; tip.textContent = `${d.id} ${d.name} · ${d.region}`; stage.style.cursor = 'pointer'; }
+    else { tip.style.display = 'none'; stage.style.cursor = ''; }
+  });
+  stage.addEventListener('pointerleave', () => { rig.tx = rig.ty = 0; tip.style.display = 'none'; });
+  rig.tx = rig.ty = 0;
+
+  size(); new ResizeObserver(() => { size(); if (reduced) frame(10, 0); }).observe(stage);
+  const scrollF = () => Math.min(Math.max(scrollY / 600, 0), 1);
+  if (reduced) { frame(10, 0); return; }                     // one static render of the finished scene
+  let visible = true, raf = 0; const t0 = performance.now();
+  const loop = (now) => {
+    rig.px += (rig.tx - rig.px) * 0.06; rig.py += (rig.ty - rig.py) * 0.06;
+    frame((now - t0) / 1000, scrollF());
+    raf = visible && !document.hidden ? requestAnimationFrame(loop) : 0;
+  };
+  new IntersectionObserver(([e]) => { visible = e.isIntersecting; if (visible && !raf) raf = requestAnimationFrame(loop); }).observe(stage);
+  document.addEventListener('visibilitychange', () => { if (!document.hidden && visible && !raf) raf = requestAnimationFrame(loop); });
+  raf = requestAnimationFrame(loop);
+  window.__heroReady = true;
+}
+if (!hasGL || forceFallback || innerWidth < 640) fallbackImage();
+else scene().catch((e) => { console.error(e); fallbackImage(); });
+</script>
+</body>
+</html>

@@ -1,0 +1,56 @@
+<!doctype html>
+<html lang="en-IN">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Prototypes · Delivery Risk Control Tower</title>
+<link rel="stylesheet" href="assets/tokens.css"><link rel="stylesheet" href="assets/app.css">
+<script src="assets/app.js"></script>
+<style>
+  .wrap { max-width: 1080px; margin: 0 auto; padding: 40px 32px 80px; }
+  h1 { font: 400 44px/48px var(--font-display); letter-spacing: -0.02em; }
+  .lede { color: var(--text-muted); margin-top: 10px; max-width: 70ch; }
+  table.data td { white-space: normal; padding: 10px 12px; height: auto; vertical-align: top; }
+  .states a { font: 500 12px var(--font-mono); margin-right: 10px; white-space: nowrap; }
+  .fid { font: 600 10.5px var(--font-sans); letter-spacing: .06em; text-transform: uppercase; }
+</style>
+</head>
+<body data-public="1" data-states="success">
+<main class="wrap" id="main">
+  <p class="mono subtle" style="font-size:12px">FORGE Stage 5 · Design · 04 Nov 2026</p>
+  <h1>Dispatch Ledger: prototypes</h1>
+  <p class="lede">Every screen in BLUEPRINT §5 plus S-13 (landing) and S-14 (login). Each page has a dark prototype bar at the bottom left to switch state (loading, empty, error, success), variants, LLM degraded or enabled, and light or dark theme. The same switches work as URL parameters: <span class="mono">?state=</span>, <span class="mono">variant=</span>, <span class="mono">degraded=0|1</span>, <span class="mono">theme=dark</span>.</p>
+  <p class="lede">Docs: <a href="../system.md">system.md</a> · <a href="../tokens.json">tokens.json</a> · <a href="../handoff.md">handoff.md</a> · <a href="../references.md">references.md</a> · <a href="../screenshots/">screenshots</a></p>
+
+  <div class="kicker" style="margin-top:36px"><span class="n">01</span><h2>Demo line, full fidelity</h2><span class="aside">Landing → login → dashboard → new order → order → approvals</span></div>
+  <section class="card table-wrap"><table class="data"><thead><tr><th>Screen</th><th>Route</th><th>Fidelity</th><th>States and variants</th></tr></thead><tbody id="demo"></tbody></table></section>
+
+  <div class="kicker"><span class="n">02</span><h2>Supporting screens</h2><span class="aside">Same system, wireframe-level detail</span></div>
+  <section class="card table-wrap"><table class="data"><thead><tr><th>Screen</th><th>Route</th><th>Fidelity</th><th>States and variants</th></tr></thead><tbody id="rest"></tbody></table></section>
+</main>
+<script>
+document.addEventListener('DOMContentLoaded', () => {
+  const S = (id, file, name, route, fid, states, variants = []) => `<tr><td><span class="mono subtle">${id}</span> <a href="${file}">${name}</a></td><td class="mono">${route}</td><td><span class="fid">${fid}</span></td>
+    <td class="states">${states.map((s) => `<a href="${file}?state=${s}">${s}</a>`).join('')}${variants.map((v) => `<a href="${file}?variant=${v}">${v}</a>`).join('')}<a href="${file}?theme=dark">dark</a><a href="${file}?degraded=0">llm on</a></td></tr>`;
+  const F = ['success', 'loading', 'empty', 'error'];
+  document.getElementById('demo').innerHTML = [
+    S('S-13', 's13-landing.html', 'Landing', '/', 'Full', ['success']),
+    S('S-14', 's14-login.html', 'Login', '/login', 'Full', ['success', 'loading', 'error'], ['session-expired']),
+    S('S-01', 's01-dashboard.html', 'Dashboard', '/dashboard', 'Full', F, ['after-demo-action']),
+    S('S-03', 's03-new-order.html', 'New order (email tab)', '/orders/new', 'Full', ['success', 'loading', 'error'], ['submitted', 'rate-limited', 'duplicate', 'too-long']),
+    S('S-04', 's04-order-detail.html', 'Order detail', '/orders/[id]', 'Full', F, ['needs-review', 'allocation-blocked', 'stale-409']),
+    S('S-06', 's06-approvals.html', 'Approvals', '/notifications', 'Full', F, ['stale-draft', 'blocked-needs-review', 'viewer-role']),
+  ].join('');
+  document.getElementById('rest').innerHTML = [
+    S('S-02', 's02-orders.html', 'Orders', '/orders', 'Light', F),
+    S('S-05', 's05-review.html', 'Review queue', '/review', 'Light', F),
+    S('S-07', 's07-simulator.html', 'Simulator', '/simulator', 'Light', ['success', 'loading', 'error']),
+    S('S-08', 's08-clients.html', 'At-risk clients', '/clients', 'Light', F),
+    S('S-09', 's09-integrity.html', 'Data integrity', '/integrity', 'Light', F),
+    S('S-10', 's10-rules.html', 'Rules', '/rules', 'Light', F),
+    S('S-11', 's11-inbox.html', 'Simulated inbox', '/inbox', 'Light', ['success', 'loading', 'error'], ['no-order-ref', 'not-in-review']),
+    S('S-12', 's12-update.html', 'Client update link', '/update/[token]', 'Light, mobile-first', ['success', 'loading', 'error'], ['submitted', 'expired', 'used', 'invalid']),
+  ].join('');
+});
+</script>
+</body>
+</html>
