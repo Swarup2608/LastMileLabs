@@ -250,10 +250,11 @@ export async function runPipeline(input: OrderDoc, prev: PrevState, ctx: Pipelin
     });
     if (suggestion.mode === 'fallback') carrierDegraded = true;
     const prevStaff = prev.shipments.find((p) => p.warehouse_id === s.warehouse_id && p.carrier_source === 'staff');
-    const [carrier_id, carrier_source, override_reason] = o.requested_carrier_id
-      ? [o.requested_carrier_id, 'input' as const, null]
-      : prevStaff
-        ? [prevStaff.carrier_id, 'staff' as const, prevStaff.override_reason ?? null]
+    // precedence: staff choice (survives re-runs) → carrier that came with the order → applied suggestion
+    const [carrier_id, carrier_source, override_reason] = prevStaff
+      ? [prevStaff.carrier_id, 'staff' as const, prevStaff.override_reason ?? null]
+      : o.requested_carrier_id
+        ? [o.requested_carrier_id, 'input' as const, null]
         : [suggestion.carrier_id, 'suggested' as const, null];
     shipments.push({
       shipment_id: `${o._id}-S${i + 1}`,

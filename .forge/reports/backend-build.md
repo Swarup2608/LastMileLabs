@@ -14,8 +14,8 @@ rewritten to relative paths, `packages/shared` deleted, removed from root worksp
 - [x] `apps/api/src/domain` (formerly packages/shared): constants, zod schemas (requests strict + response types), pure rules (causes, p_late, address, dates/due_at/eta, allocation, carriers, actions, simulator, templates), format
 - [x] `apps/api` core: config/env, logger, errors, ids, clock, db client/types, migrations 001–003
 - [x] `seed/catalog.ts` (40 synthetic SKUs + aliases)
-- [ ] seed loader (CSV → Mongo, derived fields, combos, lane stats, rate model, insights_cache, inventory, users, demo batch), idempotent via `seed_state`
-- [ ] services: reference cache, pipeline/orchestrator, intake (rule-based + LLM), risk, carriers, explainer, notifications, fix requests, update tokens, inbox, insights, simulate, rules activation, audit, demo batch
+- [~] seed loader: done `seed/csv.ts`, `seed/analytics.ts`, `seed/synthetic.ts`, `lib/prng.ts`; TODO `seed/run.ts` (idempotent orchestration via `seed_state`), `seed/users.ts`, `seed/cli.ts`
+- [~] services: done `refdata`, `pipeline` (run + persist), `audit`, `fix-requests` (manual/timeout claim, sweep), `tokens/update-token`, `inventory/provider`, `llm/{client,prompts}`, `redis/client`, agents (intake-rules, intake, risk, carrier, explainer, notification); TODO `jobs/queue.ts`, orders service + serializer, notifications, public update, inbox, insights/today, simulate, rules activation, demo batch
 - [ ] auth (login/logout/me, session + CSRF, limiter, intake bearer), middleware, routes, app/server, /docs
 - [ ] redis (optional) + BullMQ fix-request timers + sweep + tick
 - [ ] eval set (30 emails) + `npm run eval`

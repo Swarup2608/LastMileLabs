@@ -11,8 +11,8 @@
       generated OAS types), `lib/format.ts`, `lib/validation.ts` (zod). openapi.yaml is the only shared agreement.
 - [x] Query hooks (`lib/api/hooks.ts`)
 - [x] Mock layer (`mocks/db.ts`, `mocks/handlers.ts`, `mocks/fetch.ts`; msw getResponse in-process, typechecks)
-- [ ] Root layout, fonts, providers, toaster, proxy.ts
-- [ ] Domain components
+- [x] Root layout, fonts, providers, toaster, proxy.ts (+ `lib/safe-next.ts`)
+- [x] Domain components (`components/ui/{primitives,dialog,controls}.tsx`, `components/{charts,order-parts}.tsx`)
 - [ ] Staff shell + S-01..S-11
 - [ ] Public S-12, S-13 (R3F hero), S-14
 - [ ] Hero still image rendered from the R3F scene
