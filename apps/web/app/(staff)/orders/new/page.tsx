@@ -3,7 +3,7 @@
 // and a structured tab. States: validation, running, 429, duplicate, too-long, error (+ error toast), degraded toast.
 import Link from 'next/link';
 import { useRouter } from 'next/navigation';
-import { useEffect, useId, useRef, useState } from 'react';
+import { useId, useRef, useState } from 'react';
 import toast from 'react-hot-toast';
 import { PiInfo, PiPlus, PiWarning, PiX } from 'react-icons/pi';
 import { DISPLAY_STEPS, PipelineSteps, stepState, type StepState } from '@/components/order-parts';
@@ -38,18 +38,17 @@ Rohit Bansal
 Purchase, Akash Home Essentials Ltd`;
 
 // ---------------------------------------------------------------- client combobox (ARIA 1.2)
-function ClientCombobox({ value, onChange, error, inputRef }: { value: ClientRef | null; onChange: (c: ClientRef | null) => void; error?: string; inputRef: React.RefObject<HTMLInputElement | null> }) {
+function ClientCombobox({ onChange, error, inputRef }: { value: ClientRef | null; onChange: (c: ClientRef | null) => void; error?: string; inputRef: React.RefObject<HTMLInputElement | null> }) {
   const [text, setText] = useState('');
   const [open, setOpen] = useState(false);
   const [active, setActive] = useState(0);
   const id = useId();
   const clients = useClients(open ? text : '');
   const opts = clients.data?.data ?? [];
-  useEffect(() => {
-    if (value) setText(`${value.client_id} · ${value.client_name}`);
-  }, [value]);
+  // The input text follows the chosen client; typing clears the choice (onChange(null) below).
   const choose = (c: ClientRef) => {
     onChange(c);
+    setText(`${c.client_id} · ${c.client_name}`);
     setOpen(false);
   };
   return (
@@ -81,11 +80,11 @@ function ClientCombobox({ value, onChange, error, inputRef }: { value: ClientRef
       />
       {open ? (
         <ul id={`${id}-list`} role="listbox" aria-label="Clients">
-          {clients.isPending ? <li aria-disabled="true" className="subtle">Searching…</li> : opts.length ? opts.map((c, i) => (
+          {clients.isPending ? <li role="option" aria-selected={false} aria-disabled="true" className="subtle">Searching…</li> : opts.length ? opts.map((c, i) => (
             <li key={c.client_id} id={`${id}-opt-${c.client_id}`} role="option" aria-selected={i === active} onMouseDown={() => choose(c)}>
               <span>{c.client_name}</span><span className="mono subtle">{c.client_id}</span>
             </li>
-          )) : <li aria-disabled="true" className="subtle">No client matches</li>}
+          )) : <li role="option" aria-selected={false} aria-disabled="true" className="subtle">No client matches</li>}
         </ul>
       ) : null}
       {error ? <span className="err" id={`${id}-err`}><PiWarning aria-hidden />{error}</span> : null}

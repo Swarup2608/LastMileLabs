@@ -11,7 +11,7 @@ import { refData } from './refdata';
 
 async function finishSend(fr: FixRequestDoc, actor: Actor, reason: 'manual' | 'timeout', now: Date, requestId?: string): Promise<FixRequestDoc> {
   const { rules } = await refData();
-  const t = await mintUpdateToken(fr.order_id, fr._id, fr.missing_fields, rules.update_token_ttl_hours);
+  const t = await mintUpdateToken(fr.order_id, fr._id, fr.missing_fields, rules.update_token_ttl_hours, now);
   const draft = fixRequestDraft(fr.order_id, fr.missing_fields, rules.update_token_ttl_hours, t.link);
   const updated = await cols.fixRequests().findOneAndUpdate({ _id: fr._id }, { $set: { token_jti: t.jti, update_link: t.link, draft } }, { returnDocument: 'after' });
   await cols.orders().updateOne(

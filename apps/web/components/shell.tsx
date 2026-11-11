@@ -6,6 +6,7 @@ import { usePathname, useRouter } from 'next/navigation';
 import { useEffect, useRef, useState } from 'react';
 import { PiMoon, PiSignOut, PiSun, PiWarning } from 'react-icons/pi';
 import { useHealth, useLogout, useMe, useToday } from '@/lib/api/hooks';
+import { setTheme, useTheme } from '@/lib/theme';
 import { Tag } from './ui/primitives';
 import { toastDegraded } from './toaster';
 
@@ -44,14 +45,8 @@ function IstClock() {
 }
 
 function ThemeToggle() {
-  const [dark, setDark] = useState(false);
-  useEffect(() => setDark(document.documentElement.dataset.theme === 'dark'), []);
-  const flip = () => {
-    const next = dark ? 'light' : 'dark';
-    document.documentElement.dataset.theme = next;
-    try { localStorage.setItem('lml-theme', next); } catch {}
-    setDark(!dark);
-  };
+  const dark = useTheme() === 'dark';
+  const flip = () => setTheme(dark ? 'light' : 'dark');
   return (
     <button type="button" className="btn btn-sm btn-ghost" onClick={flip} aria-pressed={dark} title={dark ? 'Use light theme' : 'Use dark theme'}>
       {dark ? <PiSun aria-hidden /> : <PiMoon aria-hidden />}

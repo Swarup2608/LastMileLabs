@@ -5,6 +5,7 @@ import { http, HttpResponse, delay } from 'msw';
 import type { AuditEntry, Notification, Order, SessionUser, SimulateRequest } from '@/lib/api/types';
 import type { Role } from '@/lib/constants';
 import { CSRF_COOKIE, SESSION_COOKIE } from '@/lib/constants';
+import { missingFieldLabel } from '@/lib/validation';
 import {
   audit, buildOrder, CLIENTS, clientsAtRisk, draftNotification, HEATMAP, INTEGRITY, log, notifications, orders, REFERENCE, rescore,
   RULES, RULES_V2_DRAFT, stockQty, SUMMARY, summaryOf, SYSTEM, TODAY, withNotifications, addDays,
@@ -152,7 +153,7 @@ export const handlers = [
     if (o.fix_request?.status === 'completed') return fail(410, 'TOKEN_USED', 'This link was already used.');
     return ok({
       order_ref: o.order_id, client_name: o.client.client_name,
-      fields: o.missing_fields.map((p) => ({ path: p, label: p, input: p === 'destination.pincode' ? 'pincode' : p === 'destination.contact' ? 'phone_or_email' : p === 'destination.city' ? 'city_select' : p === 'commitment_type' ? 'commitment_select' : 'text', line_product_text: null })),
+      fields: o.missing_fields.map((p) => ({ path: p, label: missingFieldLabel(p), input: p === 'destination.pincode' ? 'pincode' : p === 'destination.contact' ? 'phone_or_email' : p === 'destination.city' ? 'city_select' : p === 'commitment_type' ? 'commitment_select' : 'text', line_product_text: null })),
       expires_at: new Date(Date.parse(o.fix_request?.sent_at ?? now()) + RULES.update_token_ttl_hours * 3600_000).toISOString(),
     }, {}, 200);
   }),

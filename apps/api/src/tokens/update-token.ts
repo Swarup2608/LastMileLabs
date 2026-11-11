@@ -9,8 +9,7 @@ import { clock } from '../lib/clock';
 const key = () => new TextEncoder().encode(env.UPDATE_TOKEN_SECRET);
 export const UPDATE_AUD = 'order-update';
 
-export async function mintUpdateToken(orderId: string, fixRequestId: string, fields: string[], ttlHours: number) {
-  const now = clock.now();
+export async function mintUpdateToken(orderId: string, fixRequestId: string, fields: string[], ttlHours: number, now = clock.now()) {
   const jti = ulid(now.getTime());
   const exp = new Date(now.getTime() + ttlHours * 3600_000);
   const token = await new SignJWT({ fields })

@@ -109,12 +109,12 @@ async function generate(date: string, seed: number): Promise<number> {
       return { product_text: item.name, sku, qty: pickInt(rnd, 1, 40) };
     });
     const [street, pin] = LOCALITIES[s.city][Math.floor(rnd() * LOCALITIES[s.city].length)];
-    const dest = {
+    const dest: { street: string | null; city: string | null; pincode: string | null; contact_phone: string | null; contact_email: string | null } = {
       street: `Plot ${pickInt(rnd, 2, 180)}, ${street}`,
       city: s.city,
       pincode: pin,
       contact_phone: `9${pickInt(rnd, 100000000, 899999999)}`,
-      contact_email: null as string | null,
+      contact_email: null,
     };
     if (s.incomplete) {
       const gap = pickInt(rnd, 0, 3);

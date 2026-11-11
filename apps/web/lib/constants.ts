@@ -16,6 +16,8 @@ export type Channel = S['Channel'];
 export type CommitmentType = S['CommitmentType'];
 export type OrderStatus = S['OrderStatus'];
 export type LlmMode = S['LlmMode'];
+export type City = S['City'];
+export type ActionCode = S['ActionCode'];
 
 const causes = ['INCOMPLETE_ADDRESS', 'CUTOFF_MISS', 'BAD_LANE', 'STOCK_OUT', 'ROUTE_DEVIATION'] as const;
 export const CAUSES: Exact<Cause, typeof causes> = causes;
@@ -31,6 +33,12 @@ const commitments = ['same_day', 'next_day', 'standard'] as const;
 export const COMMITMENT_TYPES: Exact<CommitmentType, typeof commitments> = commitments;
 const statuses = ['scored', 'needs_review', 'allocation_blocked', 'discarded'] as const;
 export const ORDER_STATUSES: Exact<OrderStatus, typeof statuses> = statuses;
+// The 10 served cities (OAS City enum). Public S-12 has no session for getReference, so it uses this list.
+const cities = ['Delhi', 'Gurugram', 'Hyderabad', 'Bengaluru', 'Chennai', 'Kochi', 'Kolkata', 'Bhubaneswar', 'Mumbai', 'Surat'] as const;
+export const CITIES: Exact<City, typeof cities> = cities;
+
+export const COMMITMENT_LABEL: Record<CommitmentType, string> = { same_day: 'Same day', next_day: 'Next day', standard: 'Standard' };
+export const CHANNEL_LABEL: Record<Channel, string> = { email: 'Email', api: 'API', edi: 'EDI', other: 'Other' };
 
 /** Short UI labels for cause bars and legends (copy, not data). */
 export const CAUSE_SHORT: Record<CauseOrUnexplained, string> = {

@@ -79,7 +79,6 @@ export const REFERENCE: Reference = {
   cities: WH.map((w) => ({ city: cityOf(w), region: WAREHOUSE_CITIES[w].region, nearest_warehouse_id: w })),
   skus: SKU_NAMES.map((name, i) => ({ sku: `SKU-${String(i + 1).padStart(3, '0')}`, name, synthetic: true as const })),
 };
-const skuName = (sku: string) => REFERENCE.skus.find((s) => s.sku === sku)?.name ?? sku;
 
 export const CLIENTS: ClientRef[] = [
   ['C263', 'Akash Home Essentials Ltd', 'Gurugram', 'Tier 1', true, true], ['C190', 'Ashoka FMCG LLP', 'Bengaluru', 'Tier 1', true, true],
@@ -334,14 +333,14 @@ export const withNotifications = (o: Order): Order => ({ ...o, notifications: [.
 // ---------------------------------------------------------------- seed the store
 const LIVE = new Set([7, 142, 211]);
 function seed() {
-  const cs = (_note?: string) => ({ type: 'staff' as const, role: 'cs_agent' as const, user_id: 'USR-01JC0000000000000000000002', email: 'cs@lastmilelabs.example', name: 'Demo CS Agent' });
+  const cs = () => ({ type: 'staff' as const, role: 'cs_agent' as const, user_id: 'USR-01JC0000000000000000000002', email: 'cs@lastmilelabs.example', name: 'Demo CS Agent' });
   // Flagship live order (prototype S-04): same-day after cutoff, split, requested D to North; pincode filled by the client.
   const f = buildOrder({ n: 7, client: 'C263', channel: 'email', received: '09:42', commitment: 'same_day', city: 'Gurugram', street: 'Plot 14, Sector 29', pincode: '122001', contact: '9811042276', lines: [[0, 40], [1, 25]], carrier: 'D', demo: false, split: true });
   f.field_provenance['destination.pincode'] = 'client';
   f.version = 4;
   f.fix_request = { ...fixRequest({ ...f, missing_fields: ['destination.pincode'] }, istAt(TODAY, '09:42'), istAt(TODAY, '10:12')), status: 'completed', sent_at: istAt(TODAY, '10:12'), sent_by: SYSTEM, sent_reason: 'timeout', update_link: null };
   orders.set(f.order_id, f);
-  log('order', f.order_id, 'order.created (email, rule-based extractor)', cs(''), istAt(TODAY, '09:42'));
+  log('order', f.order_id, 'order.created (email, rule-based extractor)', cs(), istAt(TODAY, '09:42'));
   log('order', f.order_id, 'needs_review: destination.pincode missing; fix request drafted', SYSTEM, istAt(TODAY, '09:42'));
   log('order', f.order_id, 'fix_request.sent (timeout)', SYSTEM, istAt(TODAY, '10:12'), 'timeout', { due_at: istAt(TODAY, '10:12'), processed_at: istAt(TODAY, '10:12') });
   log('order', f.order_id, 'Pincode 122001 submitted via update link', { type: 'client', role: null, user_id: null, email: null, name: 'Rohit Bansal' }, istAt(TODAY, '10:31'));
@@ -351,7 +350,7 @@ function seed() {
 
   const r = buildOrder({ n: 142, client: 'C190', channel: 'email', received: '08:47', commitment: 'same_day', city: 'Bengaluru', street: '12th Main, Indiranagar', pincode: null, contact: null, lines: [[3, 300]], demo: false });
   orders.set(r.order_id, r);
-  log('order', r.order_id, 'order.created (email, rule-based extractor)', cs(''), istAt(TODAY, '08:47'));
+  log('order', r.order_id, 'order.created (email, rule-based extractor)', cs(), istAt(TODAY, '08:47'));
   log('order', r.order_id, 'needs_review: destination.pincode, destination.contact missing; fix request drafted', SYSTEM, istAt(TODAY, '08:47'));
   // Due soon: drafted just now so the countdown is live in the demo.
   r.fix_request!.created_at = new Date(Date.now() - 16 * 60_000).toISOString();
@@ -359,7 +358,7 @@ function seed() {
 
   const k = buildOrder({ n: 211, client: 'C055', channel: 'email', received: '08:52', commitment: 'same_day', city: 'Kolkata', lines: [[2, 60]], demo: false });
   orders.set(k.order_id, k);
-  log('order', k.order_id, 'order.created (email)', cs(''), istAt(TODAY, '08:52'));
+  log('order', k.order_id, 'order.created (email)', cs(), istAt(TODAY, '08:52'));
   const nk = draftNotification(k, istAt(TODAY, '09:15'), SYSTEM);
   nk.stale = true;
 
@@ -395,8 +394,8 @@ function seed() {
     const o = [...orders.values()][20 + i * 7];
     const h = draftNotification(o, istAt(y, '09:00'), SYSTEM);
     h.order_id = `ORD-${y.replaceAll('-', '')}-0${412 - i * 50}`;
-    if (st === 'sent') Object.assign(h, { status: 'sent', approved_by: cs(''), approved_at: istAt(y, t), sent_at: istAt(y, t) });
-    else Object.assign(h, { status: 'rejected', rejected_by: cs(''), reject_reason: 'Client already informed by phone; accepted the new date.' });
+    if (st === 'sent') Object.assign(h, { status: 'sent', approved_by: cs(), approved_at: istAt(y, t), sent_at: istAt(y, t) });
+    else Object.assign(h, { status: 'rejected', rejected_by: cs(), reject_reason: 'Client already informed by phone; accepted the new date.' });
   });
 }
 const CARRIER_IDS_ALL: CarrierId[] = ['A', 'B', 'C', 'D', 'E', 'F'];

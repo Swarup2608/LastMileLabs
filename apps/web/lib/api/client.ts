@@ -37,6 +37,8 @@ const csrfAndSession: Middleware = {
       const path = new URL(request.url, window.location.origin).pathname;
       if (!PUBLIC_API.test(path) && !PUBLIC_PAGE.test(window.location.pathname)) {
         const next = window.location.pathname + window.location.search;
+        // A hard navigation on purpose: it drops every in-memory query and any mock state for the old session.
+        // eslint-disable-next-line @next/next/no-location-assign-relative-destination
         window.location.assign(`/login?reason=expired&next=${encodeURIComponent(next)}`);
       }
     }
