@@ -196,7 +196,15 @@ function parseBlock(blockLines: string[]): AddressParts {
       // a street line before the city (keep verbatim; strip only edge punctuation)
       if (pm) {
         parts.pincode ??= pm[1];
-        const s = clean(l.slice(0, l.indexOf(pm[0])));
+        let s = clean(l.slice(0, l.indexOf(pm[0])));
+        // "Office 302, Baner Road, Pune 411045": the word before the PIN is a city we do not serve; keep it as the
+        // city (validator → CITY_NOT_SERVED) instead of folding it into the street.
+        const unserved = /^(.*\S),\s*([A-Z][a-z]{2,}(?:\s[A-Z][a-z]{2,})?)$/.exec(s);
+        if (unserved && !parts.city && !STREET_WORD_RE.test(unserved[2])) {
+          parts.city = unserved[2];
+          cityFound = true;
+          s = clean(unserved[1]);
+        }
         if (s) streetLines.push(s);
       } else streetLines.push(clean(l));
     }
@@ -245,9 +253,11 @@ function extractAddress(lines: Line[]): AddressParts & { conf: number } {
       continue;
     }
     if (skip) continue;
-    const c = findCity(t);
-    if (!c || isItemLine(t)) continue;
-    const prevStreet = c.index === 0 && i > 0 && lines[i - 1].text.trim() && /\d/.test(lines[i - 1].text) && !isItemLine(lines[i - 1].text) ? [lines[i - 1].text] : [];
+    if (!findCity(t) || isItemLine(t)) continue;
+    const prose = proseAddress(t);
+    const prevLine = i > 0 ? lines[i - 1].text : '';
+    const prevStreet =
+      prose.cityAtStart && !prose.street && prevLine.trim() && /\d/.test(prevLine) && !isItemLine(prevLine) && proseItems(prevLine).length === 0 ? [prevLine] : [];
     const after: string[] = [];
     for (let j = i + 1; j < Math.min(lines.length, i + 3); j++) {
       const n = lines[j].text;
@@ -255,12 +265,74 @@ function extractAddress(lines: Line[]): AddressParts & { conf: number } {
       if (PIN_RE.test(n) || PHONE_RE.test(n) || EMAIL_RE.test(n)) after.push(n);
       else break;
     }
-    const parts = parseBlock([...prevStreet, t, ...after]);
+    const parts = parseBlock([...prevStreet, prose.line, ...after]);
+    if (!parts.street && prose.street) parts.street = prose.street;
     // an unlabelled sentence like "send to our Hyderabad branch" must not become a street
-    if (parts.street && !/\d/.test(parts.street) && !/\b(road|rd|street|st|nagar|colony|lane|marg|sector|phase|block|plot|floor|layout|cross|main|area|estate|park|complex|tower|building|bldg|avenue|chowk|bazar|bazaar|gali|society|apartments?)\b/i.test(parts.street)) parts.street = null;
+    if (parts.street && !addressLike(parts.street)) parts.street = null;
     return { ...withGlobalLabels(parts, lines), conf: 0.85 };
   }
   return { street: null, city: null, pincode: null, phone: null, email: null, cityConf: 0, conf: 0 };
+}
+
+const STREET_WORD_RE =
+  /\b(road|rd|street|st|nagar|colony|lane|marg|sector|phase|block|plot|shed|shop|office|floor|layout|cross|main|area|estate|park|complex|tower|building|bldg|avenue|chowk|bazar|bazaar|gali|society|apartments?|midc|gidc|industrial)\b/i;
+const addressLike = (s: string) => /\d/.test(s) || STREET_WORD_RE.test(s);
+// Delivery cues in prose; the street is the span after the last cue before the city ("…delivered to our store at 7B
+// Park Street, Kolkata 700016" → "7B Park Street"). Only text copied from the line is ever returned.
+const CUE_RE = /\bdeliver(?:ed|y)?\b[^.,;]{0,25}?\b(?:to|at)\b|\baddress\s+is\b|\blocated\s+at\b|\bship\s+to\b|\bsend\s+to\b|\bat\b|\bto\b/gi;
+const SENTENCE_END_RE = /(?<=[a-z]{3}|\))[.!?]\s+/g;
+
+/**
+ * Prose / one-line address: pick the city mention that is followed by a PIN (else the first one), cut the street
+ * candidate to the span after the last delivery cue or sentence end, and fall back to an address-like span right
+ * after the city ("Mumbai, Turbhe MIDC, Plot 61, 400705"). Returns the line rewritten as "<street>, <city …>".
+ */
+function proseAddress(t: string): { line: string; street: string | null; cityAtStart: boolean } {
+  const mentions: { index: number; match: string }[] = [];
+  for (const alias of Object.keys(CITY_ALIASES)) {
+    const re = new RegExp(`\\b${alias.replace(/\s+/g, '\\s+')}\\b`, 'gi');
+    let m: RegExpExecArray | null;
+    while ((m = re.exec(t))) mentions.push({ index: m.index, match: m[0] });
+  }
+  mentions.sort((a, b) => a.index - b.index || b.match.length - a.match.length);
+  const withPin = mentions.find((m) => /^[\s,]*[1-9]\d{2}\s?\d{3}(?!\d)/.test(t.slice(m.index + m.match.length)));
+  const c = withPin ?? mentions[0];
+  let before = t.slice(0, c.index);
+  let cut = 0;
+  for (const m of before.matchAll(SENTENCE_END_RE)) cut = Math.max(cut, m.index + m[0].length);
+  before = before.slice(cut);
+  let cueEnd = -1;
+  for (const m of before.matchAll(CUE_RE)) cueEnd = m.index + m[0].length;
+  const head = cueEnd >= 0 ? before.slice(cueEnd) : before;
+  const candidate = clean(head);
+  const streetBefore = candidate && addressLike(candidate) && !proseItems(candidate).length ? candidate : null;
+  const rest = t.slice(c.index);
+  let streetAfter: string | null = null;
+  if (!streetBefore) {
+    const tail = rest.slice(c.match.length);
+    const pm = PIN_RE.exec(tail);
+    const seg = clean((pm ? tail.slice(0, pm.index) : tail.split(/[.;]/)[0]).split(/\b(?:contact|call|ph(?:one)?|mob(?:ile)?)\b/i)[0]);
+    if (seg && addressLike(seg) && !PHONE_RE.test(seg) && !EMAIL_RE.test(seg)) streetAfter = seg;
+  }
+  return { line: streetBefore ? `${streetBefore}, ${rest}` : rest, street: streetBefore ?? streetAfter, cityAtStart: !clean(before) || !streetBefore };
+}
+
+/** Subject-only orders (format 13): "Next day - 12 Pressure Cooker 5L - Kolkata 700088 - Taratala Industrial Area, Shed 9". */
+function subjectAddress(subject: string): (AddressParts & { conf: number }) | null {
+  const segs = subject.split(/\s+[-–|]\s+/).map((s) => s.trim());
+  const i = segs.findIndex((s) => findCity(s));
+  if (i < 0) return null;
+  const parts = parseBlock([segs[i]]);
+  if (!parts.street) {
+    for (const j of [i + 1, i - 1]) {
+      const s = segs[j];
+      if (s && addressLike(s) && !proseItems(s).length && !COMMITMENT_LEXICON.some(([, re]) => re.test(s)) && !/\bvia\b|\bcarrier\b/i.test(s)) {
+        parts.street = clean(s);
+        break;
+      }
+    }
+  }
+  return { ...parts, conf: 0.85 };
 }
 
 /** Labelled contact/pincode lines elsewhere in the body fill gaps left by the block. */
@@ -407,7 +479,8 @@ function extractCommitment(text: string): { value: CommitmentType | null; conf: 
 }
 
 function extractCarrier(text: string): { value: string | null; evidence: string | null } {
-  const m = /\b(?:carrier|courier|transporter|ship(?:ped)? (?:with|via)|send (?:it )?(?:via|by|through)|via)\s*[:\-–]?\s*(?:carrier\s+)?([A-F])\b(?![\w-])/.exec(text);
+  // keyword case-insensitive, carrier letter upper-case only ("via A", "Carrier: C"; never the article "a")
+  const m = /\b(?:[Cc]arrier|[Cc]ourier|[Tt]ransporter|[Ss]hip(?:ped)? (?:with|via)|[Ss]end (?:it )?(?:via|by|through)|[Vv]ia|CARRIER|COURIER|VIA)\s*[:\-–]?\s*(?:[Cc]arrier\s+)?([A-F])\b(?![\w-])/.exec(text);
   if (m) return { value: m[1], evidence: m[0] };
   for (const [id, name] of Object.entries(CARRIER_NAMES)) {
     const re = new RegExp(`\\b${name.split(' ')[0]}\\b`, 'i');
@@ -420,7 +493,8 @@ function extractCarrier(text: string): { value: string | null; evidence: string 
 export function extractRules(raw: string): RuleExtraction {
   const { lines, subject } = bodyLines(raw);
   const body = lines.map((l) => l.text).join('\n');
-  const addr = extractAddress(lines);
+  let addr = extractAddress(lines);
+  if (!addr.conf && subject.trim()) addr = subjectAddress(subject) ?? addr;
   // lines belonging to the address block are excluded from item scanning
   const addrIdx = new Set<number>();
   if (addr.conf) {
@@ -433,9 +507,13 @@ export function extractRules(raw: string): RuleExtraction {
         addrIdx.add(lines[j].idx);
       }
     }
-    for (const l of lines) if (/^\s*(?:[-*•]\s*)?(city|pin\s*code|pincode|pin|postal\s*code|phone|mobile|contact|street|area|landmark|state)\b/i.test(l.text)) addrIdx.add(l.idx);
+    for (const l of lines) if (/^\s*(?:[-*•]\s*)?(city|pin\s*code|pincode|pin|postal\s*code|phone|mobile|contact|street|area|landmark|state)\s*\.?\s*[:\-–]/i.test(l.text)) addrIdx.add(l.idx);
   }
-  const items = extractItems(lines, addrIdx);
+  let items = extractItems(lines, addrIdx);
+  if (!items.items.length && subject.trim()) {
+    const fromSubject = proseItems(subject);
+    if (fromSubject.length) items = { items: fromSubject.slice(0, 20), conf: 0.85 };
+  }
   const commitment = extractCommitment(`${subject}\n${body}`);
   const carrier = extractCarrier(`${subject}\n${body}`);
   const city = addr.city ? (canonicalCity(addr.city) ?? addr.city) : null;

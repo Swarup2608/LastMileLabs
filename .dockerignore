@@ -1,0 +1,12 @@
+**/node_modules
+**/.next
+.git
+.env
+.tmp
+coverage
+apps/web/*
+!apps/web/package.json
+.forge/*
+!.forge/contracts
+Forge-agent
+tests

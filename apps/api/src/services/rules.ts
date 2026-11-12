@@ -40,19 +40,41 @@ export async function createRules(input: RulesConfigInput, actor: Actor, request
   return doc;
 }
 
-async function flipActive(version: string, previous: string | null, now: Date): Promise<void> {
-  const session = db().client.startSession();
+let txSupport: boolean | null = null;
+/** Transactions need a replica set (Atlas) or mongos; a standalone mongod (local dev, docker mongo:7.0) has neither. */
+async function supportsTransactions(): Promise<boolean> {
+  if (txSupport !== null) return txSupport;
   try {
-    await session.withTransaction(async () => {
-      if (previous) await cols.rules().updateOne({ _id: previous }, { $set: { active: false } }, { session });
-      await cols.rules().updateOne({ _id: version }, { $set: { active: true, activated_at: now, recompute_status: 'running' } }, { session });
-    });
-    return;
-  } catch (e) {
-    const code = (e as { code?: number }).code;
-    if (code !== 20 && code !== 263) throw e; // 20/263: transactions not supported on a standalone server
-  } finally {
-    await session.endSession();
+    const hello = await db().admin().command({ hello: 1 });
+    txSupport = !!hello.setName || hello.msg === 'isdbgrid';
+  } catch {
+    txSupport = false;
+  }
+  return txSupport;
+}
+
+/** Standalone servers reject transactions with code 20/263; the driver may wrap it in a "retryable writes" error. */
+function isNoTransactionError(e: unknown): boolean {
+  const err = e as { code?: number; message?: string; originalError?: { code?: number } };
+  const codes = [err.code, err.originalError?.code];
+  return codes.includes(20) || codes.includes(263) || /Transaction numbers are only allowed|does not support retryable writes/i.test(err.message ?? '');
+}
+
+async function flipActive(version: string, previous: string | null, now: Date): Promise<void> {
+  if (await supportsTransactions()) {
+    const session = db().client.startSession();
+    try {
+      await session.withTransaction(async () => {
+        if (previous) await cols.rules().updateOne({ _id: previous }, { $set: { active: false } }, { session });
+        await cols.rules().updateOne({ _id: version }, { $set: { active: true, activated_at: now, recompute_status: 'running' } }, { session });
+      });
+      return;
+    } catch (e) {
+      if (!isNoTransactionError(e)) throw e;
+      txSupport = false;
+    } finally {
+      await session.endSession();
+    }
   }
   if (previous) await cols.rules().updateOne({ _id: previous }, { $set: { active: false } });
   try {

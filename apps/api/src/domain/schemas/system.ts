@@ -156,6 +156,15 @@ export const PublicHeadlineSchema = z.object({
   route_deviation_share: z.number(),
   upstream_four_share: z.number(),
   measured: z.literal(true),
+  // contract change 2026-11-12 (contract-issues #1): aggregates only, never client/order/user fields
+  total_cost_inr: z.number().int().optional(),
+  baseline_late_rate: z.number().optional(),
+  at_risk_revenue_inr: z.number().int().optional(),
+  at_risk_clients: z.number().int().optional(),
+  projected_upstream_fix_late_rate: z.number().optional(),
+  bad_lanes: z
+    .array(z.object({ carrier_id: z.string(), region: z.string(), clean_late_rate: z.number(), fix_carrier_id: z.string().nullable(), fix_clean_late_rate: z.number().nullable() }))
+    .optional(),
 });
 export type PublicHeadline = z.infer<typeof PublicHeadlineSchema>;
 

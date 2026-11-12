@@ -70,7 +70,8 @@ export function noInventionCheck(p: ParsedOrder, text: string): { parsed: Parsed
   if (out.requested_carrier_id !== null) {
     const id = out.requested_carrier_id;
     const named = new RegExp(`\\b${CARRIER_NAMES[id]?.split(' ')[0] ?? '#'}\\b`, 'i').test(text);
-    const letter = new RegExp(`\\b(carrier|courier|transporter|via|with|by|through)\\s*[:\\-–]?\\s*(carrier\\s+)?${id}\\b`).test(text);
+    // keyword in any case ("Carrier: C"), the letter itself upper-case only
+    const letter = new RegExp(`\\b([Cc]arrier|CARRIER|[Cc]ourier|COURIER|[Tt]ransporter|[Vv]ia|VIA|with|by|through)\\s*[:\\-–]?\\s*([Cc]arrier\\s+)?${id}\\b`).test(text);
     if (!named && !letter) {
       dropped.push('requested_carrier_id');
       out.requested_carrier_id = null;

@@ -10,7 +10,46 @@ import { refData } from './refdata';
 export const getSummary = () => cachedPayload<InsightsSummary>('summary');
 export const getCarrierRegion = () => cachedPayload<{ definition: string; cells: unknown[] }>('carrier_region');
 export const getIntegrity = () => cachedPayload<IntegrityItem[]>('integrity');
-export const getHeadline = () => cachedPayload<PublicHeadline>('headline');
+
+type HeatCell = { carrier_id: string; region: string; clean_n: number; clean_late_rate: number; bad_lane: boolean };
+
+/**
+ * Public landing headline (getPublicHeadline). Built only from cached seed aggregates: the measured headline, the
+ * summary costs, the at-risk client count/revenue total, the bad-lane cells of the heatmap and the R-SIM projection
+ * with the four upstream causes fixed. No client, order or user field ever leaves this function.
+ */
+export async function getHeadline(): Promise<PublicHeadline> {
+  const [h, s, clients, heat] = await Promise.all([
+    cachedPayload<PublicHeadline>('headline'),
+    getSummary(),
+    cachedPayload<ClientAtRisk[]>('clients_at_risk'),
+    getCarrierRegion() as Promise<{ cells: HeatCell[] }>,
+  ]);
+  const sim = await runSimulation({ enforce_cutoff: true, fix_addresses_pct: 100, stock_fix_pct: 100, block_bad_lanes: true, fix_route_deviation: false });
+  const cells = heat.cells;
+  const badLanes = cells
+    .filter((c) => c.bad_lane)
+    .map((c) => {
+      // the region's lowest clean-late-rate carrier that is not a bad lane (tie → carrier id)
+      const alt = cells.filter((x) => x.region === c.region && !x.bad_lane).sort((a, b) => a.clean_late_rate - b.clean_late_rate || a.carrier_id.localeCompare(b.carrier_id))[0];
+      return { carrier_id: c.carrier_id, region: c.region, clean_late_rate: c.clean_late_rate, fix_carrier_id: alt?.carrier_id ?? null, fix_clean_late_rate: alt?.clean_late_rate ?? null };
+    });
+  return {
+    period: h.period,
+    deliveries: h.deliveries,
+    late: h.late,
+    late_rate: h.late_rate,
+    route_deviation_share: h.route_deviation_share,
+    upstream_four_share: h.upstream_four_share,
+    measured: true,
+    total_cost_inr: s.total_cost_inr,
+    baseline_late_rate: s.baseline_late_rate,
+    at_risk_revenue_inr: clients.reduce((a, c) => a + c.annual_revenue_inr, 0),
+    at_risk_clients: clients.length,
+    projected_upstream_fix_late_rate: sim.projected_late_rate,
+    bad_lanes: badLanes,
+  };
+}
 
 export async function getClientsAtRisk(): Promise<ClientAtRisk[]> {
   const rows = await cachedPayload<ClientAtRisk[]>('clients_at_risk');

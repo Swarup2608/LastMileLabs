@@ -103,6 +103,8 @@ export function orderSummaryOut(o: OrderDoc): OrderSummary {
     missing_fields: o.missing_fields,
     fix_request: o.fix_request_summary ? { status: o.fix_request_summary.status, due_at: o.fix_request_summary.due_at.toISOString(), sent_at: iso(o.fix_request_summary.sent_at) } : null,
     pending_notification: o.pending_notification,
+    commitment_type: o.commitment_type,
+    carrier_ids: [...new Set(o.shipments.map((s) => s.carrier_id).filter((c): c is string => !!c))],
   };
 }
 

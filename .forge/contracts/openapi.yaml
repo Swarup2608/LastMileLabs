@@ -1,11 +1,17 @@
 openapi: 3.1.0
 info:
   title: Last Mile Labs Delivery Risk Control Tower API
-  version: 1.0.0
+  version: 1.1.0
   summary: Contract that apps/api implements and apps/web consumes.
   description: |
     Source of truth for request/response shapes. Business rules are in `.forge/BLUEPRINT.md` §8, collections in
     `.forge/contracts/schema.md`. All data is synthetic.
+
+    Change log
+    - 1.1.0 (2026-11-12, core-engine, adopting `.forge/reports/contract-issues.md` #1–#3; all additive):
+      `PublicHeadline` gains optional aggregate fields (`total_cost_inr`, `baseline_late_rate`, `at_risk_revenue_inr`,
+      `at_risk_clients`, `projected_upstream_fix_late_rate`, `bad_lanes[]`), still aggregates only;
+      `OrderSummary` gains required `commitment_type` (nullable) and `carrier_ids[]`; `listOrders` gains `q`.
 
     Conventions
     - Success envelope `{ data, meta }`; error envelope `{ error: { code, message, details } }`.
@@ -317,6 +323,10 @@ paths:
         - name: sort
           in: query
           schema: { type: string, enum: [rupees_at_risk_desc, received_desc, due_at_asc], default: received_desc }
+        - name: q
+          in: query
+          description: 'Added 2026-11-12 (contract-issues #3). Literal prefix match on order id (case-insensitive), client name or destination city (case-insensitive)'
+          schema: { type: string, minLength: 1, maxLength: 60 }
         - $ref: '#/components/parameters/Page'
         - $ref: '#/components/parameters/PageSize'
       responses:
@@ -1324,6 +1334,29 @@ components:
         route_deviation_share: { type: number, description: 'ROUTE_DEVIATION first-match share of late, 0.0956' }
         upstream_four_share: { type: number, description: 'address + cutoff + bad lane + stock-out first-match shares, 0.8538' }
         measured: { type: boolean, const: true }
+        # Added 2026-11-12 (contract-issues #1, adopted). Aggregates only; still no client, order or user fields.
+        total_cost_inr: { type: integer, description: 'Measured cost of lateness = penalties + redelivery, 114,674,010 (₹11.5 Cr)' }
+        baseline_late_rate: { type: number, description: 'Measured late rate of deliveries with no cause, 0.0336' }
+        at_risk_revenue_inr: { type: integer, description: 'Σ annual revenue of clients threatening to leave, 1,207,000,000 (₹120.7 Cr)' }
+        at_risk_clients: { type: integer, description: 'Count of clients threatening to leave, 9' }
+        projected_upstream_fix_late_rate:
+          type: number
+          description: 'PROJECTED (R-SIM, not measured): late rate with cutoff, address, stock-out and bad-lane causes fixed, 0.074. The UI must label it "Projected".'
+        bad_lanes:
+          type: array
+          description: 'Measured clean late rate per active-rules bad lane, with the region''s lowest clean-late-rate non-bad-lane carrier (tie → carrier id) as the fix'
+          items:
+            type: object
+            required: [carrier_id, region, clean_late_rate, fix_carrier_id, fix_clean_late_rate]
+            properties:
+              carrier_id: { $ref: '#/components/schemas/CarrierId' }
+              region: { $ref: '#/components/schemas/Region' }
+              clean_late_rate: { type: number }
+              fix_carrier_id:
+                oneOf:
+                  - $ref: '#/components/schemas/CarrierId'
+                  - type: 'null'
+              fix_clean_late_rate: { type: [number, 'null'] }
 
     Health:
       type: object
@@ -1720,7 +1753,7 @@ components:
 
     OrderSummary:
       type: object
-      required: [order_id, client_id, client_name, channel, received_at, pick_list_date, status, demo_batch, missing_fields]
+      required: [order_id, client_id, client_name, channel, received_at, pick_list_date, status, demo_batch, missing_fields, commitment_type, carrier_ids]
       properties:
         order_id: { type: string }
         client_id: { type: string }
@@ -1749,6 +1782,15 @@ components:
                 sent_at: { type: [string, 'null'], format: date-time }
             - type: 'null'
         pending_notification: { type: boolean }
+        # Added 2026-11-12 (contract-issues #2, adopted)
+        commitment_type:
+          oneOf:
+            - $ref: '#/components/schemas/CommitmentType'
+            - type: 'null'
+        carrier_ids:
+          type: array
+          description: Distinct shipment carrier ids in shipment order; empty before allocation
+          items: { $ref: '#/components/schemas/CarrierId' }
 
     Order:
       type: object

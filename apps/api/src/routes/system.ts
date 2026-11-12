@@ -10,7 +10,9 @@ import { health, tick } from '../services/system';
 
 export const systemRouter = Router();
 
-systemRouter.get('/api/health', healthLimiter, async (req, res) => {
+// `/health` is an infrastructure alias (Render / Docker health checks) with the same body; `/api/health` is the
+// contract route (getHealth).
+systemRouter.get(['/api/health', '/health'], healthLimiter, async (req, res) => {
   const h = await health();
   if (!h.ok) {
     res.status(503).json({ error: { code: 'INTERNAL', message: 'Database unreachable', details: h.data } });

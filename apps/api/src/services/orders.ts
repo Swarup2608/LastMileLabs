@@ -362,6 +362,11 @@ export async function listOrders(raw: ListOrdersQuery): Promise<{ items: OrderDo
   if (q.channel) filter.channel = q.channel;
   if (q.demo_batch !== undefined) filter.demo_batch = q.demo_batch;
   if (q.client_id) filter.client_id = q.client_id;
+  if (q.q) {
+    // literal prefix (regex metacharacters escaped); order ids are upper-case, names/cities case-insensitive
+    const p = q.q.replace(/[.*+?^${}()|[\]\\]/g, '\\$&');
+    filter.$or = [{ _id: { $regex: `^${p.toUpperCase()}` } }, { client_name: { $regex: `^${p}`, $options: 'i' } }, { 'destination.city': { $regex: `^${p}`, $options: 'i' } }];
+  }
   if (q.scope === 'today') {
     const today = istDate(clock.now());
     filter.pick_list_date = { $in: [today, addDays(today, 1)] };

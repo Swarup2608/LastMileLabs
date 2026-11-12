@@ -10,5 +10,21 @@ services:
     command: ["redis-server", "--maxmemory-policy", "noeviction"]
     ports:
       - "6380:6379"   # host 6379 is used by another local project
+  api:
+    # one command for DB + API: `docker compose up --build` (seed once: `docker compose run --rm api npm run seed -w apps/api`)
+    build:
+      context: .
+      dockerfile: apps/api/Dockerfile
+    env_file: .env
+    environment:
+      NODE_ENV: development   # .env secrets/passwords apply; set production on a real host
+      MONGODB_URI: mongodb://mongo:27017
+      REDIS_URL: redis://redis:6379
+      PORT: "4000"
+    ports:
+      - "4000:4000"
+    depends_on:
+      - mongo
+      - redis
 volumes:
   lml_mongo:

@@ -86,6 +86,8 @@ export const ListOrdersQuerySchema = z.strictObject({
   demo_batch: qBool.optional(),
   client_id: ClientIdSchema.optional(),
   sort: z.enum(['rupees_at_risk_desc', 'received_desc', 'due_at_asc']).optional().default('received_desc'),
+  // contract change 2026-11-12 (contract-issues #3): prefix match on order id, client name or destination city
+  q: z.string().trim().min(1).max(60).optional(),
   ...PageQuery,
 });
 export type ListOrdersQuery = z.input<typeof ListOrdersQuerySchema>;
@@ -354,6 +356,9 @@ export const OrderSummarySchema = z.object({
     .nullable()
     .optional(),
   pending_notification: z.boolean().optional(),
+  // contract change 2026-11-12 (contract-issues #2)
+  commitment_type: CommitmentTypeSchema.nullable(),
+  carrier_ids: z.array(z.string()),
 });
 export type OrderSummary = z.infer<typeof OrderSummarySchema>;
 
