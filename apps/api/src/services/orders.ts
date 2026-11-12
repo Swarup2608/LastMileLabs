@@ -371,15 +371,28 @@ export async function listOrders(raw: ListOrdersQuery): Promise<{ items: OrderDo
     const today = istDate(clock.now());
     filter.pick_list_date = { $in: [today, addDays(today, 1)] };
   }
-  const sort: Record<string, 1 | -1> =
-    q.sort === 'rupees_at_risk_desc' ? { 'risk.rupees_at_risk_inr': -1, _id: 1 } : q.sort === 'due_at_asc' ? { fix_due_at: 1, received_at: 1, _id: 1 } : { received_at: -1, _id: -1 };
   const page = q.page as number;
   const page_size = q.page_size as number;
-  const [items, total] = await Promise.all([
-    cols.orders().find(filter).sort(sort).skip((page - 1) * page_size).limit(page_size).toArray(),
-    cols.orders().countDocuments(filter),
-  ]);
-  if (q.sort === 'due_at_asc') items.sort((a, b) => (a.fix_due_at?.getTime() ?? Infinity) - (b.fix_due_at?.getTime() ?? Infinity));
+  let itemsQuery: Promise<OrderDoc[]>;
+  if (q.sort === 'due_at_asc') {
+    // Mongo sorts null/missing first in ascending order, which would put orders with no open deadline (request already
+    // sent) ahead of the most urgent ones and break paging. A sentinel date makes "no deadline" sort last, globally.
+    itemsQuery = cols
+      .orders()
+      .aggregate<OrderDoc>([
+        { $match: filter },
+        { $addFields: { _due_sort: { $ifNull: ['$fix_due_at', new Date('9999-12-31T00:00:00Z')] } } },
+        { $sort: { _due_sort: 1, received_at: 1, _id: 1 } },
+        { $skip: (page - 1) * page_size },
+        { $limit: page_size },
+        { $project: { _due_sort: 0 } },
+      ])
+      .toArray();
+  } else {
+    const sort: Record<string, 1 | -1> = q.sort === 'rupees_at_risk_desc' ? { 'risk.rupees_at_risk_inr': -1, _id: 1 } : { received_at: -1, _id: -1 };
+    itemsQuery = cols.orders().find(filter).sort(sort).skip((page - 1) * page_size).limit(page_size).toArray();
+  }
+  const [items, total] = await Promise.all([itemsQuery, cols.orders().countDocuments(filter)]);
   return { items, total, page, page_size };
 }
 

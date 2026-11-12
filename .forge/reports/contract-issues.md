@@ -42,3 +42,13 @@ Proposals #1–#3 were **adopted** as additive changes, implemented in `apps/api
 Interface-forge #4 (more `PublicHeadline` aggregates: carrier/warehouse counts, penalty/redelivery split, monthly range,
 six cause shares) is **not implemented**: it would be contract 1.2.0, and the web is built against 1.1.0. All six values
 already exist in the cached `summary` payload, so it is a small, additive API change once the contract is bumped.
+
+## Findings from the API test stage (Stage 7b, 2026-11-12). openapi.yaml was NOT changed.
+
+| # | Operation / schema | Issue | Proposed contract change |
+|---|---|---|---|
+| 5 | `Order.destination`, `RulesConfig` | Still open (see above). Re-confirmed: the strict zod request schemas match `RulesConfigInput` bound for bound, so the defect is only in the response composition. Nothing was widened. | as above |
+| 6 | `simulate` | A cookie-authenticated POST without a valid `X-CSRF-Token` returns 403 `CSRF_INVALID`, but only 200/400/401 are documented. | add a 403 response |
+| 7 | `rerunOrder`, `sendFixRequest`, `createNotificationDraft`, `approveNotification` | A request with a stray body returns 400 `VALIDATION_ERROR` (empty-body strict schema), but 400 is not documented. | add a 400 response |
+| 8 | `RulesConfigInput.fix_request_daily_deadline` | Pattern `^[0-2][0-9]:[0-5][0-9]$` accepts `24:00`..`29:59`, which are not times of day (API and contract agree, so both accept it). | pattern `^([01][0-9]\|2[0-3]):[0-5][0-9]$`, and the same in zod |
+| 9 | `OrderId` | `ORD-YYYYMMDD-NNNN` caps one IST day at 9,999 orders. The 10,000th order of a day fails the Mongo validator and the API answers 500. | widen to `[0-9]{4,}` (validator and zod too), or return a documented 409/503 at the cap |

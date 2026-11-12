@@ -1,5 +1,5 @@
 // Shared test helpers: one app per test file, a cookie-aware client per role, and OpenAPI response validation.
-import { readFileSync } from 'node:fs';
+import { appendFileSync, readFileSync } from 'node:fs';
 import type { Express } from 'express';
 import request from 'supertest';
 import { Ajv2020 } from 'ajv/dist/2020.js';
@@ -166,6 +166,8 @@ function validatorFor(operationId: string, status: number) {
 
 /** Throws with the Ajv errors when the response is undocumented or does not match its documented schema. */
 export function expectContract(operationId: string, res: { status: number; body: unknown }): void {
+  // optional recorder: CONTRACT_LOG=<file> appends one line per validated response (operationId, status) for the report
+  if (process.env.CONTRACT_LOG) appendFileSync(process.env.CONTRACT_LOG, `${operationId} ${res.status}\n`);
   const o = operations.find((x) => x.operationId === operationId)!;
   const documented = Object.keys(o.op.responses as Json);
   if (!documented.includes(String(res.status)) && !documented.includes('default')) {

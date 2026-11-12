@@ -41,6 +41,13 @@ export async function submitToken(token: string, values: Record<string, ReplyVal
     auditEntry(CLIENT_ACTOR, 'update_token.used', { type: 'update_token', id: rec._id }, { after: { accepted_fields: Object.keys(accepted) }, meta: { request_id: requestId } }),
     auditEntry(CLIENT_ACTOR, 'order.client_updated', { type: 'order', id: o._id }, { before: Object.fromEntries(Object.keys(accepted).map((k) => [k, null])), after: accepted, reason: 'update_link', meta: { request_id: requestId } }),
   ];
-  const updated = Object.keys(accepted).length ? await reprocess(applyValues(o, accepted, 'client'), CLIENT_ACTOR, 'client_update', requestId, undefined, audits) : (await cols.audit().insertMany(audits), o);
+  let updated;
+  try {
+    updated = Object.keys(accepted).length ? await reprocess(applyValues(o, accepted, 'client'), CLIENT_ACTOR, 'client_update', requestId, undefined, audits) : (await cols.audit().insertMany(audits), o);
+  } catch (e) {
+    // e.g. a 409 because staff changed the order at the same moment: the values were not applied, so the link must stay usable
+    await cols.updateTokens().updateOne({ _id: rec._id, used_at: now, revoked_at: null }, { $set: { used_at: null } });
+    throw e;
+  }
   return { order_ref: o._id, accepted_fields: Object.keys(accepted), still_missing: updated.missing_fields };
 }

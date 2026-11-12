@@ -25,6 +25,22 @@ async function finishSend(fr: FixRequestDoc, actor: Actor, reason: 'manual' | 't
   return updated!;
 }
 
+/**
+ * The claim flips the request to sent_simulated before the link is minted. If minting or the follow-up writes fail,
+ * release the claim so the request is a retryable draft again (otherwise it would be "sent" with no link, forever).
+ */
+async function finishOrRelease(fr: FixRequestDoc, actor: Actor, reason: 'manual' | 'timeout', now: Date, requestId?: string): Promise<FixRequestDoc> {
+  try {
+    return await finishSend(fr, actor, reason, now, requestId);
+  } catch (e) {
+    await cols.fixRequests().updateOne(
+      { _id: fr._id, status: 'sent_simulated', update_link: null },
+      { $set: { status: 'draft', sent_at: null, sent_by: null, sent_reason: null, processed_at: null } },
+    );
+    throw e;
+  }
+}
+
 /** Timeout path (sweeper / BullMQ worker): claim one due draft atomically. Demo orders are skipped (R-DEMO). */
 export async function claimAndSendDue(id: string | null, now: Date): Promise<FixRequestDoc | null> {
   const filter = { status: 'draft' as const, due_at: { $lte: now }, demo_batch: { $ne: true }, ...(id ? { _id: id } : {}) };
@@ -34,7 +50,7 @@ export async function claimAndSendDue(id: string | null, now: Date): Promise<Fix
     { sort: { due_at: 1 }, returnDocument: 'after' },
   );
   if (!claimed) return null;
-  return finishSend(claimed, SYSTEM_ACTOR, 'timeout', now);
+  return finishOrRelease(claimed, SYSTEM_ACTOR, 'timeout', now);
 }
 
 /** Manual "send now" by CS. */
@@ -52,7 +68,7 @@ export async function sendNow(orderId: string, actor: Actor, requestId?: string)
     if (open) throw conflict('The fix request has already been sent', { status: open.status });
     throw new AppError('CONFLICT', 'This order has no draft fix request');
   }
-  return finishSend(claimed, actor, 'manual', now, requestId);
+  return finishOrRelease(claimed, actor, 'manual', now, requestId);
 }
 
 export async function sweepDue(now: Date): Promise<number> {

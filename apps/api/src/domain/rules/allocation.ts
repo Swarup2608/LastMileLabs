@@ -83,13 +83,17 @@ export function planAllocation(ranked: RankedWarehouse[], lines: AllocLine[], av
     let best: { ships: PlannedShipment[]; maxExtra: number; rankSum: number } | null = null;
     for (const combo of combinations(byRank, k)) {
       const assign = new Map<string, number[]>();
+      // stock still free per warehouse × sku in this combination: two lines of one SKU must not both claim the same units
+      const free = new Map<string, number>();
       let ok = true;
       for (const l of lines) {
-        const w = combo.find((c) => has(c, l));
+        const w = combo.find((c) => (free.get(`${c.warehouse_id}|${l.sku}`) ?? avail(c.warehouse_id, l.sku)) >= l.qty);
         if (!w) {
           ok = false;
           break;
         }
+        const k = `${w.warehouse_id}|${l.sku}`;
+        free.set(k, (free.get(k) ?? avail(w.warehouse_id, l.sku)) - l.qty);
         assign.set(w.warehouse_id, [...(assign.get(w.warehouse_id) ?? []), l.line_no]);
       }
       if (!ok || assign.size !== k) continue;
