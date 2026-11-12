@@ -53,7 +53,7 @@ export function CauseChip({ code, unknown }: { code: string; unknown?: boolean }
 export function CauseList({ causes, unknown = [] }: { causes: readonly string[]; unknown?: readonly string[] }) {
   if (!causes.length && !unknown.length) return <span className="subtle">none</span>;
   return (
-    <span className="row" style={{ flexWrap: 'nowrap', gap: 4 }}>
+    <span className="row cause-list">
       {causes.map((c) => <CauseChip key={c} code={c} />)}
       {unknown.map((c) => <CauseChip key={c} code={c} unknown />)}
     </span>

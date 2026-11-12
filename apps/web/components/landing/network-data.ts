@@ -1,20 +1,32 @@
-// S-13 hero scene data (handoff §5 S-13, system.md §7). City positions come from lib/network.ts. The lanes are the
-// visual story, not statistics: the five bad lanes are the active-rules bad lanes (D-North, D-South, E-West,
-// F-East, F-South) drawn between warehouse cities, and each one's fix names the carrier the design shows taking
-// over. No rates are printed here: the public contract has none (contract-issues.md #1).
+// S-13 hero scene data (handoff §5 S-13, system.md §7). City positions come from lib/network.ts. The lane geometry is
+// the visual story: the five bad lanes (D-North, D-South, E-West, F-East, F-South) are drawn between warehouse cities.
+// Every rate and every fix carrier printed in the callout comes from getPublicHeadline.bad_lanes (OAS 1.1.0); when the
+// payload has none, the callout names the lane without numbers.
+import type { PublicHeadline } from '@/lib/api/types';
+import { pct } from '@/lib/format';
 import { WAREHOUSE_CITIES, type WarehouseKey } from '@/lib/network';
 
-export interface Lane { from: WarehouseKey; to: WarehouseKey; bad?: string; fix?: string }
+export interface Lane { from: WarehouseKey; to: WarehouseKey; carrier?: string; region?: string; bad?: boolean }
 
 export const LANES: Lane[] = [
-  { from: 'W8', to: 'W1', bad: 'D → North', fix: 'A → North' },
-  { from: 'W3', to: 'W5', bad: 'D → South', fix: 'C → South' },
-  { from: 'W1', to: 'W9', bad: 'E → West', fix: 'C → West' },
-  { from: 'W3', to: 'W7', bad: 'F → East', fix: 'E → East' },
-  { from: 'W9', to: 'W4', bad: 'F → South', fix: 'B → South' },
+  { from: 'W8', to: 'W1', carrier: 'D', region: 'North', bad: true },
+  { from: 'W3', to: 'W5', carrier: 'D', region: 'South', bad: true },
+  { from: 'W1', to: 'W9', carrier: 'E', region: 'West', bad: true },
+  { from: 'W3', to: 'W7', carrier: 'F', region: 'East', bad: true },
+  { from: 'W9', to: 'W4', carrier: 'F', region: 'South', bad: true },
   { from: 'W1', to: 'W7' }, { from: 'W8', to: 'W9' }, { from: 'W5', to: 'W6' }, { from: 'W7', to: 'W10' }, { from: 'W2', to: 'W3' }, { from: 'W8', to: 'W4' },
   { from: 'W10', to: 'W5' }, { from: 'W4', to: 'W6' }, { from: 'W3', to: 'W8' }, { from: 'W1', to: 'W2' }, { from: 'W2', to: 'W8' },
 ];
+
+export type BadLaneFact = NonNullable<PublicHeadline['bad_lanes']>[number];
+
+/** Callout texts for a bad lane: the bad state and, when the API names one, the re-routed state. */
+export function laneLabels(l: Lane, facts?: BadLaneFact[] | null): { bad: string; fix: string | null } {
+  const f = facts?.find((x) => x.carrier_id === l.carrier && x.region === l.region);
+  const bad = `${l.carrier} → ${l.region}${f ? ` · ${pct(f.clean_late_rate)} late` : ''}`;
+  const fix = f?.fix_carrier_id ? `${f.fix_carrier_id} → ${l.region}${f.fix_clean_late_rate !== null ? ` · ${pct(f.fix_clean_late_rate)} late` : ''}` : null;
+  return { bad, fix };
+}
 
 export const CITY_LIST = (Object.keys(WAREHOUSE_CITIES) as WarehouseKey[]).map((id) => ({ id, ...WAREHOUSE_CITIES[id] }));
 

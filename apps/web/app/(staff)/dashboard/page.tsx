@@ -13,6 +13,7 @@ import {
 import {
   useCarrierRegion, useInsightsSummary, useNotifications, useOrders, useReference, useRules, useSimulate, useToday,
 } from '@/lib/api/hooks';
+import { COMMITMENT_LABEL } from '@/lib/constants';
 import { count, date, dateShort, hourLabel, inr, inrKpi, istDate, p2, pct, time } from '@/lib/format';
 
 const FOUR = { enforce_cutoff: true, fix_addresses_pct: 100, stock_fix_pct: 100, block_bad_lanes: true, fix_route_deviation: false };
@@ -131,17 +132,18 @@ export default function DashboardPage() {
               <table className="data" aria-describedby="h-orders" aria-busy={atRisk.isPending}>
                 <thead>
                   <tr>
-                    <th>Order</th><th>Client</th><th>City</th><th>Promised</th><th>Causes</th><th>Risk</th><th className="num">p_late</th>
+                    <th>Order</th><th>Client</th><th>City</th><th>Promised</th><th>Carrier</th><th>Causes</th><th>Risk</th><th className="num">p_late</th>
                     <th className="num">₹ at risk <DataLabel kind="projected" size="sm" /></th><th>Status</th>
                   </tr>
                 </thead>
                 <tbody>
-                  {!atRisk.data ? <SkeletonRows cols={9} /> : atRisk.data.data.map((o) => (
+                  {!atRisk.data ? <SkeletonRows cols={10} /> : atRisk.data.data.map((o) => (
                     <tr key={o.order_id} className="clickable" data-risk={o.risk?.level} onClick={() => router.push(`/orders/${o.order_id}`)}>
                       <td><Link className="row-link" href={`/orders/${o.order_id}`}>{o.order_id}</Link> {o.demo_batch ? <Tag kind="demo" size="sm">Demo</Tag> : <Tag kind="accent" size="sm">Live</Tag>}</td>
                       <td><span className="mono subtle">{o.client_id}</span> {o.client_name}</td>
                       <td>{o.destination_city ?? <span className="subtle">missing</span>}</td>
-                      <td className="mono">{dateShort(o.promised_date)}</td>
+                      <td><span className="mono">{dateShort(o.promised_date)}</span>{o.commitment_type ? <span className="subtle"> · {COMMITMENT_LABEL[o.commitment_type]}</span> : null}</td>
+                      <td className="mono">{o.carrier_ids.length ? o.carrier_ids.join(', ') : <span className="subtle">—</span>}</td>
                       <td><CauseList causes={o.risk?.causes ?? []} unknown={o.risk?.unknown_causes ?? []} /></td>
                       <td>{o.risk ? <RiskBadge level={o.risk.level} /> : null}</td>
                       <td className="num mono">{o.risk ? p2(o.risk.p_late) : '—'}</td>

@@ -98,6 +98,9 @@ const PROV: Record<string, [ProvKind, string]> = {
 };
 
 // ---------------------------------------------------------------- view
+/** Audit entries newer than this get the 1.2 s wash after a mutation. */
+const secondAgo = () => new Date(Date.now() - 1000).toISOString();
+
 function OrderView({ o, llmMode, refetch }: { o: Order; llmMode?: string; refetch: () => void }) {
   const qc = useQueryClient();
   const access = useAccess();
@@ -116,7 +119,7 @@ function OrderView({ o, llmMode, refetch }: { o: Order; llmMode?: string; refetc
   const actions = actionsOf(o);
   const canAct = access.ok && o.status !== 'discarded';
   const writeReason = access.reason ?? (o.status === 'discarded' ? 'This order is discarded.' : null);
-  const mark = () => setFreshTs(new Date(Date.now() - 1000).toISOString());
+  const mark = () => setFreshTs(secondAgo());
 
   const onError = (e: unknown) => {
     if (isApiError(e) && e.status === 409) setStale(e.message);
@@ -488,7 +491,7 @@ function Ranking({ o, active }: { o: Order; active?: { local_km_threshold: numbe
               const a = inv.data?.data.availability.find((x) => x.warehouse_id === w.warehouse_id);
               const x = extra(w.km);
               return (
-                <tr key={w.warehouse_id} style={s ? { background: 'var(--projected-bg)' } : undefined}>
+                <tr key={w.warehouse_id} className={s ? 'used' : undefined}>
                   <td className="mono">{w.rank}</td>
                   <td>{w.warehouse_id} {ref.data?.data.warehouses.find((r) => r.warehouse_id === w.warehouse_id)?.city ?? ''} {s ? <Tag kind="neutral" size="sm">{s}</Tag> : null}</td>
                   <td className="num mono">{w.km.toLocaleString('en-IN')}</td>
@@ -500,7 +503,7 @@ function Ranking({ o, active }: { o: Order; active?: { local_km_threshold: numbe
                     return (
                       <td key={l.line_no}>
                         <span className="mono" style={st.sufficient ? undefined : { color: 'var(--text-muted)' }}>{st.available}</span>{' '}
-                        {st.sufficient ? <PiCheck aria-label="enough" style={{ width: 12, height: 12, color: 'var(--text-subtle)' }} /> : <Tag kind="neutral" size="sm">short</Tag>}
+                        {st.sufficient ? <PiCheck aria-label="enough" style={{ display: 'inline-block', verticalAlign: 'middle', width: 12, height: 12, color: 'var(--text-subtle)' }} /> : <Tag kind="neutral" size="sm">short</Tag>}
                       </td>
                     );
                   })}

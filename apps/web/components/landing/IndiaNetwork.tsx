@@ -12,14 +12,15 @@ import { Canvas, useFrame, useThree } from '@react-three/fiber';
 import { useEffect, useMemo, useRef } from 'react';
 import * as THREE from 'three';
 import { three as T } from '@/lib/design-tokens';
-import { CITY_LIST, easeStandard as ease, LANES, project } from './network-data';
+import { CITY_LIST, easeStandard as ease, LANES, laneLabels, project, type BadLaneFact } from './network-data';
 
 export interface Palette { canvas: string; surface: string; border: string; borderStrong: string; ink: string; accent: string; bad: string }
 
-export interface Overlay {
-  callout: React.RefObject<HTMLDivElement | null>;
-  tip: React.RefObject<HTMLDivElement | null>;
-  pointer: React.RefObject<{ x: number; y: number }>;
+/** HTML overlays the scene positions every frame. Passed as refs (named *Ref so React treats them as mutable). */
+export interface OverlayRefs {
+  calloutRef: React.RefObject<HTMLDivElement | null>;
+  tipRef: React.RefObject<HTMLDivElement | null>;
+  pointerRef: React.RefObject<{ x: number; y: number }>;
 }
 
 const S = T.scene;
@@ -28,9 +29,9 @@ const TOP = S.extrudeDepth + 0.035;
 const PER = S.shipmentsPerLane;
 
 export default function IndiaNetwork({
-  polygons, palette, reduced, running, shift, overlay, onReady, onError,
-}: {
-  polygons: number[][][][]; palette: Palette; reduced: boolean; running: boolean; shift: boolean; overlay: Overlay;
+  polygons, palette, reduced, running, shift, calloutRef, tipRef, pointerRef, facts, onReady, onError,
+}: OverlayRefs & {
+  polygons: number[][][][]; palette: Palette; reduced: boolean; running: boolean; shift: boolean; facts?: BadLaneFact[] | null;
   onReady?: () => void; onError?: () => void;
 }) {
   return (
@@ -47,13 +48,13 @@ export default function IndiaNetwork({
       }}
       aria-hidden="true"
     >
-      <Network polygons={polygons} palette={palette} reduced={reduced} shift={shift} overlay={overlay} onReady={onReady} />
+      <Network polygons={polygons} palette={palette} reduced={reduced} shift={shift} calloutRef={calloutRef} tipRef={tipRef} pointerRef={pointerRef} facts={facts} onReady={onReady} />
     </Canvas>
   );
 }
 
-function Network({ polygons, palette, reduced, shift, overlay, onReady }: {
-  polygons: number[][][][]; palette: Palette; reduced: boolean; shift: boolean; overlay: Overlay; onReady?: () => void;
+function Network({ polygons, palette, reduced, shift, calloutRef, tipRef, pointerRef, facts, onReady }: OverlayRefs & {
+  polygons: number[][][][]; palette: Palette; reduced: boolean; shift: boolean; facts?: BadLaneFact[] | null; onReady?: () => void;
 }) {
   const { camera, size, invalidate } = useThree();
   const C = useMemo(() => ({
@@ -93,7 +94,7 @@ function Network({ polygons, palette, reduced, shift, overlay, onReady }: {
       mid.z += 0.35 + A.distanceTo(B) * 0.22;
       const curve = new THREE.QuadraticBezierCurve3(A, mid, B);
       const g = new THREE.TubeGeometry(curve, 64, l.bad ? 0.017 : 0.011, 8, false);
-      return { ...l, curve, g, total: g.index!.count, delay: i * (S.entrance.laneStaggerMs / 1000), fixed: 0 };
+      return { ...l, i, curve, g, total: g.index!.count, delay: i * (S.entrance.laneStaggerMs / 1000) };
     });
     return {
       land, edge, caps, lanes,
@@ -116,6 +117,8 @@ function Network({ polygons, palette, reduced, shift, overlay, onReady }: {
   const laneMats = useRef<(THREE.MeshBasicMaterial | null)[]>([]);
   const rig = useRef({ px: 0, py: 0 });
   const ready = useRef(false);
+  // Per-lane "re-routed" amount (0 → 1) during the fix beat; frame state lives in a ref, not in memoised geometry.
+  const fixedRef = useRef<number[]>([]);
   const tmp = useMemo(() => new THREE.Object3D(), []);
   const col = useMemo(() => new THREE.Color(), []);
   const v3 = useMemo(() => new THREE.Vector3(), []);
@@ -141,6 +144,7 @@ function Network({ polygons, palette, reduced, shift, overlay, onReady }: {
 
   // Fix beat: one bad lane at a time re-routes (ease 900 ms, hold 3.7 s, ease back 900 ms) every 7 s from 2.2 s.
   const badLanes = useMemo(() => geo.lanes.filter((l) => l.bad), [geo]);
+  const labels = useMemo(() => new Map(badLanes.map((l) => [l.i, laneLabels(l, facts)])), [badLanes, facts]);
   const tr = S.fixBeat.transitionMs / 1000;
   const hold = S.fixBeat.holdMs / 1000;
   const fixState = (t: number) => {
@@ -150,7 +154,6 @@ function Network({ polygons, palette, reduced, shift, overlay, onReady }: {
     const local = t - start - k * S.fixBeat.everyS;
     const lane = badLanes[k % badLanes.length];
     const f = local < tr ? ease(local / tr) : local < tr + hold ? 1 : local < 2 * tr + hold ? 1 - ease((local - tr - hold) / tr) : 0;
-    badLanes.forEach((l) => (l.fixed = l === lane ? f : 0));
     return { lane, f, local };
   };
 
@@ -163,7 +166,7 @@ function Network({ polygons, palette, reduced, shift, overlay, onReady }: {
     const t = reduced ? 10 : state.clock.elapsedTime;
     const scroll = Math.min(Math.max((typeof window === 'undefined' ? 0 : window.scrollY) / 600, 0), 1);
     // camera: drift, parallax (lerp 0.06), scroll tilt; map shifted right on wide viewports
-    const ptr = overlay.pointer.current ?? { x: 0, y: 0 };
+    const ptr = pointerRef.current ?? { x: 0, y: 0 };
     rig.current.px += (ptr.x * T.scene.parallaxDeg * DEG - rig.current.px) * 0.06;
     rig.current.py += (ptr.y * T.scene.parallaxDeg * 0.6 * DEG - rig.current.py) * 0.06;
     const aspect = size.width / Math.max(1, size.height);
@@ -198,25 +201,27 @@ function Network({ polygons, palette, reduced, shift, overlay, onReady }: {
       if (rings.current.instanceColor) rings.current.instanceColor.needsUpdate = true;
     }
     const fx = reduced ? null : fixState(t);
+    const fixed = fixedRef.current;
+    geo.lanes.forEach((l) => (fixed[l.i] = fx && fx.lane === l ? fx.f : 0));
     // lanes + shipments
     const appear = Math.min(Math.max((t - S.entrance.shipmentsAtMs / 1000) / 0.6, 0), 1);
     geo.lanes.forEach((l, i) => {
       const m = laneMats.current[i];
       if (m && l.bad) {
         const pulse = reduced ? 1 : S.pulseOpacity[0] + (S.pulseOpacity[1] - S.pulseOpacity[0]) * (0.5 + 0.5 * Math.sin((t * 2 * Math.PI) / S.pulsePeriodS + i));
-        m.color.copy(C.bad).lerp(C.accent, l.fixed);
-        m.opacity = 0.95 * pulse * (1 - l.fixed) + 0.75 * l.fixed;
+        m.color.copy(C.bad).lerp(C.accent, fixed[i]);
+        m.opacity = 0.95 * pulse * (1 - fixed[i]) + 0.75 * fixed[i];
       }
       for (let k = 0; k < PER; k++) {
-        const speed = l.bad ? 0.05 + 0.1 * l.fixed : 0.16;
+        const speed = l.bad ? 0.05 + 0.1 * fixed[i] : 0.16;
         let u = (k / PER + i * 0.137 + t * speed) % 1;
-        if (l.bad && l.fixed < 0.5 && u > 0.42 && u < 0.62) u = 0.42 + (u - 0.42) * 0.25; // bad lanes bunch mid-route
+        if (l.bad && fixed[i] < 0.5 && u > 0.42 && u < 0.62) u = 0.42 + (u - 0.42) * 0.25; // bad lanes bunch mid-route
         tmp.position.copy(l.curve.getPoint(u));
         tmp.rotation.set(0, 0, 0);
         tmp.scale.setScalar(appear * (0.6 + 0.4 * Math.sin(Math.PI * u)));
         tmp.updateMatrix();
         ships.current?.setMatrixAt(i * PER + k, tmp.matrix);
-        ships.current?.setColorAt(i * PER + k, col.copy(l.bad ? C.bad : C.accent).lerp(C.accent, l.bad ? l.fixed : 0).lerp(C.white, 0.25));
+        ships.current?.setColorAt(i * PER + k, col.copy(l.bad ? C.bad : C.accent).lerp(C.accent, l.bad ? fixed[i] : 0).lerp(C.white, 0.25));
       }
     });
     if (ships.current) {
@@ -226,16 +231,17 @@ function Network({ polygons, palette, reduced, shift, overlay, onReady }: {
 
     // HTML callout over the lane being fixed (static: the first bad lane, in its bad state)
     const lane = fx ? fx.lane : badLanes[0];
-    const el2 = overlay.callout.current;
+    const el2 = calloutRef.current;
     if (el2 && lane) {
       const [x, y] = screen(lane.curve.getPoint(0.5));
       el2.style.left = `${x}px`;
       el2.style.top = `${y}px`;
       el2.dataset.on = fx ? (fx.local > 0.2 && fx.local < 2 * tr + hold - 0.1 ? '1' : '0') : t > 1.6 ? '1' : '0';
-      const fixed = fx ? fx.f > 0.5 : false;
-      const html = fixed
-        ? `<span class="risk risk-low risk-xs">Re-routed</span> <span class="mono">${lane.fix}</span>`
-        : `<span class="risk risk-high risk-xs">Bad lane</span> <span class="mono">${lane.bad}</span>`;
+      const text = labels.get(lane.i)!;
+      const rerouted = fx ? fx.f > 0.5 : false;
+      const html = rerouted
+        ? `<span class="risk risk-low risk-xs">Re-routed</span> <span class="mono">${text.fix ?? `${lane.carrier} → ${lane.region} · safer carrier`}</span>`
+        : `<span class="risk risk-high risk-xs">Bad lane</span> <span class="mono">${text.bad}</span>`;
       if (el2.dataset.h !== html) {
         el2.innerHTML = html;
         el2.dataset.h = html;
@@ -251,7 +257,7 @@ function Network({ polygons, palette, reduced, shift, overlay, onReady }: {
   const hover = (e: { instanceId?: number; stopPropagation: () => void }) => {
     e.stopPropagation();
     const c = e.instanceId !== undefined ? CITY_LIST[e.instanceId] : null;
-    const tip = overlay.tip.current;
+    const tip = tipRef.current;
     if (!tip || !c) return;
     const [x, y] = screen(geo.caps.get(c.id)!);
     tip.style.display = 'block';
@@ -261,7 +267,7 @@ function Network({ polygons, palette, reduced, shift, overlay, onReady }: {
     document.body.style.cursor = 'pointer';
   };
   const leave = () => {
-    if (overlay.tip.current) overlay.tip.current.style.display = 'none';
+    if (tipRef.current) tipRef.current.style.display = 'none';
     document.body.style.cursor = '';
   };
 

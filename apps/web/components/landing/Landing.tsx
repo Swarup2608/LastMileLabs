@@ -9,7 +9,7 @@ import { CauseChip, DataLabel, ProvenanceChip, RiskBadge, Skel, Tag } from '@/co
 import { api, call } from '@/lib/api/client';
 import { qk, useMe } from '@/lib/api/hooks';
 import type { PublicHeadline } from '@/lib/api/types';
-import { count, pct } from '@/lib/format';
+import { count, inrKpi, pct } from '@/lib/format';
 import { HeroStage } from './Hero';
 
 const dm = new Intl.DateTimeFormat('en-GB', { timeZone: 'Asia/Kolkata', day: 'numeric', month: 'short' });
@@ -32,6 +32,9 @@ export function Landing({ initial }: { initial: PublicHeadline | null }) {
     : <Link className="btn btn-primary btn-lg" href="/login">Sign in</Link>;
   const N = (v: React.ReactNode, w = 64) => (h ? v : <Skel w={w} h={28} inline />);
   const other = h ? Math.max(0, 1 - h.route_deviation_share - h.upstream_four_share) : 0;
+  // Optional aggregates (OAS 1.1.0). Each block falls back to the core fields when the API doesn't send them.
+  const laneRates = h?.bad_lanes?.map((b) => b.clean_late_rate) ?? [];
+  const laneRange = laneRates.length ? `${pct(Math.min(...laneRates), 0).replace('%', '')}–${pct(Math.max(...laneRates), 0)}` : null;
 
   return (
     <>
@@ -56,7 +59,7 @@ export function Landing({ initial }: { initial: PublicHeadline | null }) {
       </div>
 
       <main id="main">
-        <HeroStage>
+        <HeroStage facts={h?.bad_lanes}>
           <div className="hero-inner">
             <div className="hero-copy">
               <DataLabel kind="measured" />
@@ -85,16 +88,28 @@ export function Landing({ initial }: { initial: PublicHeadline | null }) {
             </div>
           </div>
           <p className="net-cap">
-            <Tag kind="synthetic">Synthetic network</Tag> The 10 warehouse cities. Red lanes are the five carrier × region pairs that run late on clean orders <DataLabel kind="measured" size="sm" />. Hover a city for its name. India boundary: Survey of India via DataMeet.
+            <Tag kind="synthetic">Synthetic network</Tag> The 10 warehouse cities. Red lanes are the {h?.bad_lanes?.length ?? 'five'} carrier × region pairs that run {laneRange ? `${laneRange} ` : ''}late on clean orders <DataLabel kind="measured" size="sm" />. Hover a city for its name. India boundary: Survey of India via DataMeet.
           </p>
         </HeroStage>
 
         <div className="wrap">
           <section className="facts4" aria-label="Key numbers (measured)">
-            <div><div className="big">{N(h && pct(h.late_rate))}</div><p>of deliveries arrive late.</p></div>
-            <div><div className="big">{N(h && count(h.late), 100)}</div><p>{h ? `${count(h.late)} of ${count(h.deliveries)} deliveries` : '…'} arrived after the promised date.</p></div>
-            <div><div className="big">{N(h && pct(h.route_deviation_share))}</div><p>of late deliveries are explained by route deviation: all a routing product could address.</p></div>
-            <div><div className="big">{N(h && pct(h.upstream_four_share))}</div><p>are explained by four upstream causes: address, cutoff, carrier lane and stock.</p></div>
+            <div><div className="big">{N(h && pct(h.late_rate))}</div><p>{h ? `of deliveries late: ${count(h.late)} of ${count(h.deliveries)} arrived after the promised date.` : 'of deliveries late.'}</p></div>
+            {h && h.total_cost_inr !== undefined ? (
+              <div><div className="big">{inrKpi(h.total_cost_inr, 1)}</div><p>cost of lateness over the period: SLA penalties plus redelivery.</p></div>
+            ) : (
+              <div><div className="big">{N(h && pct(h.route_deviation_share))}</div><p>of late deliveries are explained by route deviation: all a routing product could address.</p></div>
+            )}
+            {h && h.at_risk_revenue_inr !== undefined ? (
+              <div><div className="big">{inrKpi(h.at_risk_revenue_inr, 1)}</div><p>a year from the {h.at_risk_clients ?? ''} clients threatening to leave.</p></div>
+            ) : (
+              <div><div className="big">{N(h && pct(h.upstream_four_share))}</div><p>are explained by four upstream causes: address, cutoff, carrier lane and stock.</p></div>
+            )}
+            {h && h.baseline_late_rate !== undefined ? (
+              <div><div className="big">{pct(h.baseline_late_rate)}</div><p>late rate when an order has none of the risk factors. The network works when its inputs are clean.</p></div>
+            ) : (
+              <div><div className="big">{N(h && count(h.late), 100)}</div><p>{h ? `of ${count(h.deliveries)} deliveries` : '…'} arrived after the promised date.</p></div>
+            )}
           </section>
           <p className="measured-note"><DataLabel kind="measured" size="sm" /> {h ? `Measured on synthetic data, ${period(h.period)}` : 'Measured on synthetic data'}</p>
 
@@ -117,6 +132,9 @@ export function Landing({ initial }: { initial: PublicHeadline | null }) {
                   ))}
                 </div>
               ) : q.isError ? <p className="muted">Figures unavailable.</p> : <div className="stack-sm">{[85, 20, 10].map((w) => <Skel key={w} w={`${w}%`} h={14} />)}</div>}
+              {h ? (
+                <p className="annot"><Tag kind="measured">Measured</Tag> The routing product would address the highlighted bar: <b>{pct(h.route_deviation_share, 2)}</b> of late deliveries. Address, cutoff, lane and stock: <b>{pct(h.upstream_four_share, 2)}</b>.</p>
+              ) : null}
               <figcaption>Each late delivery is counted once, under the first cause it matches. Source: {h ? count(h.late) : '…'} late deliveries in the seed data. The highlighted bar is what a routing product can act on.</figcaption>
             </figure>
             <div className="ev-side">
@@ -164,7 +182,11 @@ export function Landing({ initial }: { initial: PublicHeadline | null }) {
           <div className="decision">
             <blockquote>Pause the routing contract. Spend the effort where {h ? pct(h.upstream_four_share, 0) : 'most'} of the lateness starts.</blockquote>
             <ul>
-              <li><PiCheck aria-hidden /><span>The simulator projects the late rate with the four upstream causes fixed, and with route deviation fixed too <DataLabel kind="projected" size="sm" />. Sign in to run it.</span></li>
+              <li><PiCheck aria-hidden />{h && h.projected_upstream_fix_late_rate !== undefined ? (
+                <span>Fixing the four upstream causes takes the late rate from {pct(h.late_rate)} to <b>{pct(h.projected_upstream_fix_late_rate)}</b> <DataLabel kind="projected" size="sm" />.{h.baseline_late_rate !== undefined ? <> Orders with none of the causes run at {pct(h.baseline_late_rate)} today <DataLabel kind="measured" size="sm" />.</> : null} Sign in to try other combinations in the simulator.</span>
+              ) : (
+                <span>The simulator projects the late rate with the four upstream causes fixed, and with route deviation fixed too <DataLabel kind="projected" size="sm" />. Sign in to run it.</span>
+              )}</li>
               <li><PiCheck aria-hidden /><span>Every number on screen says whether it is <b>measured</b> from the data or <b>projected</b> by the simulator.</span></li>
               <li><PiCheck aria-hidden /><span>Risk scores never depend on the language model. If it is unavailable, everything still works, with a visible “LLM degraded” notice.</span></li>
               <li><PiCheck aria-hidden /><span>No message reaches a client without a staff approval in the audit log.</span></li>

@@ -57,6 +57,8 @@
 
   /* ---------- Layout ---------- */
   .grid12 { display: grid; grid-template-columns: repeat(12, minmax(0, 1fr)); gap: var(--grid-gutter); }
+  /* Grid and flex children may shrink below their content, so wide tables scroll inside .table-wrap instead of the page. */
+  .grid12 > *, .stack > *, .stack-sm > * { min-width: 0; }
   .c-12 { grid-column: span 12; } .c-8 { grid-column: span 8; } .c-7 { grid-column: span 7; } .c-6 { grid-column: span 6; } .c-5 { grid-column: span 5; } .c-4 { grid-column: span 4; } .c-3 { grid-column: span 3; }
   .stack { display: flex; flex-direction: column; gap: 16px; } .stack-sm { display: flex; flex-direction: column; gap: 8px; }
   .row { display: flex; gap: 8px; align-items: center; flex-wrap: wrap; }
@@ -94,6 +96,7 @@
   .risk-xs { height: 18px; }
 
   /* ---------- Cause chip / provenance chip ---------- */
+  .cause-list { gap: 4px; flex-wrap: wrap; } table .cause-list { flex-wrap: nowrap; }
   .cause { display: inline-flex; align-items: center; height: 22px; padding: 0 7px; border: 1px solid var(--border-strong); border-radius: var(--radius-xs); font: 500 11px/1 var(--font-mono); color: var(--text); background: var(--surface); white-space: nowrap; }
   .cause.unknown { border-style: dashed; color: var(--text-muted); }
   .prov { display: inline-flex; align-items: center; gap: 4px; height: 18px; padding: 0 5px; border-radius: var(--radius-xs); font: 500 10.5px/1 var(--font-mono); color: var(--text-muted); background: var(--sunken); white-space: nowrap; vertical-align: middle; }
@@ -159,18 +162,24 @@
   .tabs [role="tab"]:hover { color: var(--text); }
 
   /* ---------- Tables ---------- */
-  .table-wrap { overflow-x: auto; }
+  /* position: relative keeps absolutely positioned sr-only text inside the scroll box, so it can't widen the page. */
+  .table-wrap { overflow-x: auto; position: relative; }
   table.data { width: 100%; border-collapse: collapse; font-size: 13px; }
   table.data th { position: sticky; top: 0; text-align: left; font: 600 11px/16px var(--font-sans); letter-spacing: .06em; text-transform: uppercase; color: var(--text-muted); background: var(--sunken); padding: 8px 12px; border-bottom: 1px solid var(--border); white-space: nowrap; }
   table.data th.num { text-align: right; }
   table.data td { padding: 0 12px; height: var(--row); border-bottom: 1px solid var(--border); white-space: nowrap; }
   table.data td.wrap { white-space: normal; padding-top: 8px; padding-bottom: 8px; }
   table.data tbody tr { box-shadow: inset var(--risk-rule-w) 0 0 transparent; transition: background-color var(--dur-instant), box-shadow var(--dur-fast) var(--ease-standard); }
-  table.data tbody tr[data-risk="HIGH"] { box-shadow: inset var(--risk-rule-w) 0 0 var(--risk-high-rule); }
-  table.data tbody tr[data-risk="MEDIUM"] { box-shadow: inset var(--risk-rule-w) 0 0 var(--risk-medium-rule); }
-  table.data tbody tr[data-risk="LOW"] { box-shadow: inset var(--risk-rule-w) 0 0 var(--risk-low-rule); }
+  table.data tbody tr[data-risk="HIGH"] > td:first-child { box-shadow: inset var(--risk-rule-w) 0 0 var(--risk-high-rule); }
+  table.data tbody tr[data-risk="MEDIUM"] > td:first-child { box-shadow: inset var(--risk-rule-w) 0 0 var(--risk-medium-rule); }
+  table.data tbody tr[data-risk="LOW"] > td:first-child { box-shadow: inset var(--risk-rule-w) 0 0 var(--risk-low-rule); }
   table.data tbody tr.clickable { cursor: pointer; }
-  table.data tbody tr.clickable:hover { background: var(--sunken); }
+  table.data tbody tr.clickable:hover, table.data tbody tr.clickable:hover > td:first-child { background: var(--sunken); }
+  /* Narrow viewports: tables scroll inside their card with the first column sticky (system.md §4). The risk rule
+     sits on the first cell so the sticky cell keeps it. */
+  .table-wrap table.data th:first-child, .table-wrap table.data td:first-child { position: sticky; left: 0; z-index: 1; }
+  .table-wrap table.data td:first-child { background: var(--surface); }
+  .table-wrap table.data th:first-child { z-index: 2; }
   table.data .row-link { color: var(--text); text-decoration: none; font-family: var(--font-mono); font-size: 12.5px; }
   table.data .row-link:hover { text-decoration: underline; }
   table.data tfoot td { border-bottom: 0; border-top: 1px solid var(--border-strong); }
@@ -283,7 +292,7 @@
   .eta .label { font: 600 10.5px/16px var(--font-sans); letter-spacing: .06em; text-transform: uppercase; color: var(--text-muted); display: flex; gap: 4px; align-items: center; }
   .eta .v { font: 500 13px var(--font-mono); white-space: nowrap; }
   .cand td.pick { font-weight: 600; }
-  .cand tr.chosen { background: var(--projected-bg); }
+  .cand tr.chosen, .cand tr.chosen > td:first-child, table.data tr.used, table.data tr.used > td:first-child { background: var(--projected-bg); }
   .cand tr.ineligible td { color: var(--text-muted); }
   .cand tr.ineligible td.carrier .cid { text-decoration: line-through; text-decoration-color: var(--text-subtle); }
 
@@ -378,7 +387,7 @@
   .inbox .t { font: 400 11.5px var(--font-mono); color: var(--text-subtle); text-align: right; }
   .letter { font: 400 14px/23px var(--font-sans); white-space: pre-wrap; padding: 20px 24px; border: 1px solid var(--border); border-radius: var(--radius-sm); background: var(--canvas); max-width: 72ch; }
   .letter-edit { min-height: 300px; font: 400 14px/23px var(--font-sans); }
-  .snap { display: grid; grid-template-columns: repeat(4, 1fr); border: 1px solid var(--border); border-radius: var(--radius-sm); }
+  .snap { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); border: 1px solid var(--border); border-radius: var(--radius-sm); }
   .snap > div { padding: 10px 14px; border-right: 1px solid var(--border); } .snap > div:last-child { border-right: 0; }
   .snap .label { font: 600 10.5px/16px var(--font-sans); letter-spacing: .06em; text-transform: uppercase; color: var(--text-muted); display: flex; gap: 4px; align-items: center; }
   .snap .v { font: 500 14px/22px var(--font-mono); }
@@ -450,7 +459,7 @@
     .summary4 { grid-template-columns: repeat(2, 1fr); } .summary4 > div:nth-child(2) { border-right: 0; } .summary4 > div:nth-child(-n+2) { border-bottom: 1px solid var(--border); }
     .today-hero { grid-template-columns: 1fr; }
     .verdict { grid-template-columns: 1fr; } .verdict .figs { flex-wrap: wrap; }
-    .snap { grid-template-columns: repeat(2, 1fr); } .snap > div:nth-child(2) { border-right: 0; } .snap > div:nth-child(-n+2) { border-bottom: 1px solid var(--border); }
+    .snap { grid-template-columns: repeat(2, minmax(0, 1fr)); } .snap > div:nth-child(2) { border-right: 0; } .snap > div:nth-child(-n+2) { border-bottom: 1px solid var(--border); }
     .login { grid-template-columns: 1fr; }
     .login .side { border-right: 0; border-bottom: 1px solid var(--border); padding: 24px; }
     .login .side blockquote { font-size: 24px; line-height: 32px; }

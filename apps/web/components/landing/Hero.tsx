@@ -9,7 +9,7 @@ import Image from 'next/image';
 import { Component, useEffect, useMemo, useRef, useState, useSyncExternalStore } from 'react';
 import { useTheme } from '@/lib/theme';
 import type { Palette } from './IndiaNetwork';
-import { NETWORK_LABEL } from './network-data';
+import { NETWORK_LABEL, type BadLaneFact } from './network-data';
 
 const IndiaNetwork = dynamic(() => import('./IndiaNetwork'), { ssr: false, loading: () => null });
 
@@ -65,7 +65,7 @@ export function HeroStill({ theme }: { theme: 'light' | 'dark' }) {
   );
 }
 
-export function HeroStage({ children }: { children: React.ReactNode }) {
+export function HeroStage({ children, facts }: { children: React.ReactNode; facts?: BadLaneFact[] | null }) {
   const theme = useTheme();
   const reduced = useMedia('(prefers-reduced-motion: reduce)');
   const small = useMedia('(max-width: 639px)');
@@ -143,7 +143,10 @@ export function HeroStage({ children }: { children: React.ReactNode }) {
               reduced={!!reduced}
               running={running}
               shift={!!wide}
-              overlay={{ callout, tip, pointer }}
+              calloutRef={callout}
+              tipRef={tip}
+              pointerRef={pointer}
+              facts={facts}
               onError={() => setFailed(true)}
               onReady={() => {
                 (window as unknown as { __heroReady?: boolean }).__heroReady = true;

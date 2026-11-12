@@ -326,6 +326,8 @@ export const summaryOf = (o: Order): OrderSummary => ({
   pick_list_date: o.pick_list_date, promised_date: o.promised_date, status: o.status, demo_batch: o.demo_batch, destination_city: o.destination.city ?? null,
   risk: o.risk, missing_fields: o.missing_fields, fix_request: o.fix_request ? { status: o.fix_request.status, due_at: o.fix_request.due_at, sent_at: o.fix_request.sent_at } : null,
   pending_notification: [...notifications.values()].some((n) => n.order_id === o.order_id && n.status === 'draft'),
+  commitment_type: o.commitment_type ?? null,
+  carrier_ids: [...new Set(o.shipments.map((s) => s.carrier_id).filter((c): c is CarrierId => !!c))],
 });
 
 export const withNotifications = (o: Order): Order => ({ ...o, notifications: [...notifications.values()].filter((n) => n.order_id === o.order_id) });

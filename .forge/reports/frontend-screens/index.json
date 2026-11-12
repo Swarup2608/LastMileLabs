@@ -1,0 +1,351 @@
+{
+  "base": "http://localhost:3100",
+  "captured_at": "2026-11-12T05:21:33.915Z",
+  "shots": [
+    {
+      "file": "s13-landing-1440.png",
+      "url": "/",
+      "overflow_px": 0,
+      "console_errors": []
+    },
+    {
+      "file": "s13-landing-375.png",
+      "url": "/",
+      "overflow_px": 0,
+      "console_errors": []
+    },
+    {
+      "file": "s13-landing-reduced-motion-1440.png",
+      "url": "/",
+      "overflow_px": 0,
+      "console_errors": []
+    },
+    {
+      "file": "s13-landing-error-1440.png",
+      "url": "/",
+      "overflow_px": 0,
+      "console_errors": []
+    },
+    {
+      "file": "s14-login-1440.png",
+      "url": "/login",
+      "overflow_px": 0,
+      "console_errors": []
+    },
+    {
+      "file": "s14-login-375.png",
+      "url": "/login",
+      "overflow_px": 0,
+      "console_errors": []
+    },
+    {
+      "file": "s14-login-error-1440.png",
+      "url": "/login",
+      "overflow_px": 0,
+      "console_errors": []
+    },
+    {
+      "file": "s14-login-expired-1440.png",
+      "url": "/login?reason=expired",
+      "overflow_px": 0,
+      "console_errors": []
+    },
+    {
+      "file": "s12-update-1440.png",
+      "url": "/update/mock.valid.ORD-20261112-0142",
+      "overflow_px": 0,
+      "console_errors": []
+    },
+    {
+      "file": "s12-update-375.png",
+      "url": "/update/mock.valid.ORD-20261112-0142",
+      "overflow_px": 0,
+      "console_errors": []
+    },
+    {
+      "file": "s12-update-expired-375.png",
+      "url": "/update/mock.expired.x",
+      "overflow_px": 0,
+      "console_errors": []
+    },
+    {
+      "file": "s12-update-used-375.png",
+      "url": "/update/mock.used.x",
+      "overflow_px": 0,
+      "console_errors": []
+    },
+    {
+      "file": "s01-dashboard-1440.png",
+      "url": "/dashboard",
+      "overflow_px": 0,
+      "console_errors": []
+    },
+    {
+      "file": "s01-dashboard-375.png",
+      "url": "/dashboard",
+      "overflow_px": 0,
+      "console_errors": []
+    },
+    {
+      "file": "s01-dashboard-dark-1440.png",
+      "url": "/dashboard",
+      "overflow_px": 0,
+      "console_errors": []
+    },
+    {
+      "file": "s01-dashboard-loading-1440.png",
+      "url": "/dashboard",
+      "overflow_px": 0,
+      "console_errors": []
+    },
+    {
+      "file": "s01-dashboard-empty-1440.png",
+      "url": "/dashboard",
+      "overflow_px": 0,
+      "console_errors": []
+    },
+    {
+      "file": "s01-dashboard-error-1440.png",
+      "url": "/dashboard",
+      "overflow_px": 0,
+      "console_errors": []
+    },
+    {
+      "file": "s01-dashboard-llm-enabled-1440.png",
+      "url": "/dashboard",
+      "overflow_px": 0,
+      "console_errors": []
+    },
+    {
+      "file": "s02-orders-1440.png",
+      "url": "/orders",
+      "overflow_px": 0,
+      "console_errors": []
+    },
+    {
+      "file": "s02-orders-375.png",
+      "url": "/orders",
+      "overflow_px": 0,
+      "console_errors": []
+    },
+    {
+      "file": "s02-orders-search-1440.png",
+      "url": "/orders?q=Kolkata",
+      "overflow_px": 0,
+      "console_errors": []
+    },
+    {
+      "file": "s02-orders-empty-filter-1440.png",
+      "url": "/orders?q=zzzz-no-match",
+      "overflow_px": 0,
+      "console_errors": []
+    },
+    {
+      "file": "s03-new-order-1440.png",
+      "url": "/orders/new",
+      "overflow_px": 0,
+      "console_errors": []
+    },
+    {
+      "file": "s03-new-order-375.png",
+      "url": "/orders/new",
+      "overflow_px": 0,
+      "console_errors": []
+    },
+    {
+      "file": "s03-new-order-submitted-1440.png",
+      "url": "/orders/new",
+      "overflow_px": 0,
+      "console_errors": []
+    },
+    {
+      "file": "s03-new-order-submitted-375.png",
+      "url": "/orders/new",
+      "overflow_px": 0,
+      "console_errors": []
+    },
+    {
+      "file": "s03-new-order-structured-1440.png",
+      "url": "/orders/new?tab=structured",
+      "overflow_px": 0,
+      "console_errors": []
+    },
+    {
+      "file": "s04-order-detail-1440.png",
+      "url": "/orders/ORD-20261112-0007",
+      "overflow_px": 0,
+      "console_errors": []
+    },
+    {
+      "file": "s04-order-detail-375.png",
+      "url": "/orders/ORD-20261112-0007",
+      "overflow_px": 0,
+      "console_errors": []
+    },
+    {
+      "file": "s04-order-detail-dark-1440.png",
+      "url": "/orders/ORD-20261112-0007",
+      "overflow_px": 0,
+      "console_errors": []
+    },
+    {
+      "file": "s04-order-detail-needs-review-1440.png",
+      "url": "/orders/ORD-20261112-0142",
+      "overflow_px": 0,
+      "console_errors": []
+    },
+    {
+      "file": "s04-order-detail-needs-review-375.png",
+      "url": "/orders/ORD-20261112-0142",
+      "overflow_px": 0,
+      "console_errors": []
+    },
+    {
+      "file": "s04-order-detail-loading-1440.png",
+      "url": "/orders/ORD-20261112-0007",
+      "overflow_px": 0,
+      "console_errors": []
+    },
+    {
+      "file": "s04-order-detail-not-found-1440.png",
+      "url": "/orders/ORD-20990101-0001",
+      "overflow_px": 0,
+      "console_errors": []
+    },
+    {
+      "file": "s05-review-1440.png",
+      "url": "/review",
+      "overflow_px": 0,
+      "console_errors": []
+    },
+    {
+      "file": "s05-review-375.png",
+      "url": "/review",
+      "overflow_px": 0,
+      "console_errors": []
+    },
+    {
+      "file": "s05-review-empty-1440.png",
+      "url": "/review",
+      "overflow_px": 0,
+      "console_errors": []
+    },
+    {
+      "file": "s06-approvals-1440.png",
+      "url": "/notifications",
+      "overflow_px": 0,
+      "console_errors": []
+    },
+    {
+      "file": "s06-approvals-375.png",
+      "url": "/notifications",
+      "overflow_px": 0,
+      "console_errors": []
+    },
+    {
+      "file": "s06-approvals-dark-1440.png",
+      "url": "/notifications",
+      "overflow_px": 0,
+      "console_errors": []
+    },
+    {
+      "file": "s06-approvals-viewer-1440.png",
+      "url": "/notifications",
+      "overflow_px": 0,
+      "console_errors": []
+    },
+    {
+      "file": "s06-approvals-empty-1440.png",
+      "url": "/notifications",
+      "overflow_px": 0,
+      "console_errors": []
+    },
+    {
+      "file": "s06-approve-dialog-1440.png",
+      "url": "/notifications",
+      "overflow_px": 0,
+      "console_errors": []
+    },
+    {
+      "file": "s07-simulator-1440.png",
+      "url": "/simulator?preset=4",
+      "overflow_px": 0,
+      "console_errors": []
+    },
+    {
+      "file": "s07-simulator-375.png",
+      "url": "/simulator?preset=4",
+      "overflow_px": 0,
+      "console_errors": []
+    },
+    {
+      "file": "s08-clients-1440.png",
+      "url": "/clients",
+      "overflow_px": 0,
+      "console_errors": []
+    },
+    {
+      "file": "s08-clients-375.png",
+      "url": "/clients",
+      "overflow_px": 0,
+      "console_errors": []
+    },
+    {
+      "file": "s08-clients-dark-1440.png",
+      "url": "/clients",
+      "overflow_px": 0,
+      "console_errors": []
+    },
+    {
+      "file": "s09-integrity-1440.png",
+      "url": "/integrity",
+      "overflow_px": 0,
+      "console_errors": []
+    },
+    {
+      "file": "s09-integrity-375.png",
+      "url": "/integrity",
+      "overflow_px": 0,
+      "console_errors": []
+    },
+    {
+      "file": "s10-rules-1440.png",
+      "url": "/rules",
+      "overflow_px": 0,
+      "console_errors": []
+    },
+    {
+      "file": "s10-rules-375.png",
+      "url": "/rules",
+      "overflow_px": 0,
+      "console_errors": []
+    },
+    {
+      "file": "s11-inbox-1440.png",
+      "url": "/inbox",
+      "overflow_px": 0,
+      "console_errors": []
+    },
+    {
+      "file": "s11-inbox-375.png",
+      "url": "/inbox",
+      "overflow_px": 0,
+      "console_errors": []
+    },
+    {
+      "file": "s11-inbox-matched-1440.png",
+      "url": "/inbox",
+      "overflow_px": 0,
+      "console_errors": []
+    },
+    {
+      "file": "not-found-1440.png",
+      "url": "/this-page-does-not-exist",
+      "overflow_px": 0,
+      "console_errors": [
+        "404 /this-page-does-not-exist",
+        "Failed to load resource: the server responded with a status of 404 (Not Found)"
+      ]
+    }
+  ]
+}

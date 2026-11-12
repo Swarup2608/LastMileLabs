@@ -139,8 +139,18 @@ export const handlers = [
   http.get('*/api/public/headline', async () => {
     await lat(350);
     const c = (k: string) => SUMMARY.causes.find((x) => x.cause === k)!.share_of_late;
+    const atRisk = clientsAtRisk();
+    // bad_lanes: measured clean late rate per active bad lane, fixed by the region's lowest-rate non-bad carrier.
+    const bad_lanes = RULES.bad_lanes.map(({ carrier_id, region }) => {
+      const cell = (id: string) => HEATMAP.cells.find((x) => x.carrier_id === id && x.region === region)!;
+      const fix = HEATMAP.cells.filter((x) => x.region === region && !x.bad_lane).sort((a, b) => a.clean_late_rate - b.clean_late_rate || a.carrier_id.localeCompare(b.carrier_id))[0];
+      return { carrier_id, region, clean_late_rate: cell(carrier_id).clean_late_rate, fix_carrier_id: fix?.carrier_id ?? null, fix_clean_late_rate: fix?.clean_late_rate ?? null };
+    });
     return ok({ period: SUMMARY.period, deliveries: SUMMARY.deliveries, late: SUMMARY.late, late_rate: SUMMARY.late_rate, route_deviation_share: c('ROUTE_DEVIATION'),
-      upstream_four_share: c('INCOMPLETE_ADDRESS') + c('CUTOFF_MISS') + c('BAD_LANE') + c('STOCK_OUT'), measured: true as const });
+      upstream_four_share: c('INCOMPLETE_ADDRESS') + c('CUTOFF_MISS') + c('BAD_LANE') + c('STOCK_OUT'), measured: true as const,
+      total_cost_inr: SUMMARY.total_cost_inr, baseline_late_rate: SUMMARY.baseline_late_rate,
+      at_risk_revenue_inr: atRisk.reduce((n, x) => n + x.annual_revenue_inr, 0), at_risk_clients: atRisk.length,
+      projected_upstream_fix_late_rate: 0.074, bad_lanes });
   }),
   http.get('*/api/public/update/:token', async ({ params }) => {
     await lat();
@@ -195,12 +205,15 @@ export const handlers = [
     const st = sp.get('status')?.split(',');
     const lv = sp.get('risk_level')?.split(',');
     const scope = sp.get('scope');
+    // q (OAS 1.1.0): literal prefix match on order id, client name or destination city, case-insensitive.
+    const q = sp.get('q')?.trim().toLowerCase();
+    const prefix = (o: Order) => !q || [o.order_id, o.client.client_name, o.destination.city ?? ''].some((v) => v.toLowerCase().startsWith(q));
     const tomorrow = addDays(TODAY, 1);
     let rows = [...orders.values()].filter((o) =>
       (st ? st.includes(o.status) : o.status !== 'discarded') && (!lv || (o.risk && lv.includes(o.risk.level))) &&
       (scope !== 'today' || o.pick_list_date === TODAY || o.pick_list_date === tomorrow) &&
       (!sp.get('channel') || o.channel === sp.get('channel')) && (!sp.get('client_id') || o.client.client_id === sp.get('client_id')) &&
-      (sp.get('demo_batch') === null || String(o.demo_batch) === sp.get('demo_batch')));
+      (sp.get('demo_batch') === null || String(o.demo_batch) === sp.get('demo_batch')) && prefix(o));
     const sort = sp.get('sort') ?? 'received_desc';
     rows = rows.sort((a, b) =>
       sort === 'rupees_at_risk_desc' ? (b.risk?.rupees_at_risk_inr ?? 0) - (a.risk?.rupees_at_risk_inr ?? 0)

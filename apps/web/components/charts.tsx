@@ -18,8 +18,10 @@ export function Heatmap({ data, carriers }: { data: CarrierRegionHeatmap; carrie
   const cell = (c: string, r: string) => data.cells.find((x) => x.carrier_id === c && x.region === r);
   const name = (c: string) => carriers?.find((x) => x.carrier_id === c)?.carrier_name ?? '';
   return (
-    <div>
-      <table className="sr-only">
+    <div style={{ position: 'relative' }}>
+      {/* A table ignores the 1 px sr-only box, so the wrapper is the visually hidden element. */}
+      <div className="sr-only">
+      <table>
         <caption>Clean late rate by carrier and region (measured)</caption>
         <thead>
           <tr><th scope="col">Carrier</th>{REGIONS.map((r) => <th key={r} scope="col">{r}</th>)}</tr>
@@ -36,6 +38,7 @@ export function Heatmap({ data, carriers }: { data: CarrierRegionHeatmap; carrie
           ))}
         </tbody>
       </table>
+      </div>
       <div className="heatmap" aria-hidden="true">
         <div className="h" />
         {REGIONS.map((r) => <div key={r} className="h">{r}</div>)}

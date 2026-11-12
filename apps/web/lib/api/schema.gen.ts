@@ -734,6 +734,24 @@ export type components = {
             upstream_four_share: number;
             /** @constant */
             measured: true;
+            /** @description Measured cost of lateness = penalties + redelivery, 114,674,010 (₹11.5 Cr) */
+            total_cost_inr?: number;
+            /** @description Measured late rate of deliveries with no cause, 0.0336 */
+            baseline_late_rate?: number;
+            /** @description Σ annual revenue of clients threatening to leave, 1,207,000,000 (₹120.7 Cr) */
+            at_risk_revenue_inr?: number;
+            /** @description Count of clients threatening to leave, 9 */
+            at_risk_clients?: number;
+            /** @description PROJECTED (R-SIM, not measured): late rate with cutoff, address, stock-out and bad-lane causes fixed, 0.074. The UI must label it "Projected". */
+            projected_upstream_fix_late_rate?: number;
+            /** @description Measured clean late rate per active-rules bad lane, with the region's lowest clean-late-rate non-bad-lane carrier (tie → carrier id) as the fix */
+            bad_lanes?: {
+                carrier_id: components["schemas"]["CarrierId"];
+                region: components["schemas"]["Region"];
+                clean_late_rate: number;
+                fix_carrier_id: components["schemas"]["CarrierId"] | null;
+                fix_clean_late_rate: number | null;
+            }[];
         };
         Health: {
             /** @enum {string} */
@@ -1045,6 +1063,9 @@ export type components = {
                 sent_at?: string | null;
             } | null;
             pending_notification?: boolean;
+            commitment_type: components["schemas"]["CommitmentType"] | null;
+            /** @description Distinct shipment carrier ids in shipment order; empty before allocation */
+            carrier_ids: components["schemas"]["CarrierId"][];
         };
         Order: {
             order_id: string;
@@ -1635,6 +1656,8 @@ export interface operations {
                 demo_batch?: boolean;
                 client_id?: string;
                 sort?: "rupees_at_risk_desc" | "received_desc" | "due_at_asc";
+                /** @description Added 2026-11-12 (contract-issues #3). Literal prefix match on order id (case-insensitive), client name or destination city (case-insensitive) */
+                q?: string;
                 page?: components["parameters"]["Page"];
                 page_size?: components["parameters"]["PageSize"];
             };
