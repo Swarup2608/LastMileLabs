@@ -1,0 +1,152 @@
+{
+  "base": "http://localhost:3100",
+  "at": "2026-11-12T18:06:08.390Z",
+  "rows": [
+    {
+      "name": "S-13 landing",
+      "url": "/",
+      "form": "mobile",
+      "performance": 70,
+      "accessibility": 100,
+      "best_practices": 100,
+      "seo": 100,
+      "lcp_ms": 6647,
+      "cls": 0,
+      "tbt_ms": 244,
+      "failed_a11y": []
+    },
+    {
+      "name": "S-14 login",
+      "url": "/login",
+      "form": "mobile",
+      "performance": 100,
+      "accessibility": 100,
+      "best_practices": 100,
+      "seo": 60,
+      "lcp_ms": 610,
+      "cls": 0,
+      "tbt_ms": 5,
+      "failed_a11y": [
+        "td-has-header"
+      ]
+    },
+    {
+      "name": "S-12 update",
+      "url": "/update/mock.valid.ORD-20261112-0142",
+      "form": "mobile",
+      "performance": 100,
+      "accessibility": 100,
+      "best_practices": 100,
+      "seo": 60,
+      "lcp_ms": 851,
+      "cls": 0,
+      "tbt_ms": 31,
+      "failed_a11y": []
+    },
+    {
+      "name": "S-01 dashboard",
+      "url": "/dashboard",
+      "form": "desktop",
+      "performance": 100,
+      "accessibility": 100,
+      "best_practices": 100,
+      "seo": 60,
+      "lcp_ms": 210,
+      "cls": 0,
+      "tbt_ms": 0,
+      "failed_a11y": [
+        "td-has-header"
+      ]
+    },
+    {
+      "name": "S-02 orders",
+      "url": "/orders",
+      "form": "desktop",
+      "performance": 100,
+      "accessibility": 100,
+      "best_practices": 100,
+      "seo": 60,
+      "lcp_ms": 210,
+      "cls": 0,
+      "tbt_ms": 0,
+      "failed_a11y": [
+        "td-has-header"
+      ]
+    },
+    {
+      "name": "S-03 new order",
+      "url": "/orders/new",
+      "form": "desktop",
+      "performance": 100,
+      "accessibility": 100,
+      "best_practices": 100,
+      "seo": 60,
+      "lcp_ms": 210,
+      "cls": 0,
+      "tbt_ms": 0,
+      "failed_a11y": [
+        "td-has-header"
+      ]
+    },
+    {
+      "name": "S-04 order detail",
+      "url": "/orders/ORD-20261112-0007",
+      "form": "desktop",
+      "performance": 100,
+      "accessibility": 100,
+      "best_practices": 100,
+      "seo": 60,
+      "lcp_ms": 211,
+      "cls": 0,
+      "tbt_ms": 0,
+      "failed_a11y": [
+        "td-has-header"
+      ]
+    },
+    {
+      "name": "S-05 review",
+      "url": "/review",
+      "form": "desktop",
+      "performance": 100,
+      "accessibility": 100,
+      "best_practices": 100,
+      "seo": 60,
+      "lcp_ms": 210,
+      "cls": 0,
+      "tbt_ms": 0,
+      "failed_a11y": [
+        "td-has-header"
+      ]
+    },
+    {
+      "name": "S-06 approvals",
+      "url": "/notifications",
+      "form": "desktop",
+      "performance": 100,
+      "accessibility": 100,
+      "best_practices": 100,
+      "seo": 60,
+      "lcp_ms": 210,
+      "cls": 0,
+      "tbt_ms": 0,
+      "failed_a11y": [
+        "td-has-header"
+      ]
+    },
+    {
+      "name": "S-07 simulator",
+      "url": "/simulator?preset=4",
+      "form": "desktop",
+      "performance": 100,
+      "accessibility": 100,
+      "best_practices": 100,
+      "seo": 60,
+      "lcp_ms": 210,
+      "cls": 0,
+      "tbt_ms": 0,
+      "failed_a11y": [
+        "td-has-header"
+      ]
+    }
+  ]
+}

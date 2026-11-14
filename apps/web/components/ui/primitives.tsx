@@ -109,7 +109,7 @@ export function SkeletonRows({ rows = 6, cols }: { rows?: number; cols: number }
 }
 export function SkeletonLines({ n = 3 }: { n?: number }) {
   return (
-    <div className="card-pad stack-sm" aria-busy="true" aria-label="Loading">
+    <div className="card-pad stack-sm" role="status" aria-busy="true" aria-label="Loading">
       {Array.from({ length: n }, (_, i) => <Skel key={i} w={`${[40, 85, 70, 90, 50, 75, 65][i % 7]}%`} />)}
     </div>
   );

@@ -9,12 +9,12 @@ import { CauseChip, DataLabel, ProvenanceChip, RiskBadge, Skel, Tag } from '@/co
 import { api, call } from '@/lib/api/client';
 import { qk, useMe } from '@/lib/api/hooks';
 import type { PublicHeadline } from '@/lib/api/types';
-import { count, inrKpi, pct } from '@/lib/format';
+import { count, inrKpi, mmm, pct } from '@/lib/format';
 import { HeroStage } from './Hero';
 
 const dm = new Intl.DateTimeFormat('en-GB', { timeZone: 'Asia/Kolkata', day: 'numeric', month: 'short' });
 const dmy = new Intl.DateTimeFormat('en-GB', { timeZone: 'Asia/Kolkata', day: 'numeric', month: 'short', year: 'numeric' });
-const period = (p: PublicHeadline['period']) => `${dm.format(new Date(`${p.from}T12:00:00+05:30`))} – ${dmy.format(new Date(`${p.to}T12:00:00+05:30`))}`;
+const period = (p: PublicHeadline['period']) => mmm(`${dm.format(new Date(`${p.from}T12:00:00+05:30`))} – ${dmy.format(new Date(`${p.to}T12:00:00+05:30`))}`);
 
 export function Landing({ initial }: { initial: PublicHeadline | null }) {
   const me = useMe();

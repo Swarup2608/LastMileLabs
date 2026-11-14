@@ -6,6 +6,7 @@ import { usePathname, useRouter } from 'next/navigation';
 import { useEffect, useRef, useState } from 'react';
 import { PiMoon, PiSignOut, PiSun, PiWarning } from 'react-icons/pi';
 import { useHealth, useLogout, useMe, useToday } from '@/lib/api/hooks';
+import { mmm } from '@/lib/format';
 import { setTheme, useTheme } from '@/lib/theme';
 import { Tag } from './ui/primitives';
 import { toastDegraded } from './toaster';
@@ -36,7 +37,7 @@ function IstClock() {
   const [t, setT] = useState<string | null>(null);
   useEffect(() => {
     const f = new Intl.DateTimeFormat('en-GB', { timeZone: 'Asia/Kolkata', day: '2-digit', month: 'short', year: 'numeric', hour: '2-digit', minute: '2-digit', hour12: false });
-    const tick = () => setT(`${f.format(new Date())} IST`);
+    const tick = () => setT(`${mmm(f.format(new Date()))} IST`);
     tick();
     const id = setInterval(tick, 1000);
     return () => clearInterval(id);
@@ -107,7 +108,7 @@ export function StaffShell({ children }: { children: React.ReactNode }) {
         ))}
         <div className="nav-foot">
           <Tag kind="synthetic">Synthetic data</Tag>
-          <span className="subtle" style={{ fontSize: 11 }}>{health.data ? `Rules ${health.data.data.rules_version} active` : ' '}</span>
+          <span className="subtle" style={{ fontSize: 11 }}>{health.data ? `Rules ${health.data.data.rules_version} active` : '\u00a0'}</span>
         </div>
       </nav>
       <div className="main">
@@ -133,6 +134,13 @@ export function StaffShell({ children }: { children: React.ReactNode }) {
             </button>
           </div>
         </header>
+        {health.isPending ? (
+          // Reserves the banner's height until /health answers (LLM disabled is the default path), so the page doesn't jump (CLS).
+          <div className="degraded-banner" aria-hidden="true" style={{ visibility: 'hidden' }}>
+            <PiWarning aria-hidden />
+            <div><strong>LLM degraded.</strong> Emails are parsed by the rule-based extractor, carriers come from the deterministic fallback and explanations use templates. Risk scores are unaffected: they are always rule-based. <Link href="/rules#degraded" tabIndex={-1}>What changes</Link></div>
+          </div>
+        ) : null}
         {degraded ? (
           <div className="degraded-banner" role="status">
             <PiWarning aria-hidden />

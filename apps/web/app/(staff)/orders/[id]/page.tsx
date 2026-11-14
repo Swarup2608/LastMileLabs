@@ -195,7 +195,7 @@ function OrderView({ o, llmMode, refetch }: { o: Order; llmMode?: string; refetc
           <h1><span className="mono" style={{ fontFamily: 'var(--font-mono)', fontSize: 22, fontWeight: 500 }}>{o.order_id}</span></h1>
           <p>
             <span className="mono subtle">{o.client.client_id}</span> {o.client.client_name} · {o.client.account_tier} · SLA penalty clause <b>{o.client.sla_penalty_clause ? 'Y' : 'N'}</b>
-            {o.client.account_status === 'threatening_to_leave' ? <> · <Link href="/clients">at-risk client</Link></> : null}
+            {o.client.account_status === 'threatening_to_leave' ? <> · <Link href="/clients" style={{ textDecoration: "underline" }}>at-risk client</Link></> : null}
             {o.external_ref ? <> · ref <span className="mono">{o.external_ref}</span></> : null}
           </p>
         </div>

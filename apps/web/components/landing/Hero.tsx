@@ -61,7 +61,7 @@ class SceneBoundary extends Component<{ onError: () => void; children: React.Rea
 
 export function HeroStill({ theme }: { theme: 'light' | 'dark' }) {
   return (
-    <Image src={`/hero/india-network-${theme}.avif`} alt="" fill sizes="100vw" unoptimized priority={false} style={{ objectFit: 'cover', objectPosition: '70% 50%' }} />
+    <Image src={`/hero/india-network-${theme}.avif`} alt="" fill sizes="100vw" unoptimized loading="eager" fetchPriority="high" style={{ objectFit: 'cover', objectPosition: '70% 50%' }} />
   );
 }
 

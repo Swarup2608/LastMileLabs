@@ -16,17 +16,20 @@ const dateFmt = new Intl.DateTimeFormat('en-GB', { timeZone: IST, day: '2-digit'
 const shortFmt = new Intl.DateTimeFormat('en-GB', { timeZone: IST, day: '2-digit', month: 'short' });
 const timeFmt = new Intl.DateTimeFormat('en-GB', { timeZone: IST, hour: '2-digit', minute: '2-digit', hour12: false });
 
+/** CLDR en-GB abbreviates September as "Sept"; the spec's DD MMM YYYY (BLUEPRINT §9, AT-37) is "Sep". */
+export const mmm = (s: string) => s.replace(/\bSept\b/, 'Sep');
+
 const fromIsoDate = (d: string) => new Date(`${d}T12:00:00+05:30`);
 /** "2026-11-04" (IST calendar date) → "04 Nov 2026" */
-export const date = (d: string | null | undefined) => (d ? dateFmt.format(fromIsoDate(d)) : '—');
+export const date = (d: string | null | undefined) => (d ? mmm(dateFmt.format(fromIsoDate(d))) : '—');
 /** "2026-11-04" → "04 Nov" */
-export const dateShort = (d: string | null | undefined) => (d ? shortFmt.format(fromIsoDate(d)) : '—');
+export const dateShort = (d: string | null | undefined) => (d ? mmm(shortFmt.format(fromIsoDate(d))) : '—');
 /** ISO instant → "10:38" (IST) */
 export const time = (iso: string | Date) => timeFmt.format(typeof iso === 'string' ? new Date(iso) : iso);
 /** ISO instant → "04 Nov 2026, 10:38 IST" */
 export const dateTime = (iso: string | Date) => {
   const d = typeof iso === 'string' ? new Date(iso) : iso;
-  return `${dateFmt.format(d)}, ${timeFmt.format(d)} IST`;
+  return `${mmm(dateFmt.format(d))}, ${timeFmt.format(d)} IST`;
 };
 /** IST calendar date of an instant, YYYY-MM-DD. */
 export const istDate = (d: Date = new Date()) => new Intl.DateTimeFormat('en-CA', { timeZone: IST }).format(d);

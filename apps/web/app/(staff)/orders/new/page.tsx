@@ -44,7 +44,9 @@ function ClientCombobox({ onChange, error, inputRef }: { value: ClientRef | null
   const [active, setActive] = useState(0);
   const id = useId();
   const clients = useClients(open ? text : '');
-  const opts = clients.data?.data ?? [];
+  // keepPreviousData would show (and let Enter pick) the previous query's clients while the new one loads: wrong client.
+  const searching = clients.isPending || clients.isPlaceholderData;
+  const opts = searching ? [] : (clients.data?.data ?? []);
   // The input text follows the chosen client; typing clears the choice (onChange(null) below).
   const choose = (c: ClientRef) => {
     onChange(c);
@@ -80,7 +82,7 @@ function ClientCombobox({ onChange, error, inputRef }: { value: ClientRef | null
       />
       {open ? (
         <ul id={`${id}-list`} role="listbox" aria-label="Clients">
-          {clients.isPending ? <li role="option" aria-selected={false} aria-disabled="true" className="subtle">Searching…</li> : opts.length ? opts.map((c, i) => (
+          {searching ? <li role="option" aria-selected={false} aria-disabled="true" className="subtle">Searching…</li> : opts.length ? opts.map((c, i) => (
             <li key={c.client_id} id={`${id}-opt-${c.client_id}`} role="option" aria-selected={i === active} onMouseDown={() => choose(c)}>
               <span>{c.client_name}</span><span className="mono subtle">{c.client_id}</span>
             </li>

@@ -23,7 +23,7 @@ export default function UpdatePage() {
 
   let view: React.ReactNode;
   if (form.isPending) {
-    view = <div className="stack-sm" aria-busy="true" aria-label="Loading"><Skel w="70%" h={26} /><Skel w="90%" /><Skel w="100%" h={44} /></div>;
+    view = <div className="stack-sm" role="status" aria-busy="true" aria-label="Loading"><Skel w="70%" h={26} /><Skel w="90%" /><Skel w="100%" h={44} /></div>;
   } else if (submit.isSuccess) {
     const d = submit.data.data;
     view = d.still_missing.length

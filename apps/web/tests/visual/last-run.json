@@ -1,0 +1,349 @@
+{
+  "at": "2026-11-12T18:28:59.146Z",
+  "baseline": "/Users/smantripragada/Hackathon 5.0/LastMileLabs/.forge/reports/frontend-screens",
+  "max_diff": 0.015,
+  "rows": [
+    {
+      "file": "not-found-1440.png",
+      "status": "ok",
+      "ratio": 0,
+      "note": ""
+    },
+    {
+      "file": "s01-dashboard-1440.png",
+      "status": "DRIFT",
+      "ratio": 0.04876088608334794,
+      "note": "height 1901->1902"
+    },
+    {
+      "file": "s01-dashboard-375.png",
+      "status": "DRIFT",
+      "ratio": 0.09928728617660657,
+      "note": "height 3605->3611"
+    },
+    {
+      "file": "s01-dashboard-dark-1440.png",
+      "status": "DRIFT",
+      "ratio": 0.03307506283242738,
+      "note": "height 1901->1902"
+    },
+    {
+      "file": "s01-dashboard-empty-1440.png",
+      "status": "DRIFT",
+      "ratio": 0.035588336276240924,
+      "note": "height 1699->1700"
+    },
+    {
+      "file": "s01-dashboard-error-1440.png",
+      "status": "DRIFT",
+      "ratio": 0.03479792184611462,
+      "note": "height 1743->1744"
+    },
+    {
+      "file": "s01-dashboard-llm-enabled-1440.png",
+      "status": "DRIFT",
+      "ratio": 0.04837145229468599,
+      "note": "height 1840->1841"
+    },
+    {
+      "file": "s01-dashboard-loading-1440.png",
+      "status": "DRIFT",
+      "ratio": 0.03170789802220908,
+      "note": "height 1691->1692"
+    },
+    {
+      "file": "s02-orders-1440.png",
+      "status": "DRIFT",
+      "ratio": 0.06543159113060429,
+      "note": "height 1368->1369"
+    },
+    {
+      "file": "s02-orders-375.png",
+      "status": "DRIFT",
+      "ratio": 0.11417272896847604,
+      "note": "height 1787->1793"
+    },
+    {
+      "file": "s02-orders-empty-filter-1440.png",
+      "status": "DRIFT",
+      "ratio": 0.020374228395061728,
+      "note": ""
+    },
+    {
+      "file": "s02-orders-search-1440.png",
+      "status": "DRIFT",
+      "ratio": 0.06432190139701105,
+      "note": "height 1368->1369"
+    },
+    {
+      "file": "s03-new-order-1440.png",
+      "status": "DRIFT",
+      "ratio": 0.030202665941240478,
+      "note": "height 919->920"
+    },
+    {
+      "file": "s03-new-order-375.png",
+      "status": "DRIFT",
+      "ratio": 0.07226254531577943,
+      "note": "height 1747->1753"
+    },
+    {
+      "file": "s03-new-order-structured-1440.png",
+      "status": "DRIFT",
+      "ratio": 0.03661990508096036,
+      "note": "height 995->996"
+    },
+    {
+      "file": "s03-new-order-submitted-1440.png",
+      "status": "DRIFT",
+      "ratio": 0.03681600706057228,
+      "note": "height 1196->1197"
+    },
+    {
+      "file": "s03-new-order-submitted-375.png",
+      "status": "DRIFT",
+      "ratio": 0.09420181896925076,
+      "note": "height 2309->2315"
+    },
+    {
+      "file": "s04-order-detail-1440.png",
+      "status": "DRIFT",
+      "ratio": 0.04308957151422905,
+      "note": "height 2409->2410"
+    },
+    {
+      "file": "s04-order-detail-375.png",
+      "status": "DRIFT",
+      "ratio": 0.08221713704551233,
+      "note": "height 5244->5250"
+    },
+    {
+      "file": "s04-order-detail-dark-1440.png",
+      "status": "DRIFT",
+      "ratio": 0.027511415525114154,
+      "note": "height 2409->2410"
+    },
+    {
+      "file": "s04-order-detail-loading-1440.png",
+      "status": "DRIFT",
+      "ratio": 0.016935956790123458,
+      "note": ""
+    },
+    {
+      "file": "s04-order-detail-needs-review-1440.png",
+      "status": "DRIFT",
+      "ratio": 0.04096507119247394,
+      "note": "height 1748->1749"
+    },
+    {
+      "file": "s04-order-detail-needs-review-375.png",
+      "status": "DRIFT",
+      "ratio": 0.08087909836065574,
+      "note": "height 3904->3910"
+    },
+    {
+      "file": "s04-order-detail-not-found-1440.png",
+      "status": "ok",
+      "ratio": 0.011249228395061728,
+      "note": ""
+    },
+    {
+      "file": "s05-review-1440.png",
+      "status": "DRIFT",
+      "ratio": 0.043174255082149816,
+      "note": "height 1995->1996"
+    },
+    {
+      "file": "s05-review-375.png",
+      "status": "DRIFT",
+      "ratio": 0.071263759086189,
+      "note": "height 2568->2574"
+    },
+    {
+      "file": "s05-review-empty-1440.png",
+      "status": "DRIFT",
+      "ratio": 0.01540895061728395,
+      "note": ""
+    },
+    {
+      "file": "s06-approvals-1440.png",
+      "status": "DRIFT",
+      "ratio": 0.033715310258808855,
+      "note": "height 1069->1070"
+    },
+    {
+      "file": "s06-approvals-375.png",
+      "status": "DRIFT",
+      "ratio": 0.07716616227122064,
+      "note": "height 2313->2319"
+    },
+    {
+      "file": "s06-approvals-dark-1440.png",
+      "status": "DRIFT",
+      "ratio": 0.025262446731109032,
+      "note": "height 1069->1070"
+    },
+    {
+      "file": "s06-approvals-empty-1440.png",
+      "status": "ok",
+      "ratio": 0.01398611111111111,
+      "note": ""
+    },
+    {
+      "file": "s06-approvals-viewer-1440.png",
+      "status": "DRIFT",
+      "ratio": 0.033248233031909366,
+      "note": "height 1069->1070"
+    },
+    {
+      "file": "s06-approve-dialog-1440.png",
+      "status": "DRIFT",
+      "ratio": 0.025263096351730588,
+      "note": "height 1069->1070"
+    },
+    {
+      "file": "s07-simulator-1440.png",
+      "status": "DRIFT",
+      "ratio": 0.02749537037037037,
+      "note": ""
+    },
+    {
+      "file": "s07-simulator-375.png",
+      "status": "DRIFT",
+      "ratio": 0.07546283484122761,
+      "note": "height 1879->1885"
+    },
+    {
+      "file": "s08-clients-1440.png",
+      "status": "DRIFT",
+      "ratio": 0.04757561728395062,
+      "note": ""
+    },
+    {
+      "file": "s08-clients-375.png",
+      "status": "DRIFT",
+      "ratio": 0.09165601965601966,
+      "note": "height 1221->1227"
+    },
+    {
+      "file": "s08-clients-dark-1440.png",
+      "status": "DRIFT",
+      "ratio": 0.026237654320987656,
+      "note": ""
+    },
+    {
+      "file": "s09-integrity-1440.png",
+      "status": "DRIFT",
+      "ratio": 0.03262090632140137,
+      "note": "height 1313->1314"
+    },
+    {
+      "file": "s09-integrity-375.png",
+      "status": "DRIFT",
+      "ratio": 0.06465743305632503,
+      "note": "height 2527->2533"
+    },
+    {
+      "file": "s10-rules-1440.png",
+      "status": "DRIFT",
+      "ratio": 0.03531955992273453,
+      "note": "height 1323->1324"
+    },
+    {
+      "file": "s10-rules-375.png",
+      "status": "DRIFT",
+      "ratio": 0.07104557291666666,
+      "note": "height 2048->2054"
+    },
+    {
+      "file": "s11-inbox-1440.png",
+      "status": "DRIFT",
+      "ratio": 0.019529320987654322,
+      "note": ""
+    },
+    {
+      "file": "s11-inbox-375.png",
+      "status": "DRIFT",
+      "ratio": 0.06245935280189424,
+      "note": "height 1267->1273"
+    },
+    {
+      "file": "s11-inbox-matched-1440.png",
+      "status": "DRIFT",
+      "ratio": 0.019737654320987653,
+      "note": ""
+    },
+    {
+      "file": "s12-update-1440.png",
+      "status": "ok",
+      "ratio": 0.0000470679012345679,
+      "note": ""
+    },
+    {
+      "file": "s12-update-375.png",
+      "status": "ok",
+      "ratio": 0.00020032840722495894,
+      "note": ""
+    },
+    {
+      "file": "s12-update-expired-375.png",
+      "status": "ok",
+      "ratio": 0,
+      "note": ""
+    },
+    {
+      "file": "s12-update-used-375.png",
+      "status": "ok",
+      "ratio": 0,
+      "note": ""
+    },
+    {
+      "file": "s13-landing-1440.png",
+      "status": "ok",
+      "ratio": 0.00016194789140873864,
+      "note": ""
+    },
+    {
+      "file": "s13-landing-375.png",
+      "status": "ok",
+      "ratio": 0.00008596292092319334,
+      "note": ""
+    },
+    {
+      "file": "s13-landing-error-1440.png",
+      "status": "ok",
+      "ratio": 0.00009063138877002805,
+      "note": ""
+    },
+    {
+      "file": "s13-landing-reduced-motion-1440.png",
+      "status": "ok",
+      "ratio": 0.00007101935054438263,
+      "note": ""
+    },
+    {
+      "file": "s14-login-1440.png",
+      "status": "ok",
+      "ratio": 0,
+      "note": ""
+    },
+    {
+      "file": "s14-login-375.png",
+      "status": "ok",
+      "ratio": 0,
+      "note": ""
+    },
+    {
+      "file": "s14-login-error-1440.png",
+      "status": "ok",
+      "ratio": 0,
+      "note": ""
+    },
+    {
+      "file": "s14-login-expired-1440.png",
+      "status": "ok",
+      "ratio": 0,
+      "note": ""
+    }
+  ]
+}

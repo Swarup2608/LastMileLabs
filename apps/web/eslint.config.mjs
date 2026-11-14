@@ -34,7 +34,7 @@ const config = [
     },
   },
   {
-    ignores: ['.next/**', '.cache/**', 'node_modules/**', 'next-env.d.ts', 'lib/api/schema.gen.ts', 'public/**', 'scripts/**'],
+    ignores: ['coverage/**', 'tests/visual/**', '.next/**', '.cache/**', 'node_modules/**', 'next-env.d.ts', 'lib/api/schema.gen.ts', 'public/**', 'scripts/**'],
   },
 ];
 
