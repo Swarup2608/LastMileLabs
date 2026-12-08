@@ -186,10 +186,14 @@ export function buildOrder(s: Spec): Order {
     created_at: received_at, updated_at: received_at,
   };
   const src = s.channel === 'email' || s.channel === 'other' ? 'rules' : 'input';
-  for (const k of ['commitment_type', 'destination.street', 'destination.city', 'destination.pincode', 'destination.contact', 'line_items']) o.field_provenance[k] = src;
+  // Same key vocabulary as the API (stored field paths), Stage 8 drift fix I-02.
+  for (const k of ['commitment_type', 'destination.street', 'destination.city', 'destination.pincode']) o.field_provenance[k] = src;
+  if (o.destination.contact_phone) o.field_provenance['destination.contact_phone'] = src;
+  o.line_items.forEach((_, i) => { o.field_provenance[`line_items[${i}].sku`] = src; o.field_provenance[`line_items[${i}].qty`] = src; });
   if (o.requested_carrier_id) o.field_provenance.requested_carrier_id = src;
-  (o as Order & { _split?: boolean; _blocked?: boolean })._split = s.split;
-  (o as Order & { _blocked?: boolean })._blocked = s.blocked;
+  // Mock-only allocation hints: non-enumerable so they never appear in a response body (Stage 8 drift check).
+  Object.defineProperty(o, '_split', { value: s.split, writable: true, enumerable: false });
+  Object.defineProperty(o, '_blocked', { value: s.blocked, writable: true, enumerable: false });
   return rescore(o, 'ingest', received_at);
 }
 

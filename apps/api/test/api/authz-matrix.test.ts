@@ -148,9 +148,7 @@ describe('CSRF is enforced on every cookie-authenticated mutation, before the ro
         const r = o.method === 'patch' ? await admin.patch(path, {}, { csrf }) : await admin.post(path, {}, { csrf });
         expect(r.status, `${o.operationId} csrf=${String(csrf).slice(0, 4)}`).toBe(403);
         expect(r.body.error.code).toBe('CSRF_INVALID');
-        // contract-issues #6: simulate (POST, viewer) does not document its CSRF 403. Pinned so fixing the contract flips this.
-        if (o.operationId === 'simulate') expect(Object.keys(o.op.responses as object)).not.toContain('403');
-        else expectContract(o.operationId, r);
+        expectContract(o.operationId, r); // simulate documents 403 since contract 1.2.0 (contract-issues #6)
       }
     });
   }

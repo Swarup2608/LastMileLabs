@@ -6,7 +6,7 @@ import { z } from 'zod';
 export const PINCODE_RE = /^[1-9][0-9]{5}$/; // BLUEPRINT §8 step 2
 export const PHONE_RE = /^(\+91)?[6-9][0-9]{9}$/; // BLUEPRINT §8 step 2
 export const CLIENT_ID_RE = /^C[0-9]{3}$/; // OAS StructuredOrderInput.client_id
-export const ORDER_REF_RE = /ORD-[0-9]{8}-[0-9]{4}/; // OAS OrderId
+export const ORDER_REF_RE = /ORD-[0-9]{8}-[0-9]{4,}/; // OAS OrderId (contract 1.2.0: 4+ digits)
 export const EXTERNAL_REF_RE = /^[A-Za-z0-9_./-]+$/; // OAS StructuredOrderInput.external_ref
 
 export const loginSchema = z.object({

@@ -1,13 +1,29 @@
 openapi: 3.1.0
 info:
   title: Last Mile Labs Delivery Risk Control Tower API
-  version: 1.1.0
+  version: 1.2.0
   summary: Contract that apps/api implements and apps/web consumes.
   description: |
     Source of truth for request/response shapes. Business rules are in `.forge/BLUEPRINT.md` §8, collections in
     `.forge/contracts/schema.md`. All data is synthetic.
 
     Change log
+    - 1.2.0 (2026-11-23, contract-weaver Stage 8, closing `.forge/reports/contract-issues.md` #5–#9; no field added
+      or removed, so no client code change is needed):
+      #5 `Order.destination` and `RulesConfig` were `allOf` over a schema with `additionalProperties: false`, which
+      under JSON Schema 2020-12 rejects the properties the second branch adds (`region`; `active`, `created_at`, …).
+      The shared property sets are now open `DestinationFields` / `RulesConfigFields`; every user (`Destination`,
+      `RulesConfigInput`, `Order.destination`, `RulesConfig`) closes itself with `unevaluatedProperties: false`.
+      #6 `simulate` documents 403 (CSRF_INVALID on a cookie POST without `X-CSRF-Token`).
+      #7 `rerunOrder`, `sendFixRequest`, `createNotificationDraft`, `approveNotification` document 400 (a stray body
+      is rejected by the strict empty-body schema).
+      #8 `fix_request_daily_deadline` and `pick_list_cutoff` use `^([01][0-9]|2[0-3]):[0-5][0-9]$` (was `[0-2][0-9]`,
+      which accepted 24:00–29:59); the API zod schema and Mongo validator match.
+      #9 `OrderId` is `ORD-YYYYMMDD-NNNN` with 4 **or more** digits (`[0-9]{4,}`, shipment ids likewise), so the
+      10,000th order of an IST day gets `ORD-…-10000` instead of a 500. API zod, Mongo validator, inbox matcher and
+      the web's reference regex match.
+      Documentation only: `PublicUpdateForm.fields` never offers bare `line_items` and may be empty; `Health.redis` (optional; the API already sent it) and the key vocabulary of
+      `Order.field_provenance` (stored field paths: `destination.contact_phone`, `line_items[0].sku`, …).
     - 1.1.0 (2026-11-12, core-engine, adopting `.forge/reports/contract-issues.md` #1–#3; all additive):
       `PublicHeadline` gains optional aggregate fields (`total_cost_inr`, `baseline_late_rate`, `at_risk_revenue_inr`,
       `at_risk_clients`, `projected_upstream_fix_late_rate`, `bad_lanes[]`), still aggregates only;
@@ -502,6 +518,7 @@ paths:
           content:
             application/json:
               schema: { $ref: '#/components/schemas/OrderEnvelope' }
+        '400': { $ref: '#/components/responses/ValidationError' }
         '401': { $ref: '#/components/responses/Unauthorized' }
         '403': { $ref: '#/components/responses/Forbidden' }
         '404': { $ref: '#/components/responses/NotFound' }
@@ -522,7 +539,7 @@ paths:
         - name: shipment_id
           in: path
           required: true
-          schema: { type: string, pattern: '^ORD-[0-9]{8}-[0-9]{4}-S[0-9]{1,2}$' }
+          schema: { type: string, pattern: '^ORD-[0-9]{8}-[0-9]{4,}-S[0-9]{1,2}$' }
       requestBody:
         required: true
         content:
@@ -567,6 +584,7 @@ paths:
                 properties:
                   data: { $ref: '#/components/schemas/FixRequest' }
                   meta: { $ref: '#/components/schemas/Meta' }
+        '400': { $ref: '#/components/responses/ValidationError' }
         '401': { $ref: '#/components/responses/Unauthorized' }
         '403': { $ref: '#/components/responses/Forbidden' }
         '404': { $ref: '#/components/responses/NotFound' }
@@ -587,6 +605,7 @@ paths:
           content:
             application/json:
               schema: { $ref: '#/components/schemas/NotificationEnvelope' }
+        '400': { $ref: '#/components/responses/ValidationError' }
         '401': { $ref: '#/components/responses/Unauthorized' }
         '403': { $ref: '#/components/responses/Forbidden' }
         '404': { $ref: '#/components/responses/NotFound' }
@@ -703,6 +722,7 @@ paths:
           content:
             application/json:
               schema: { $ref: '#/components/schemas/NotificationEnvelope' }
+        '400': { $ref: '#/components/responses/ValidationError' }
         '401': { $ref: '#/components/responses/Unauthorized' }
         '403': { $ref: '#/components/responses/Forbidden' }
         '404': { $ref: '#/components/responses/NotFound' }
@@ -1008,6 +1028,7 @@ paths:
                   meta: { $ref: '#/components/schemas/Meta' }
         '400': { $ref: '#/components/responses/ValidationError' }
         '401': { $ref: '#/components/responses/Unauthorized' }
+        '403': { $ref: '#/components/responses/Forbidden' }
 
   /api/rules:
     get:
@@ -1143,7 +1164,7 @@ components:
       name: id
       in: path
       required: true
-      schema: { type: string, pattern: '^ORD-[0-9]{8}-[0-9]{4}$' }
+      schema: { type: string, pattern: '^ORD-[0-9]{8}-[0-9]{4,}$' }
     NotificationId:
       name: id
       in: path
@@ -1368,6 +1389,10 @@ components:
           type: string
           enum: [enabled, disabled, degraded]
           description: disabled = no credentials; degraded = circuit breaker open
+        redis:
+          type: string
+          enum: [ok, degraded, disabled]
+          description: Added in 1.2.0 (the API already sent it). disabled = no REDIS_URL (Mongo fallbacks); degraded = connection lost
         rules_version: { type: string }
         demo_date: { type: [string, 'null'], format: date }
         server_time: { type: string, format: date-time }
@@ -1397,7 +1422,7 @@ components:
               warehouse_name: { type: string }
               city: { $ref: '#/components/schemas/City' }
               region: { $ref: '#/components/schemas/Region' }
-              pick_list_cutoff: { type: string, pattern: '^[0-2][0-9]:[0-5][0-9]$' }
+              pick_list_cutoff: { type: string, pattern: '^([01][0-9]|2[0-3]):[0-5][0-9]$' }
         cities:
           type: array
           items:
@@ -1428,15 +1453,20 @@ components:
         sla_penalty_clause: { type: boolean }
         account_status: { type: string, enum: [active, threatening_to_leave] }
 
-    Destination:
+    DestinationFields:
+      description: Open property set shared by `Destination` (requests, closed) and `Order.destination` (response, closed, adds `region`). 1.2.0, contract-issues #5.
       type: object
-      additionalProperties: false
       properties:
         street: { type: [string, 'null'], maxLength: 200 }
         city: { type: [string, 'null'], maxLength: 60 }
         pincode: { type: [string, 'null'], maxLength: 12 }
         contact_phone: { type: [string, 'null'], maxLength: 20 }
         contact_email: { type: [string, 'null'], maxLength: 120 }
+
+    Destination:
+      allOf:
+        - $ref: '#/components/schemas/DestinationFields'
+      unevaluatedProperties: false
 
     LineItemInput:
       type: object
@@ -1541,6 +1571,7 @@ components:
         client_name: { type: string }
         fields:
           type: array
+          description: The token's missing fields that can be filled here. Bare `line_items` (no product parsed at all) is never offered (products are supplied by replying to the email), so the array can be empty; such a field still appears in `still_missing`. 1.2.0 doc clarification (Stage 8, I-05).
           items:
             type: object
             required: [path, label, input]
@@ -1809,10 +1840,11 @@ components:
         commitment_type: { type: [string, 'null'], enum: [same_day, next_day, standard, null] }
         destination:
           allOf:
-            - $ref: '#/components/schemas/Destination'
+            - $ref: '#/components/schemas/DestinationFields'
             - type: object
               properties:
                 region: { type: [string, 'null'], enum: [North, South, East, West, null] }
+          unevaluatedProperties: false
         address_status: { type: string, enum: [complete, incomplete] }
         address_reasons:
           type: array
@@ -1834,6 +1866,7 @@ components:
           items: { $ref: '#/components/schemas/MissingFieldPath' }
         field_provenance:
           type: object
+          description: Keyed by the stored field path, e.g. `commitment_type`, `destination.street`, `destination.contact_phone`, `destination.contact_email`, `line_items[0].sku`, `line_items[0].qty`, `requested_carrier_id` (not the MissingFieldPath grouping `destination.contact` / `line_items`).
           additionalProperties: { type: string, enum: [input, llm, rules, staff, client] }
         warehouse_ranking:
           type: array
@@ -2108,9 +2141,9 @@ components:
         method: { type: string }
         projected: { type: boolean, const: true }
 
-    RulesConfigInput:
+    RulesConfigFields:
+      description: Open property set shared by `RulesConfigInput` (request, closed) and `RulesConfig` (response, closed, adds status fields). 1.2.0, contract-issues #5.
       type: object
-      additionalProperties: false
       required: [version, notes, cutoff_hour, bad_lanes, route_deviation_threshold, attribution_order, risk_high_causes, risk_high_min_causes, commitment_offset_days, penalty_inr, redelivery_cost_inr, p_late_min_n, fix_request_timeout_min, fix_request_daily_deadline, update_token_ttl_hours, transit_km_per_day, local_km_threshold, llm_carrier_max_cost_ratio, max_shipments_per_order]
       properties:
         version: { type: string, pattern: '^v[0-9]{1,4}$' }
@@ -2150,16 +2183,22 @@ components:
         redelivery_cost_inr: { type: integer, minimum: 0 }
         p_late_min_n: { type: integer, minimum: 1 }
         fix_request_timeout_min: { type: integer, minimum: 1, maximum: 1440 }
-        fix_request_daily_deadline: { type: string, pattern: '^[0-2][0-9]:[0-5][0-9]$' }
+        fix_request_daily_deadline: { type: string, pattern: '^([01][0-9]|2[0-3]):[0-5][0-9]$' }
         update_token_ttl_hours: { type: integer, minimum: 1, maximum: 168 }
         transit_km_per_day: { type: integer, minimum: 100 }
         local_km_threshold: { type: integer, minimum: 0 }
         llm_carrier_max_cost_ratio: { type: number, minimum: 1, maximum: 3 }
         max_shipments_per_order: { type: integer, minimum: 1, maximum: 10 }
 
-    RulesConfig:
+    RulesConfigInput:
       allOf:
-        - $ref: '#/components/schemas/RulesConfigInput'
+        - $ref: '#/components/schemas/RulesConfigFields'
+      unevaluatedProperties: false
+
+    RulesConfig:
+      unevaluatedProperties: false
+      allOf:
+        - $ref: '#/components/schemas/RulesConfigFields'
         - type: object
           required: [active, created_at]
           properties:

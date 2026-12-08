@@ -22,6 +22,13 @@ export function readCookie(name: string): string | null {
 }
 
 const PUBLIC_API = /^\/api\/(public\/|health$|auth\/login$|auth\/me$)/;
+
+// A deliberate sign-out revokes the session while the current screen's queries may still refetch; their 401s must not
+// turn into a second navigation to /login?reason=expired (Stage 8 integration fix I-06). Set by logout, cleared by login.
+let signingOut = false;
+export const setSigningOut = (v: boolean) => {
+  signingOut = v;
+};
 const PUBLIC_PAGE = /^\/($|login(\/|$)|update\/)/;
 
 const csrfAndSession: Middleware = {
@@ -33,7 +40,7 @@ const csrfAndSession: Middleware = {
     return request;
   },
   onResponse({ request, response }) {
-    if (response.status === 401 && typeof window !== 'undefined') {
+    if (response.status === 401 && typeof window !== 'undefined' && !signingOut) {
       const path = new URL(request.url, window.location.origin).pathname;
       if (!PUBLIC_API.test(path) && !PUBLIC_PAGE.test(window.location.pathname)) {
         const next = window.location.pathname + window.location.search;

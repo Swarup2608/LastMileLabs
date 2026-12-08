@@ -10,7 +10,7 @@ import { CLIENT_ACTOR, auditEntry } from './audit';
 import { reprocess } from './orders';
 import { type ReplyValue, applyValues, validateValue } from './replies';
 
-const REF_RE = /\bORD-\d{8}-\d{4}\b/;
+const REF_RE = /\bORD-\d{8}-\d{4,}\b/; // contract 1.2.0 OrderId (#9)
 
 export async function simulateInboundReply(input: { from?: string; subject: string; body: string }, staff: Actor, requestId?: string): Promise<{ order: OrderDoc; filled: string[] }> {
   const ref = REF_RE.exec(input.subject)?.[0];

@@ -36,8 +36,9 @@ export const ErrorCodeSchema = z.enum(ERROR_CODES);
 export const WarehouseIdSchema = z.string().regex(/^W([1-9]|10)$/);
 export const SkuIdSchema = z.string().regex(/^SKU-[0-9]{3}$/);
 export const ClientIdSchema = z.string().regex(/^C[0-9]{3}$/);
-export const OrderIdSchema = z.string().regex(/^ORD-[0-9]{8}-[0-9]{4}$/);
-export const ShipmentIdSchema = z.string().regex(/^ORD-[0-9]{8}-[0-9]{4}-S[0-9]{1,2}$/);
+// contract 1.2.0 (#9): the daily sequence is zero-padded to 4 digits and may grow past 9,999.
+export const OrderIdSchema = z.string().regex(/^ORD-[0-9]{8}-[0-9]{4,}$/);
+export const ShipmentIdSchema = z.string().regex(/^ORD-[0-9]{8}-[0-9]{4,}-S[0-9]{1,2}$/);
 export const NotificationIdSchema = z.string().regex(/^NTF-[0-9A-Z]{26}$/);
 export const MISSING_FIELD_PATH_RE = /^(commitment_type|destination\.(street|city|pincode|contact)|line_items|line_items\[[0-9]{1,2}\]\.(qty|sku))$/;
 export const MissingFieldPathSchema = z.string().regex(MISSING_FIELD_PATH_RE);

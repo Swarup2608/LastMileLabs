@@ -106,7 +106,10 @@ export function applyValues(o: OrderDoc, values: Record<string, ReplyValue>, sou
 }
 
 export function formFields(o: OrderDoc, paths: string[]) {
-  return paths.map((path) => {
+  // Bare `line_items` (no product parsed at all) stays in the token's fields so it is reported as still missing, but it is
+  // never offered as a form field: validateValue always refuses it (products come by replying to the email). Offering it
+  // made the form unsubmittable (Stage 8 integration fix I-05).
+  return paths.filter((path) => path !== 'line_items').map((path) => {
     const m = LINE_RE.exec(path);
     return {
       path,

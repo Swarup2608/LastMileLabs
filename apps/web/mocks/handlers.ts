@@ -134,7 +134,7 @@ export const handlers = [
   // ------------------------------------------------------------ system / public
   http.get('*/api/health', () => {
     const llm = llmMode() as 'enabled' | 'disabled' | 'degraded';
-    return ok({ status: llm === 'enabled' ? 'ok' : 'degraded', db: 'ok', llm, rules_version: 'v1', demo_date: TODAY, server_time: now() }, { llm_mode: llm === 'enabled' ? 'llm' : 'disabled' });
+    return ok({ status: llm === 'enabled' ? 'ok' : 'degraded', db: 'ok', llm, redis: 'disabled', rules_version: 'v1', demo_date: TODAY, server_time: now() }); // shape of the real getHealth (Stage 8 drift)
   }),
   http.get('*/api/public/headline', async () => {
     await lat(350);
@@ -228,7 +228,7 @@ export const handlers = [
     const g = guard(request);
     if (g.res) return g.res;
     const o = orders.get(String(params.id));
-    return o ? ok(withNotifications(o), { projected: true, synthetic: true, llm_mode: 'fallback' }) : fail(404, 'NOT_FOUND', `${params.id} doesn’t exist or was discarded.`);
+    return o ? ok(withNotifications(o), { projected: true, synthetic: true }) : fail(404, 'NOT_FOUND', `${params.id} doesn’t exist or was discarded.`);
   }),
   http.get('*/api/orders/:id/risk', ({ request, params }) => {
     const g = guard(request);
@@ -243,6 +243,8 @@ export const handlers = [
     intake.push(Date.now());
     if (intake.filter((t) => Date.now() - t < 60_000).length > 30) return fail(429, 'RATE_LIMITED', 'Email intake allows 30 per minute per user.', { 'Retry-After': '41' });
     const body = (await request.json()) as { client_id: string; raw_text: string; channel?: 'email' | 'other' };
+    // Same strict validation as the API (EmailOrderInput.raw_text minLength 1), Stage 8 drift fix.
+    if (typeof body.raw_text !== 'string' || !body.raw_text.length || !/^C[0-9]{3}$/.test(body.client_id ?? '')) return fail(400, 'VALIDATION_ERROR', 'Invalid request body');
     await lat(1100);
     const key = body.client_id + '|' + body.raw_text.trim();
     if (hashes.has(key)) {
@@ -256,7 +258,8 @@ export const handlers = [
       street: p.street, pincode: p.pincode, contact: p.contact, lines: p.lines.length ? p.lines : [[0, 1]], carrier: p.carrier as never, demo: false, split: p.lines.length > 1 });
     if (!p.city) { o.destination.city = null; o.destination.region = null; rescore(o, 'ingest', now()); }
     if (!p.lines.length) { o.line_items = []; o.missing_fields = [...o.missing_fields, 'line_items']; o.status = 'needs_review'; }
-    for (const k of ['commitment_type', 'destination.street', 'destination.city', 'destination.pincode', 'destination.contact']) o.field_provenance[k] = 'rules';
+    // buildOrder already wrote API-style keys (stored field paths); the free-text source is 'rules' (no LLM in mocks).
+    for (const k of Object.keys(o.field_provenance)) o.field_provenance[k] = 'rules';
     orders.set(o.order_id, o);
     hashes.set(key, o.order_id);
     log('order', o.order_id, 'order.created (email, rule-based extractor)', actorOf(g.s), now());
@@ -501,16 +504,18 @@ export const handlers = [
 
 function applyValues(o: Order, values: Record<string, string>, source: 'staff' | 'client') {
   for (const [k, v] of Object.entries(values)) {
+    // Provenance keys follow the API: the stored field path (destination.contact_phone / contact_email).
+    let key = k;
     if (k === 'commitment_type') o.commitment_type = v as Order['commitment_type'];
     else if (k === 'destination.contact') {
-      if (v.includes('@')) o.destination.contact_email = v;
-      else o.destination.contact_phone = v.replace(/\D/g, '').slice(-10);
+      if (v.includes('@')) { o.destination.contact_email = v; key = 'destination.contact_email'; }
+      else { o.destination.contact_phone = v.replace(/\D/g, '').slice(-10); key = 'destination.contact_phone'; }
     } else if (k.startsWith('destination.')) {
       const f = k.split('.')[1] as 'street' | 'city' | 'pincode';
       o.destination[f] = v;
       if (f === 'city') o.destination.region = REFERENCE.cities.find((c) => c.city === v)?.region ?? null;
     }
-    o.field_provenance[k] = source;
+    o.field_provenance[key] = source;
   }
 }
 

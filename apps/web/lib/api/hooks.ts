@@ -2,7 +2,7 @@
 // TanStack Query hooks, one per operationId used by the screens (BLUEPRINT §5). Keys are per resource; every
 // mutation invalidates the order and today queries it can affect (BLUEPRINT §12 interface-forge).
 import { keepPreviousData, useMutation, useQuery, useQueryClient, type QueryClient } from '@tanstack/react-query';
-import { api, call } from './client';
+import { api, call, setSigningOut } from './client';
 import type {
   CheckInventoryQuery,
   EmailOrderInput,
@@ -56,14 +56,20 @@ export function useLogin() {
   const qc = useQueryClient();
   return useMutation({
     mutationFn: (body: { email: string; password: string }) => call(api.POST('/api/auth/login', { body })),
-    onSuccess: (res) => qc.setQueryData(qk.me, res),
+    onSuccess: (res) => {
+      setSigningOut(false);
+      qc.setQueryData(qk.me, res);
+    },
   });
 }
 
 export function useLogout() {
   const qc = useQueryClient();
   return useMutation({
-    mutationFn: () => call(api.POST('/api/auth/logout')),
+    mutationFn: () => {
+      setSigningOut(true); // refetches racing the sign-out must not redirect to /login?reason=expired (I-06)
+      return call(api.POST('/api/auth/logout'));
+    },
     onSettled: () => qc.clear(),
   });
 }

@@ -1,0 +1,1599 @@
+{
+  "config": {
+    "argv": [
+      "/opt/homebrew/Cellar/node/26.13.1_2/bin/node",
+      "/Users/smantripragada/Hackathon 5.0/LastMileLabs/node_modules/.bin/playwright",
+      "test",
+      "-c",
+      "../../tests/e2e/integration/playwright.config.mjs"
+    ],
+    "configFile": "/Users/smantripragada/Hackathon 5.0/LastMileLabs/tests/e2e/integration/playwright.config.mjs",
+    "rootDir": "/Users/smantripragada/Hackathon 5.0/LastMileLabs/tests/e2e/integration",
+    "failOnFlakyTests": false,
+    "forbidOnly": false,
+    "fullyParallel": false,
+    "globalSetup": null,
+    "globalTeardown": null,
+    "globalTimeout": 0,
+    "grep": {},
+    "grepInvert": null,
+    "maxFailures": 0,
+    "metadata": {
+      "actualWorkers": 1
+    },
+    "preserveOutput": "always",
+    "projects": [
+      {
+        "outputDir": "/Users/smantripragada/Hackathon 5.0/LastMileLabs/.forge/reports/integration/test-results",
+        "repeatEach": 1,
+        "retries": 0,
+        "metadata": {
+          "actualWorkers": 1
+        },
+        "id": "",
+        "name": "",
+        "testDir": "/Users/smantripragada/Hackathon 5.0/LastMileLabs/tests/e2e/integration",
+        "testIgnore": [],
+        "testMatch": [
+          "/.*\\.spec\\.mjs$/"
+        ],
+        "timeout": 120000
+      }
+    ],
+    "filteredProjects": [
+      {
+        "grep": {},
+        "grepInvert": null,
+        "outputDir": "/Users/smantripragada/Hackathon 5.0/LastMileLabs/.forge/reports/integration/test-results",
+        "repeatEach": 1,
+        "retries": 0,
+        "metadata": {
+          "actualWorkers": 1
+        },
+        "name": "",
+        "testDir": "/Users/smantripragada/Hackathon 5.0/LastMileLabs/tests/e2e/integration",
+        "snapshotDir": "/Users/smantripragada/Hackathon 5.0/LastMileLabs/tests/e2e/integration",
+        "testIgnore": [],
+        "testMatch": {},
+        "timeout": 120000,
+        "use": {
+          "userAgent": "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/156.0.8078.4 Safari/537.36",
+          "viewport": {
+            "width": 1440,
+            "height": 900
+          },
+          "screen": {
+            "width": 1920,
+            "height": 1080
+          },
+          "deviceScaleFactor": 1,
+          "isMobile": false,
+          "hasTouch": false,
+          "defaultBrowserType": "chromium",
+          "baseURL": "http://localhost:3100",
+          "video": "on",
+          "trace": "retain-on-failure",
+          "screenshot": "on",
+          "actionTimeout": 20000,
+          "navigationTimeout": 45000
+        },
+        "dependencies": [],
+        "ignoreSnapshots": false,
+        "__projectId": ""
+      }
+    ],
+    "quiet": false,
+    "reporter": [
+      [
+        "list",
+        null
+      ],
+      [
+        "json",
+        {
+          "outputFile": "/Users/smantripragada/Hackathon 5.0/LastMileLabs/.forge/reports/integration/results.json"
+        }
+      ]
+    ],
+    "reportSlowTests": {
+      "max": 5,
+      "threshold": 300000
+    },
+    "shard": null,
+    "tags": [],
+    "updateSnapshots": "default",
+    "updateSourceMethod": "patch",
+    "version": "1.64.1",
+    "workers": 1,
+    "webServer": null
+  },
+  "suites": [
+    {
+      "title": "walk.spec.mjs",
+      "file": "walk.spec.mjs",
+      "column": 0,
+      "line": 0,
+      "specs": [
+        {
+          "title": "S-13 landing: measured headline rendered on the server, no error block (anonymous)",
+          "ok": true,
+          "tags": [],
+          "tests": [
+            {
+              "timeout": 120000,
+              "annotations": [
+                {
+                  "type": "video",
+                  "description": "S-13-landing-headline",
+                  "location": {
+                    "file": "/Users/smantripragada/Hackathon 5.0/LastMileLabs/tests/e2e/integration/walk.spec.mjs",
+                    "line": 98,
+                    "column": 1
+                  }
+                }
+              ],
+              "expectedStatus": "passed",
+              "projectId": "",
+              "projectName": "",
+              "results": [
+                {
+                  "workerIndex": 0,
+                  "parallelIndex": 0,
+                  "status": "passed",
+                  "duration": 1617,
+                  "errors": [],
+                  "stdout": [],
+                  "stderr": [],
+                  "retry": 0,
+                  "startTime": "2026-11-23T18:48:35.877Z",
+                  "annotations": [
+                    {
+                      "type": "video",
+                      "description": "S-13-landing-headline",
+                      "location": {
+                        "file": "/Users/smantripragada/Hackathon 5.0/LastMileLabs/tests/e2e/integration/walk.spec.mjs",
+                        "line": 98,
+                        "column": 1
+                      }
+                    }
+                  ],
+                  "attachments": [
+                    {
+                      "name": "screenshot",
+                      "contentType": "image/png",
+                      "path": "/Users/smantripragada/Hackathon 5.0/LastMileLabs/.forge/reports/integration/test-results/walk-S-13-landing-measured-59040-r-no-error-block-anonymous-/test-finished-1.png"
+                    },
+                    {
+                      "name": "api-calls.json",
+                      "contentType": "application/json",
+                      "body": "WwogewogICJvcCI6ICJnZXRNZSIsCiAgIm1ldGhvZCI6ICJHRVQiLAogICJwYXRoIjogIi9hcGkvYXV0aC9tZSIsCiAgInN0YXR1cyI6IDQwMSwKICAiZm9yY2VkIjogZmFsc2UsCiAgInByb2JsZW1zIjogW10KIH0KXQ=="
+                    },
+                    {
+                      "name": "video",
+                      "contentType": "video/webm",
+                      "path": "/Users/smantripragada/Hackathon 5.0/LastMileLabs/.forge/reports/integration/test-results/walk-S-13-landing-measured-59040-r-no-error-block-anonymous-/video.webm"
+                    }
+                  ]
+                }
+              ],
+              "status": "expected"
+            }
+          ],
+          "id": "6311817d0e8983164e3b-55abf02fc24ca2ac3492",
+          "file": "walk.spec.mjs",
+          "line": 98,
+          "column": 1
+        },
+        {
+          "title": "S-14 login: session gate, wrong password, empty fields, Use-button sign-in, cookie flags (cs_agent)",
+          "ok": true,
+          "tags": [],
+          "tests": [
+            {
+              "timeout": 120000,
+              "annotations": [
+                {
+                  "type": "video",
+                  "description": "S-14-login-auth",
+                  "location": {
+                    "file": "/Users/smantripragada/Hackathon 5.0/LastMileLabs/tests/e2e/integration/walk.spec.mjs",
+                    "line": 107,
+                    "column": 1
+                  }
+                }
+              ],
+              "expectedStatus": "passed",
+              "projectId": "",
+              "projectName": "",
+              "results": [
+                {
+                  "workerIndex": 0,
+                  "parallelIndex": 0,
+                  "status": "passed",
+                  "duration": 1872,
+                  "errors": [],
+                  "stdout": [],
+                  "stderr": [],
+                  "retry": 0,
+                  "startTime": "2026-11-23T18:48:37.841Z",
+                  "annotations": [
+                    {
+                      "type": "video",
+                      "description": "S-14-login-auth",
+                      "location": {
+                        "file": "/Users/smantripragada/Hackathon 5.0/LastMileLabs/tests/e2e/integration/walk.spec.mjs",
+                        "line": 107,
+                        "column": 1
+                      }
+                    }
+                  ],
+                  "attachments": [
+                    {
+                      "name": "screenshot",
+                      "contentType": "image/png",
+                      "path": "/Users/smantripragada/Hackathon 5.0/LastMileLabs/.forge/reports/integration/test-results/walk-S-14-login-session-ga-f75cf-n-in-cookie-flags-cs-agent-/test-finished-1.png"
+                    },
+                    {
+                      "name": "api-calls.json",
+                      "contentType": "application/json",
+                      "body": "WwogewogICJvcCI6ICJnZXRNZSIsCiAgIm1ldGhvZCI6ICJHRVQiLAogICJwYXRoIjogIi9hcGkvYXV0aC9tZSIsCiAgInN0YXR1cyI6IDQwMSwKICAiZm9yY2VkIjogZmFsc2UsCiAgInByb2JsZW1zIjogW10KIH0sCiB7CiAgIm9wIjogImxvZ2luIiwKICAibWV0aG9kIjogIlBPU1QiLAogICJwYXRoIjogIi9hcGkvYXV0aC9sb2dpbiIsCiAgInN0YXR1cyI6IDQwMSwKICAiZm9yY2VkIjogZmFsc2UsCiAgInByb2JsZW1zIjogW10KIH0sCiB7CiAgIm9wIjogImxvZ2luIiwKICAibWV0aG9kIjogIlBPU1QiLAogICJwYXRoIjogIi9hcGkvYXV0aC9sb2dpbiIsCiAgInN0YXR1cyI6IDIwMCwKICAiZm9yY2VkIjogZmFsc2UsCiAgInByb2JsZW1zIjogW10KIH0sCiB7CiAgIm9wIjogImxpc3RPcmRlcnMiLAogICJtZXRob2QiOiAiR0VUIiwKICAicGF0aCI6ICIvYXBpL29yZGVycz9zdGF0dXM9bmVlZHNfcmV2aWV3JnNvcnQ9ZHVlX2F0X2FzYyZwYWdlX3NpemU9NSIsCiAgInN0YXR1cyI6IDIwMCwKICAiZm9yY2VkIjogZmFsc2UsCiAgInByb2JsZW1zIjogW10KIH0sCiB7CiAgIm9wIjogImxpc3RPcmRlcnMiLAogICJtZXRob2QiOiAiR0VUIiwKICAicGF0aCI6ICIvYXBpL29yZGVycz9zdGF0dXM9YWxsb2NhdGlvbl9ibG9ja2VkJnBhZ2Vfc2l6ZT0xIiwKICAic3RhdHVzIjogMjAwLAogICJmb3JjZWQiOiBmYWxzZSwKICAicHJvYmxlbXMiOiBbXQogfSwKIHsKICAib3AiOiAic2ltdWxhdGUiLAogICJtZXRob2QiOiAiUE9TVCIsCiAgInBhdGgiOiAiL2FwaS9zaW11bGF0ZSIsCiAgInN0YXR1cyI6IDIwMCwKICAiZm9yY2VkIjogZmFsc2UsCiAgInByb2JsZW1zIjogW10KIH0sCiB7CiAgIm9wIjogImdldEluc2lnaHRzVG9kYXkiLAogICJtZXRob2QiOiAiR0VUIiwKICAicGF0aCI6ICIvYXBpL2luc2lnaHRzL3RvZGF5IiwKICAic3RhdHVzIjogMjAwLAogICJmb3JjZWQiOiBmYWxzZSwKICAicHJvYmxlbXMiOiBbXQogfSwKIHsKICAib3AiOiAibGlzdE5vdGlmaWNhdGlvbnMiLAogICJtZXRob2QiOiAiR0VUIiwKICAicGF0aCI6ICIvYXBpL25vdGlmaWNhdGlvbnM/c3RhdHVzPWRyYWZ0JnBhZ2Vfc2l6ZT0xMDAiLAogICJzdGF0dXMiOiAyMDAsCiAgImZvcmNlZCI6IGZhbHNlLAogICJwcm9ibGVtcyI6IFtdCiB9LAogewogICJvcCI6ICJsaXN0T3JkZXJzIiwKICAibWV0aG9kIjogIkdFVCIsCiAgInBhdGgiOiAiL2FwaS9vcmRlcnM/c2NvcGU9dG9kYXkmcmlza19sZXZlbD1ISUdIJTJDTUVESVVNJnNvcnQ9cnVwZWVzX2F0X3Jpc2tfZGVzYyZwYWdlX3NpemU9MTAiLAogICJzdGF0dXMiOiAyMDAsCiAgImZvcmNlZCI6IGZhbHNlLAogICJwcm9ibGVtcyI6IFtdCiB9LAogewogICJvcCI6ICJsaXN0T3JkZXJzIiwKICAibWV0aG9kIjogIkdFVCIsCiAgInBhdGgiOiAiL2FwaS9vcmRlcnM/c2NvcGU9dG9kYXkmcmlza19sZXZlbD1ISUdIJTJDTUVESVVNJnNvcnQ9cnVwZWVzX2F0X3Jpc2tfZGVzYyZwYWdlX3NpemU9MTAiLAogICJzdGF0dXMiOiAyMDAsCiAgImZvcmNlZCI6IGZhbHNlLAogICJwcm9ibGVtcyI6IFtdCiB9LAogewogICJvcCI6ICJsaXN0T3JkZXJzIiwKICAibWV0aG9kIjogIkdFVCIsCiAgInBhdGgiOiAiL2FwaS9vcmRlcnM/c3RhdHVzPW5lZWRzX3JldmlldyZzb3J0PWR1ZV9hdF9hc2MmcGFnZV9zaXplPTUiLAogICJzdGF0dXMiOiAyMDAsCiAgImZvcmNlZCI6IGZhbHNlLAogICJwcm9ibGVtcyI6IFtdCiB9LAogewogICJvcCI6ICJsaXN0T3JkZXJzIiwKICAibWV0aG9kIjogIkdFVCIsCiAgInBhdGgiOiAiL2FwaS9vcmRlcnM/c3RhdHVzPWFsbG9jYXRpb25fYmxvY2tlZCZwYWdlX3NpemU9MSIsCiAgInN0YXR1cyI6IDIwMCwKICAiZm9yY2VkIjogZmFsc2UsCiAgInByb2JsZW1zIjogW10KIH0sCiB7CiAgIm9wIjogImdldEluc2lnaHRzU3VtbWFyeSIsCiAgIm1ldGhvZCI6ICJHRVQiLAogICJwYXRoIjogIi9hcGkvaW5zaWdodHMvc3VtbWFyeSIsCiAgInN0YXR1cyI6IDIwMCwKICAiZm9yY2VkIjogZmFsc2UsCiAgInByb2JsZW1zIjogW10KIH0sCiB7CiAgIm9wIjogImxpc3ROb3RpZmljYXRpb25zIiwKICAibWV0aG9kIjogIkdFVCIsCiAgInBhdGgiOiAiL2FwaS9ub3RpZmljYXRpb25zP3N0YXR1cz1kcmFmdCZwYWdlX3NpemU9MTAwIiwKICAic3RhdHVzIjogMjAwLAogICJmb3JjZWQiOiBmYWxzZSwKICAicHJvYmxlbXMiOiBbXQogfSwKIHsKICAib3AiOiAiZ2V0SW5zaWdodHNUb2RheSIsCiAgIm1ldGhvZCI6ICJHRVQiLAogICJwYXRoIjogIi9hcGkvaW5zaWdodHMvdG9kYXkiLAogICJzdGF0dXMiOiAyMDAsCiAgImZvcmNlZCI6IGZhbHNlLAogICJwcm9ibGVtcyI6IFtdCiB9LAogewogICJvcCI6ICJzaW11bGF0ZSIsCiAgIm1ldGhvZCI6ICJQT1NUIiwKICAicGF0aCI6ICIvYXBpL3NpbXVsYXRlIiwKICAic3RhdHVzIjogMjAwLAogICJmb3JjZWQiOiBmYWxzZSwKICAicHJvYmxlbXMiOiBbXQogfSwKIHsKICAib3AiOiAiZ2V0Q2FycmllclJlZ2lvbiIsCiAgIm1ldGhvZCI6ICJHRVQiLAogICJwYXRoIjogIi9hcGkvaW5zaWdodHMvY2Fycmllci1yZWdpb24iLAogICJzdGF0dXMiOiAyMDAsCiAgImZvcmNlZCI6IGZhbHNlLAogICJwcm9ibGVtcyI6IFtdCiB9LAogewogICJvcCI6ICJnZXRSZWZlcmVuY2UiLAogICJtZXRob2QiOiAiR0VUIiwKICAicGF0aCI6ICIvYXBpL3JlZmVyZW5jZSIsCiAgInN0YXR1cyI6IDIwMCwKICAiZm9yY2VkIjogZmFsc2UsCiAgInByb2JsZW1zIjogW10KIH0sCiB7CiAgIm9wIjogInNpbXVsYXRlIiwKICAibWV0aG9kIjogIlBPU1QiLAogICJwYXRoIjogIi9hcGkvc2ltdWxhdGUiLAogICJzdGF0dXMiOiAyMDAsCiAgImZvcmNlZCI6IGZhbHNlLAogICJwcm9ibGVtcyI6IFtdCiB9LAogewogICJvcCI6ICJnZXRNZSIsCiAgIm1ldGhvZCI6ICJHRVQiLAogICJwYXRoIjogIi9hcGkvYXV0aC9tZSIsCiAgInN0YXR1cyI6IDIwMCwKICAiZm9yY2VkIjogZmFsc2UsCiAgInByb2JsZW1zIjogW10KIH0sCiB7CiAgIm9wIjogImxpc3RSdWxlcyIsCiAgIm1ldGhvZCI6ICJHRVQiLAogICJwYXRoIjogIi9hcGkvcnVsZXMiLAogICJzdGF0dXMiOiAyMDAsCiAgImZvcmNlZCI6IGZhbHNlLAogICJwcm9ibGVtcyI6IFtdCiB9LAogewogICJvcCI6ICJnZXRIZWFsdGgiLAogICJtZXRob2QiOiAiR0VUIiwKICAicGF0aCI6ICIvYXBpL2hlYWx0aCIsCiAgInN0YXR1cyI6IDIwMCwKICAiZm9yY2VkIjogZmFsc2UsCiAgInByb2JsZW1zIjogW10KIH0KXQ=="
+                    },
+                    {
+                      "name": "video",
+                      "contentType": "video/webm",
+                      "path": "/Users/smantripragada/Hackathon 5.0/LastMileLabs/.forge/reports/integration/test-results/walk-S-14-login-session-ga-f75cf-n-in-cookie-flags-cs-agent-/video.webm"
+                    }
+                  ]
+                }
+              ],
+              "status": "expected"
+            }
+          ],
+          "id": "6311817d0e8983164e3b-b728461e53422e74fc4b",
+          "file": "walk.spec.mjs",
+          "line": 107,
+          "column": 1
+        },
+        {
+          "title": "S-12 client update link: describe → only listed fields → submit → thank you; reuse blocked; invalid link (client)",
+          "ok": true,
+          "tags": [],
+          "tests": [
+            {
+              "timeout": 120000,
+              "annotations": [
+                {
+                  "type": "video",
+                  "description": "S-12-client-update-link",
+                  "location": {
+                    "file": "/Users/smantripragada/Hackathon 5.0/LastMileLabs/tests/e2e/integration/walk.spec.mjs",
+                    "line": 132,
+                    "column": 1
+                  }
+                }
+              ],
+              "expectedStatus": "passed",
+              "projectId": "",
+              "projectName": "",
+              "results": [
+                {
+                  "workerIndex": 0,
+                  "parallelIndex": 0,
+                  "status": "passed",
+                  "duration": 1254,
+                  "errors": [],
+                  "stdout": [],
+                  "stderr": [],
+                  "retry": 0,
+                  "startTime": "2026-11-23T18:48:39.716Z",
+                  "annotations": [
+                    {
+                      "type": "video",
+                      "description": "S-12-client-update-link",
+                      "location": {
+                        "file": "/Users/smantripragada/Hackathon 5.0/LastMileLabs/tests/e2e/integration/walk.spec.mjs",
+                        "line": 132,
+                        "column": 1
+                      }
+                    }
+                  ],
+                  "attachments": [
+                    {
+                      "name": "screenshot",
+                      "contentType": "image/png",
+                      "path": "/Users/smantripragada/Hackathon 5.0/LastMileLabs/.forge/reports/integration/test-results/walk-S-12-client-update-li-b3d41-locked-invalid-link-client-/test-finished-1.png"
+                    },
+                    {
+                      "name": "api-calls.json",
+                      "contentType": "application/json",
+                      "body": "WwogewogICJvcCI6ICJkZXNjcmliZVVwZGF0ZVRva2VuIiwKICAibWV0aG9kIjogIkdFVCIsCiAgInBhdGgiOiAiL2FwaS9wdWJsaWMvdXBkYXRlLzx0b2tlbj4iLAogICJzdGF0dXMiOiAyMDAsCiAgImZvcmNlZCI6IGZhbHNlLAogICJwcm9ibGVtcyI6IFtdCiB9LAogewogICJvcCI6ICJzdWJtaXRVcGRhdGVUb2tlbiIsCiAgIm1ldGhvZCI6ICJQT1NUIiwKICAicGF0aCI6ICIvYXBpL3B1YmxpYy91cGRhdGUvPHRva2VuPiIsCiAgInN0YXR1cyI6IDIwMCwKICAiZm9yY2VkIjogZmFsc2UsCiAgInByb2JsZW1zIjogW10KIH0sCiB7CiAgIm9wIjogImRlc2NyaWJlVXBkYXRlVG9rZW4iLAogICJtZXRob2QiOiAiR0VUIiwKICAicGF0aCI6ICIvYXBpL3B1YmxpYy91cGRhdGUvPHRva2VuPiIsCiAgInN0YXR1cyI6IDQxMCwKICAiZm9yY2VkIjogZmFsc2UsCiAgInByb2JsZW1zIjogW10KIH0sCiB7CiAgIm9wIjogImRlc2NyaWJlVXBkYXRlVG9rZW4iLAogICJtZXRob2QiOiAiR0VUIiwKICAicGF0aCI6ICIvYXBpL3B1YmxpYy91cGRhdGUvPHRva2VuPiIsCiAgInN0YXR1cyI6IDQwMSwKICAiZm9yY2VkIjogZmFsc2UsCiAgInByb2JsZW1zIjogW10KIH0KXQ=="
+                    },
+                    {
+                      "name": "video",
+                      "contentType": "video/webm",
+                      "path": "/Users/smantripragada/Hackathon 5.0/LastMileLabs/.forge/reports/integration/test-results/walk-S-12-client-update-li-b3d41-locked-invalid-link-client-/video.webm"
+                    }
+                  ]
+                }
+              ],
+              "status": "expected"
+            }
+          ],
+          "id": "6311817d0e8983164e3b-765bda24ea540f8ae7fb",
+          "file": "walk.spec.mjs",
+          "line": 132,
+          "column": 1
+        },
+        {
+          "title": "S-01 dashboard: today KPIs, at-risk orders, summary, heatmap, LLM-degraded banner (cs_agent)",
+          "ok": true,
+          "tags": [],
+          "tests": [
+            {
+              "timeout": 120000,
+              "annotations": [
+                {
+                  "type": "video",
+                  "description": "S-01-dashboard",
+                  "location": {
+                    "file": "/Users/smantripragada/Hackathon 5.0/LastMileLabs/tests/e2e/integration/walk.spec.mjs",
+                    "line": 157,
+                    "column": 1
+                  }
+                }
+              ],
+              "expectedStatus": "passed",
+              "projectId": "",
+              "projectName": "",
+              "results": [
+                {
+                  "workerIndex": 0,
+                  "parallelIndex": 0,
+                  "status": "passed",
+                  "duration": 1285,
+                  "errors": [],
+                  "stdout": [],
+                  "stderr": [],
+                  "retry": 0,
+                  "startTime": "2026-11-23T18:48:40.975Z",
+                  "annotations": [
+                    {
+                      "type": "video",
+                      "description": "S-01-dashboard",
+                      "location": {
+                        "file": "/Users/smantripragada/Hackathon 5.0/LastMileLabs/tests/e2e/integration/walk.spec.mjs",
+                        "line": 157,
+                        "column": 1
+                      }
+                    }
+                  ],
+                  "attachments": [
+                    {
+                      "name": "screenshot",
+                      "contentType": "image/png",
+                      "path": "/Users/smantripragada/Hackathon 5.0/LastMileLabs/.forge/reports/integration/test-results/walk-S-01-dashboard-today--ecdc8-M-degraded-banner-cs-agent-/test-finished-1.png"
+                    },
+                    {
+                      "name": "api-calls.json",
+                      "contentType": "application/json",
+                      "body": "WwogewogICJvcCI6ICJsaXN0T3JkZXJzIiwKICAibWV0aG9kIjogIkdFVCIsCiAgInBhdGgiOiAiL2FwaS9vcmRlcnM/c3RhdHVzPW5lZWRzX3JldmlldyZzb3J0PWR1ZV9hdF9hc2MmcGFnZV9zaXplPTUiLAogICJzdGF0dXMiOiAyMDAsCiAgImZvcmNlZCI6IGZhbHNlLAogICJwcm9ibGVtcyI6IFtdCiB9LAogewogICJvcCI6ICJnZXRJbnNpZ2h0c1RvZGF5IiwKICAibWV0aG9kIjogIkdFVCIsCiAgInBhdGgiOiAiL2FwaS9pbnNpZ2h0cy90b2RheSIsCiAgInN0YXR1cyI6IDIwMCwKICAiZm9yY2VkIjogZmFsc2UsCiAgInByb2JsZW1zIjogW10KIH0sCiB7CiAgIm9wIjogImxpc3RPcmRlcnMiLAogICJtZXRob2QiOiAiR0VUIiwKICAicGF0aCI6ICIvYXBpL29yZGVycz9zdGF0dXM9YWxsb2NhdGlvbl9ibG9ja2VkJnBhZ2Vfc2l6ZT0xIiwKICAic3RhdHVzIjogMjAwLAogICJmb3JjZWQiOiBmYWxzZSwKICAicHJvYmxlbXMiOiBbXQogfSwKIHsKICAib3AiOiAiZ2V0SW5zaWdodHNTdW1tYXJ5IiwKICAibWV0aG9kIjogIkdFVCIsCiAgInBhdGgiOiAiL2FwaS9pbnNpZ2h0cy9zdW1tYXJ5IiwKICAic3RhdHVzIjogMjAwLAogICJmb3JjZWQiOiBmYWxzZSwKICAicHJvYmxlbXMiOiBbXQogfSwKIHsKICAib3AiOiAiZ2V0Q2FycmllclJlZ2lvbiIsCiAgIm1ldGhvZCI6ICJHRVQiLAogICJwYXRoIjogIi9hcGkvaW5zaWdodHMvY2Fycmllci1yZWdpb24iLAogICJzdGF0dXMiOiAyMDAsCiAgImZvcmNlZCI6IGZhbHNlLAogICJwcm9ibGVtcyI6IFtdCiB9LAogewogICJvcCI6ICJnZXRSZWZlcmVuY2UiLAogICJtZXRob2QiOiAiR0VUIiwKICAicGF0aCI6ICIvYXBpL3JlZmVyZW5jZSIsCiAgInN0YXR1cyI6IDIwMCwKICAiZm9yY2VkIjogZmFsc2UsCiAgInByb2JsZW1zIjogW10KIH0sCiB7CiAgIm9wIjogImxpc3RPcmRlcnMiLAogICJtZXRob2QiOiAiR0VUIiwKICAicGF0aCI6ICIvYXBpL29yZGVycz9zY29wZT10b2RheSZyaXNrX2xldmVsPUhJR0glMkNNRURJVU0mc29ydD1ydXBlZXNfYXRfcmlza19kZXNjJnBhZ2Vfc2l6ZT0xMCIsCiAgInN0YXR1cyI6IDIwMCwKICAiZm9yY2VkIjogZmFsc2UsCiAgInByb2JsZW1zIjogW10KIH0sCiB7CiAgIm9wIjogImxpc3ROb3RpZmljYXRpb25zIiwKICAibWV0aG9kIjogIkdFVCIsCiAgInBhdGgiOiAiL2FwaS9ub3RpZmljYXRpb25zP3N0YXR1cz1kcmFmdCZwYWdlX3NpemU9MTAwIiwKICAic3RhdHVzIjogMjAwLAogICJmb3JjZWQiOiBmYWxzZSwKICAicHJvYmxlbXMiOiBbXQogfSwKIHsKICAib3AiOiAibGlzdFJ1bGVzIiwKICAibWV0aG9kIjogIkdFVCIsCiAgInBhdGgiOiAiL2FwaS9ydWxlcyIsCiAgInN0YXR1cyI6IDIwMCwKICAiZm9yY2VkIjogZmFsc2UsCiAgInByb2JsZW1zIjogW10KIH0sCiB7CiAgIm9wIjogImdldE1lIiwKICAibWV0aG9kIjogIkdFVCIsCiAgInBhdGgiOiAiL2FwaS9hdXRoL21lIiwKICAic3RhdHVzIjogMjAwLAogICJmb3JjZWQiOiBmYWxzZSwKICAicHJvYmxlbXMiOiBbXQogfSwKIHsKICAib3AiOiAic2ltdWxhdGUiLAogICJtZXRob2QiOiAiUE9TVCIsCiAgInBhdGgiOiAiL2FwaS9zaW11bGF0ZSIsCiAgInN0YXR1cyI6IDIwMCwKICAiZm9yY2VkIjogZmFsc2UsCiAgInByb2JsZW1zIjogW10KIH0sCiB7CiAgIm9wIjogInNpbXVsYXRlIiwKICAibWV0aG9kIjogIlBPU1QiLAogICJwYXRoIjogIi9hcGkvc2ltdWxhdGUiLAogICJzdGF0dXMiOiAyMDAsCiAgImZvcmNlZCI6IGZhbHNlLAogICJwcm9ibGVtcyI6IFtdCiB9LAogewogICJvcCI6ICJnZXRIZWFsdGgiLAogICJtZXRob2QiOiAiR0VUIiwKICAicGF0aCI6ICIvYXBpL2hlYWx0aCIsCiAgInN0YXR1cyI6IDIwMCwKICAiZm9yY2VkIjogZmFsc2UsCiAgInByb2JsZW1zIjogW10KIH0KXQ=="
+                    },
+                    {
+                      "name": "video",
+                      "contentType": "video/webm",
+                      "path": "/Users/smantripragada/Hackathon 5.0/LastMileLabs/.forge/reports/integration/test-results/walk-S-01-dashboard-today--ecdc8-M-degraded-banner-cs-agent-/video.webm"
+                    }
+                  ]
+                }
+              ],
+              "status": "expected"
+            }
+          ],
+          "id": "6311817d0e8983164e3b-4b82ee4cb6ee12e409a3",
+          "file": "walk.spec.mjs",
+          "line": 157,
+          "column": 1
+        },
+        {
+          "title": "S-04 order detail from a dashboard row: parsed fields with provenance, audit timeline, not-found (cs_agent)",
+          "ok": true,
+          "tags": [],
+          "tests": [
+            {
+              "timeout": 120000,
+              "annotations": [
+                {
+                  "type": "video",
+                  "description": "S-04-order-detail",
+                  "location": {
+                    "file": "/Users/smantripragada/Hackathon 5.0/LastMileLabs/tests/e2e/integration/walk.spec.mjs",
+                    "line": 169,
+                    "column": 1
+                  }
+                }
+              ],
+              "expectedStatus": "passed",
+              "projectId": "",
+              "projectName": "",
+              "results": [
+                {
+                  "workerIndex": 0,
+                  "parallelIndex": 0,
+                  "status": "passed",
+                  "duration": 1259,
+                  "errors": [],
+                  "stdout": [],
+                  "stderr": [],
+                  "retry": 0,
+                  "startTime": "2026-11-23T18:48:42.266Z",
+                  "annotations": [
+                    {
+                      "type": "video",
+                      "description": "S-04-order-detail",
+                      "location": {
+                        "file": "/Users/smantripragada/Hackathon 5.0/LastMileLabs/tests/e2e/integration/walk.spec.mjs",
+                        "line": 169,
+                        "column": 1
+                      }
+                    }
+                  ],
+                  "attachments": [
+                    {
+                      "name": "screenshot",
+                      "contentType": "image/png",
+                      "path": "/Users/smantripragada/Hackathon 5.0/LastMileLabs/.forge/reports/integration/test-results/walk-S-04-order-detail-fro-d4a31-imeline-not-found-cs-agent-/test-finished-1.png"
+                    },
+                    {
+                      "name": "api-calls.json",
+                      "contentType": "application/json",
+                      "body": "WwogewogICJvcCI6ICJnZXRJbnNpZ2h0c1RvZGF5IiwKICAibWV0aG9kIjogIkdFVCIsCiAgInBhdGgiOiAiL2FwaS9pbnNpZ2h0cy90b2RheSIsCiAgInN0YXR1cyI6IDIwMCwKICAiZm9yY2VkIjogZmFsc2UsCiAgInByb2JsZW1zIjogW10KIH0sCiB7CiAgIm9wIjogImxpc3RPcmRlcnMiLAogICJtZXRob2QiOiAiR0VUIiwKICAicGF0aCI6ICIvYXBpL29yZGVycz9zY29wZT10b2RheSZyaXNrX2xldmVsPUhJR0glMkNNRURJVU0mc29ydD1ydXBlZXNfYXRfcmlza19kZXNjJnBhZ2Vfc2l6ZT0xMCIsCiAgInN0YXR1cyI6IDIwMCwKICAiZm9yY2VkIjogZmFsc2UsCiAgInByb2JsZW1zIjogW10KIH0sCiB7CiAgIm9wIjogImxpc3RPcmRlcnMiLAogICJtZXRob2QiOiAiR0VUIiwKICAicGF0aCI6ICIvYXBpL29yZGVycz9zdGF0dXM9YWxsb2NhdGlvbl9ibG9ja2VkJnBhZ2Vfc2l6ZT0xIiwKICAic3RhdHVzIjogMjAwLAogICJmb3JjZWQiOiBmYWxzZSwKICAicHJvYmxlbXMiOiBbXQogfSwKIHsKICAib3AiOiAiZ2V0SW5zaWdodHNTdW1tYXJ5IiwKICAibWV0aG9kIjogIkdFVCIsCiAgInBhdGgiOiAiL2FwaS9pbnNpZ2h0cy9zdW1tYXJ5IiwKICAic3RhdHVzIjogMjAwLAogICJmb3JjZWQiOiBmYWxzZSwKICAicHJvYmxlbXMiOiBbXQogfSwKIHsKICAib3AiOiAibGlzdE9yZGVycyIsCiAgIm1ldGhvZCI6ICJHRVQiLAogICJwYXRoIjogIi9hcGkvb3JkZXJzP3N0YXR1cz1uZWVkc19yZXZpZXcmc29ydD1kdWVfYXRfYXNjJnBhZ2Vfc2l6ZT01IiwKICAic3RhdHVzIjogMjAwLAogICJmb3JjZWQiOiBmYWxzZSwKICAicHJvYmxlbXMiOiBbXQogfSwKIHsKICAib3AiOiAibGlzdE5vdGlmaWNhdGlvbnMiLAogICJtZXRob2QiOiAiR0VUIiwKICAicGF0aCI6ICIvYXBpL25vdGlmaWNhdGlvbnM/c3RhdHVzPWRyYWZ0JnBhZ2Vfc2l6ZT0xMDAiLAogICJzdGF0dXMiOiAyMDAsCiAgImZvcmNlZCI6IGZhbHNlLAogICJwcm9ibGVtcyI6IFtdCiB9LAogewogICJvcCI6ICJnZXRDYXJyaWVyUmVnaW9uIiwKICAibWV0aG9kIjogIkdFVCIsCiAgInBhdGgiOiAiL2FwaS9pbnNpZ2h0cy9jYXJyaWVyLXJlZ2lvbiIsCiAgInN0YXR1cyI6IDIwMCwKICAiZm9yY2VkIjogZmFsc2UsCiAgInByb2JsZW1zIjogW10KIH0sCiB7CiAgIm9wIjogImdldFJlZmVyZW5jZSIsCiAgIm1ldGhvZCI6ICJHRVQiLAogICJwYXRoIjogIi9hcGkvcmVmZXJlbmNlIiwKICAic3RhdHVzIjogMjAwLAogICJmb3JjZWQiOiBmYWxzZSwKICAicHJvYmxlbXMiOiBbXQogfSwKIHsKICAib3AiOiAibGlzdFJ1bGVzIiwKICAibWV0aG9kIjogIkdFVCIsCiAgInBhdGgiOiAiL2FwaS9ydWxlcyIsCiAgInN0YXR1cyI6IDIwMCwKICAiZm9yY2VkIjogZmFsc2UsCiAgInByb2JsZW1zIjogW10KIH0sCiB7CiAgIm9wIjogImdldE1lIiwKICAibWV0aG9kIjogIkdFVCIsCiAgInBhdGgiOiAiL2FwaS9hdXRoL21lIiwKICAic3RhdHVzIjogMjAwLAogICJmb3JjZWQiOiBmYWxzZSwKICAicHJvYmxlbXMiOiBbXQogfSwKIHsKICAib3AiOiAic2ltdWxhdGUiLAogICJtZXRob2QiOiAiUE9TVCIsCiAgInBhdGgiOiAiL2FwaS9zaW11bGF0ZSIsCiAgInN0YXR1cyI6IDIwMCwKICAiZm9yY2VkIjogZmFsc2UsCiAgInByb2JsZW1zIjogW10KIH0sCiB7CiAgIm9wIjogInNpbXVsYXRlIiwKICAibWV0aG9kIjogIlBPU1QiLAogICJwYXRoIjogIi9hcGkvc2ltdWxhdGUiLAogICJzdGF0dXMiOiAyMDAsCiAgImZvcmNlZCI6IGZhbHNlLAogICJwcm9ibGVtcyI6IFtdCiB9LAogewogICJvcCI6ICJnZXRIZWFsdGgiLAogICJtZXRob2QiOiAiR0VUIiwKICAicGF0aCI6ICIvYXBpL2hlYWx0aCIsCiAgInN0YXR1cyI6IDIwMCwKICAiZm9yY2VkIjogZmFsc2UsCiAgInByb2JsZW1zIjogW10KIH0sCiB7CiAgIm9wIjogImdldE9yZGVyIiwKICAibWV0aG9kIjogIkdFVCIsCiAgInBhdGgiOiAiL2FwaS9vcmRlcnMvT1JELTIwMjYxMTIzLTAwMTEiLAogICJzdGF0dXMiOiAyMDAsCiAgImZvcmNlZCI6IGZhbHNlLAogICJwcm9ibGVtcyI6IFtdCiB9LAogewogICJvcCI6ICJsaXN0QXVkaXQiLAogICJtZXRob2QiOiAiR0VUIiwKICAicGF0aCI6ICIvYXBpL2F1ZGl0P2VudGl0eV90eXBlPW9yZGVyJmVudGl0eV9pZD1PUkQtMjAyNjExMjMtMDAxMSZwYWdlX3NpemU9NTAiLAogICJzdGF0dXMiOiAyMDAsCiAgImZvcmNlZCI6IGZhbHNlLAogICJwcm9ibGVtcyI6IFtdCiB9LAogewogICJvcCI6ICJnZXRNZSIsCiAgIm1ldGhvZCI6ICJHRVQiLAogICJwYXRoIjogIi9hcGkvYXV0aC9tZSIsCiAgInN0YXR1cyI6IDIwMCwKICAiZm9yY2VkIjogZmFsc2UsCiAgInByb2JsZW1zIjogW10KIH0sCiB7CiAgIm9wIjogImdldE9yZGVyIiwKICAibWV0aG9kIjogIkdFVCIsCiAgInBhdGgiOiAiL2FwaS9vcmRlcnMvT1JELTIwOTkxMjMxLTk5OTkiLAogICJzdGF0dXMiOiA0MDQsCiAgImZvcmNlZCI6IGZhbHNlLAogICJwcm9ibGVtcyI6IFtdCiB9LAogewogICJvcCI6ICJnZXRIZWFsdGgiLAogICJtZXRob2QiOiAiR0VUIiwKICAicGF0aCI6ICIvYXBpL2hlYWx0aCIsCiAgInN0YXR1cyI6IDIwMCwKICAiZm9yY2VkIjogZmFsc2UsCiAgInByb2JsZW1zIjogW10KIH0sCiB7CiAgIm9wIjogImdldEluc2lnaHRzVG9kYXkiLAogICJtZXRob2QiOiAiR0VUIiwKICAicGF0aCI6ICIvYXBpL2luc2lnaHRzL3RvZGF5IiwKICAic3RhdHVzIjogMjAwLAogICJmb3JjZWQiOiBmYWxzZSwKICAicHJvYmxlbXMiOiBbXQogfQpd"
+                    },
+                    {
+                      "name": "video",
+                      "contentType": "video/webm",
+                      "path": "/Users/smantripragada/Hackathon 5.0/LastMileLabs/.forge/reports/integration/test-results/walk-S-04-order-detail-fro-d4a31-imeline-not-found-cs-agent-/video.webm"
+                    }
+                  ]
+                }
+              ],
+              "status": "expected"
+            }
+          ],
+          "id": "6311817d0e8983164e3b-2ec12480f242c3f06431",
+          "file": "walk.spec.mjs",
+          "line": 169,
+          "column": 1
+        },
+        {
+          "title": "S-02 orders list: server-side search, paging and status filter (cs_agent)",
+          "ok": true,
+          "tags": [],
+          "tests": [
+            {
+              "timeout": 120000,
+              "annotations": [
+                {
+                  "type": "video",
+                  "description": "S-02-orders-search-paging",
+                  "location": {
+                    "file": "/Users/smantripragada/Hackathon 5.0/LastMileLabs/tests/e2e/integration/walk.spec.mjs",
+                    "line": 185,
+                    "column": 1
+                  }
+                }
+              ],
+              "expectedStatus": "passed",
+              "projectId": "",
+              "projectName": "",
+              "results": [
+                {
+                  "workerIndex": 0,
+                  "parallelIndex": 0,
+                  "status": "passed",
+                  "duration": 2888,
+                  "errors": [],
+                  "stdout": [],
+                  "stderr": [],
+                  "retry": 0,
+                  "startTime": "2026-11-23T18:48:43.530Z",
+                  "annotations": [
+                    {
+                      "type": "video",
+                      "description": "S-02-orders-search-paging",
+                      "location": {
+                        "file": "/Users/smantripragada/Hackathon 5.0/LastMileLabs/tests/e2e/integration/walk.spec.mjs",
+                        "line": 185,
+                        "column": 1
+                      }
+                    }
+                  ],
+                  "attachments": [
+                    {
+                      "name": "screenshot",
+                      "contentType": "image/png",
+                      "path": "/Users/smantripragada/Hackathon 5.0/LastMileLabs/.forge/reports/integration/test-results/walk-S-02-orders-list-serv-a90b5-and-status-filter-cs-agent-/test-finished-1.png"
+                    },
+                    {
+                      "name": "api-calls.json",
+                      "contentType": "application/json",
+                      "body": "WwogewogICJvcCI6ICJnZXRJbnNpZ2h0c1RvZGF5IiwKICAibWV0aG9kIjogIkdFVCIsCiAgInBhdGgiOiAiL2FwaS9pbnNpZ2h0cy90b2RheSIsCiAgInN0YXR1cyI6IDIwMCwKICAiZm9yY2VkIjogZmFsc2UsCiAgInByb2JsZW1zIjogW10KIH0sCiB7CiAgIm9wIjogImxpc3RPcmRlcnMiLAogICJtZXRob2QiOiAiR0VUIiwKICAicGF0aCI6ICIvYXBpL29yZGVycz9zY29wZT10b2RheSZyaXNrX2xldmVsPUhJR0glMkNNRURJVU0mc29ydD1ydXBlZXNfYXRfcmlza19kZXNjJnBhZ2Vfc2l6ZT0xMCIsCiAgInN0YXR1cyI6IDIwMCwKICAiZm9yY2VkIjogZmFsc2UsCiAgInByb2JsZW1zIjogW10KIH0sCiB7CiAgIm9wIjogImdldEluc2lnaHRzU3VtbWFyeSIsCiAgIm1ldGhvZCI6ICJHRVQiLAogICJwYXRoIjogIi9hcGkvaW5zaWdodHMvc3VtbWFyeSIsCiAgInN0YXR1cyI6IDIwMCwKICAiZm9yY2VkIjogZmFsc2UsCiAgInByb2JsZW1zIjogW10KIH0sCiB7CiAgIm9wIjogImxpc3RPcmRlcnMiLAogICJtZXRob2QiOiAiR0VUIiwKICAicGF0aCI6ICIvYXBpL29yZGVycz9zdGF0dXM9bmVlZHNfcmV2aWV3JnNvcnQ9ZHVlX2F0X2FzYyZwYWdlX3NpemU9NSIsCiAgInN0YXR1cyI6IDIwMCwKICAiZm9yY2VkIjogZmFsc2UsCiAgInByb2JsZW1zIjogW10KIH0sCiB7CiAgIm9wIjogImxpc3RPcmRlcnMiLAogICJtZXRob2QiOiAiR0VUIiwKICAicGF0aCI6ICIvYXBpL29yZGVycz9zdGF0dXM9YWxsb2NhdGlvbl9ibG9ja2VkJnBhZ2Vfc2l6ZT0xIiwKICAic3RhdHVzIjogMjAwLAogICJmb3JjZWQiOiBmYWxzZSwKICAicHJvYmxlbXMiOiBbXQogfSwKIHsKICAib3AiOiAibGlzdE5vdGlmaWNhdGlvbnMiLAogICJtZXRob2QiOiAiR0VUIiwKICAicGF0aCI6ICIvYXBpL25vdGlmaWNhdGlvbnM/c3RhdHVzPWRyYWZ0JnBhZ2Vfc2l6ZT0xMDAiLAogICJzdGF0dXMiOiAyMDAsCiAgImZvcmNlZCI6IGZhbHNlLAogICJwcm9ibGVtcyI6IFtdCiB9LAogewogICJvcCI6ICJnZXRDYXJyaWVyUmVnaW9uIiwKICAibWV0aG9kIjogIkdFVCIsCiAgInBhdGgiOiAiL2FwaS9pbnNpZ2h0cy9jYXJyaWVyLXJlZ2lvbiIsCiAgInN0YXR1cyI6IDIwMCwKICAiZm9yY2VkIjogZmFsc2UsCiAgInByb2JsZW1zIjogW10KIH0sCiB7CiAgIm9wIjogImdldFJlZmVyZW5jZSIsCiAgIm1ldGhvZCI6ICJHRVQiLAogICJwYXRoIjogIi9hcGkvcmVmZXJlbmNlIiwKICAic3RhdHVzIjogMjAwLAogICJmb3JjZWQiOiBmYWxzZSwKICAicHJvYmxlbXMiOiBbXQogfSwKIHsKICAib3AiOiAic2ltdWxhdGUiLAogICJtZXRob2QiOiAiUE9TVCIsCiAgInBhdGgiOiAiL2FwaS9zaW11bGF0ZSIsCiAgInN0YXR1cyI6IDIwMCwKICAiZm9yY2VkIjogZmFsc2UsCiAgInByb2JsZW1zIjogW10KIH0sCiB7CiAgIm9wIjogInNpbXVsYXRlIiwKICAibWV0aG9kIjogIlBPU1QiLAogICJwYXRoIjogIi9hcGkvc2ltdWxhdGUiLAogICJzdGF0dXMiOiAyMDAsCiAgImZvcmNlZCI6IGZhbHNlLAogICJwcm9ibGVtcyI6IFtdCiB9LAogewogICJvcCI6ICJnZXRIZWFsdGgiLAogICJtZXRob2QiOiAiR0VUIiwKICAicGF0aCI6ICIvYXBpL2hlYWx0aCIsCiAgInN0YXR1cyI6IDIwMCwKICAiZm9yY2VkIjogZmFsc2UsCiAgInByb2JsZW1zIjogW10KIH0sCiB7CiAgIm9wIjogImxpc3RSdWxlcyIsCiAgIm1ldGhvZCI6ICJHRVQiLAogICJwYXRoIjogIi9hcGkvcnVsZXMiLAogICJzdGF0dXMiOiAyMDAsCiAgImZvcmNlZCI6IGZhbHNlLAogICJwcm9ibGVtcyI6IFtdCiB9LAogewogICJvcCI6ICJnZXRNZSIsCiAgIm1ldGhvZCI6ICJHRVQiLAogICJwYXRoIjogIi9hcGkvYXV0aC9tZSIsCiAgInN0YXR1cyI6IDIwMCwKICAiZm9yY2VkIjogZmFsc2UsCiAgInByb2JsZW1zIjogW10KIH0sCiB7CiAgIm9wIjogImdldE1lIiwKICAibWV0aG9kIjogIkdFVCIsCiAgInBhdGgiOiAiL2FwaS9hdXRoL21lIiwKICAic3RhdHVzIjogMjAwLAogICJmb3JjZWQiOiBmYWxzZSwKICAicHJvYmxlbXMiOiBbXQogfSwKIHsKICAib3AiOiAiZ2V0SGVhbHRoIiwKICAibWV0aG9kIjogIkdFVCIsCiAgInBhdGgiOiAiL2FwaS9oZWFsdGgiLAogICJzdGF0dXMiOiAyMDAsCiAgImZvcmNlZCI6IGZhbHNlLAogICJwcm9ibGVtcyI6IFtdCiB9LAogewogICJvcCI6ICJnZXRJbnNpZ2h0c1RvZGF5IiwKICAibWV0aG9kIjogIkdFVCIsCiAgInBhdGgiOiAiL2FwaS9pbnNpZ2h0cy90b2RheSIsCiAgInN0YXR1cyI6IDIwMCwKICAiZm9yY2VkIjogZmFsc2UsCiAgInByb2JsZW1zIjogW10KIH0sCiB7CiAgIm9wIjogImxpc3RPcmRlcnMiLAogICJtZXRob2QiOiAiR0VUIiwKICAicGF0aCI6ICIvYXBpL29yZGVycz9zb3J0PXJlY2VpdmVkX2Rlc2MmcGFnZT0xJnBhZ2Vfc2l6ZT0yNSIsCiAgInN0YXR1cyI6IDIwMCwKICAiZm9yY2VkIjogZmFsc2UsCiAgInByb2JsZW1zIjogW10KIH0sCiB7CiAgIm9wIjogImxpc3RPcmRlcnMiLAogICJtZXRob2QiOiAiR0VUIiwKICAicGF0aCI6ICIvYXBpL29yZGVycz9zb3J0PXJlY2VpdmVkX2Rlc2MmcGFnZT0xJnBhZ2Vfc2l6ZT0yNSZxPUJlbmdhbCIsCiAgInN0YXR1cyI6IDIwMCwKICAiZm9yY2VkIjogZmFsc2UsCiAgInByb2JsZW1zIjogW10KIH0sCiB7CiAgIm9wIjogImxpc3RPcmRlcnMiLAogICJtZXRob2QiOiAiR0VUIiwKICAicGF0aCI6ICIvYXBpL29yZGVycz9zb3J0PXJlY2VpdmVkX2Rlc2MmcGFnZT0yJnBhZ2Vfc2l6ZT0yNSIsCiAgInN0YXR1cyI6IDIwMCwKICAiZm9yY2VkIjogZmFsc2UsCiAgInByb2JsZW1zIjogW10KIH0sCiB7CiAgIm9wIjogImxpc3RPcmRlcnMiLAogICJtZXRob2QiOiAiR0VUIiwKICAicGF0aCI6ICIvYXBpL29yZGVycz9zb3J0PXJlY2VpdmVkX2Rlc2MmcGFnZT0xJnBhZ2Vfc2l6ZT0yNSZzdGF0dXM9bmVlZHNfcmV2aWV3IiwKICAic3RhdHVzIjogMjAwLAogICJmb3JjZWQiOiBmYWxzZSwKICAicHJvYmxlbXMiOiBbXQogfQpd"
+                    },
+                    {
+                      "name": "video",
+                      "contentType": "video/webm",
+                      "path": "/Users/smantripragada/Hackathon 5.0/LastMileLabs/.forge/reports/integration/test-results/walk-S-02-orders-list-serv-a90b5-and-status-filter-cs-agent-/video.webm"
+                    }
+                  ]
+                }
+              ],
+              "status": "expected"
+            }
+          ],
+          "id": "6311817d0e8983164e3b-10fd3272909fef6214ee",
+          "file": "walk.spec.mjs",
+          "line": 185,
+          "column": 1
+        },
+        {
+          "title": "S-03 free-text intake: client combobox, parse and score → needs_review with missing fields (cs_agent)",
+          "ok": true,
+          "tags": [],
+          "tests": [
+            {
+              "timeout": 120000,
+              "annotations": [
+                {
+                  "type": "video",
+                  "description": "S-03-free-text-intake",
+                  "location": {
+                    "file": "/Users/smantripragada/Hackathon 5.0/LastMileLabs/tests/e2e/integration/walk.spec.mjs",
+                    "line": 205,
+                    "column": 1
+                  }
+                }
+              ],
+              "expectedStatus": "passed",
+              "projectId": "",
+              "projectName": "",
+              "results": [
+                {
+                  "workerIndex": 0,
+                  "parallelIndex": 0,
+                  "status": "passed",
+                  "duration": 1046,
+                  "errors": [],
+                  "stdout": [],
+                  "stderr": [],
+                  "retry": 0,
+                  "startTime": "2026-11-23T18:48:46.421Z",
+                  "annotations": [
+                    {
+                      "type": "video",
+                      "description": "S-03-free-text-intake",
+                      "location": {
+                        "file": "/Users/smantripragada/Hackathon 5.0/LastMileLabs/tests/e2e/integration/walk.spec.mjs",
+                        "line": 205,
+                        "column": 1
+                      }
+                    }
+                  ],
+                  "attachments": [
+                    {
+                      "name": "screenshot",
+                      "contentType": "image/png",
+                      "path": "/Users/smantripragada/Hackathon 5.0/LastMileLabs/.forge/reports/integration/test-results/walk-S-03-free-text-intake-8fd56-th-missing-fields-cs-agent-/test-finished-1.png"
+                    },
+                    {
+                      "name": "api-calls.json",
+                      "contentType": "application/json",
+                      "body": "WwogewogICJvcCI6ICJsaXN0T3JkZXJzIiwKICAibWV0aG9kIjogIkdFVCIsCiAgInBhdGgiOiAiL2FwaS9vcmRlcnM/c2NvcGU9dG9kYXkmcmlza19sZXZlbD1ISUdIJTJDTUVESVVNJnNvcnQ9cnVwZWVzX2F0X3Jpc2tfZGVzYyZwYWdlX3NpemU9MTAiLAogICJzdGF0dXMiOiAyMDAsCiAgImZvcmNlZCI6IGZhbHNlLAogICJwcm9ibGVtcyI6IFtdCiB9LAogewogICJvcCI6ICJsaXN0T3JkZXJzIiwKICAibWV0aG9kIjogIkdFVCIsCiAgInBhdGgiOiAiL2FwaS9vcmRlcnM/c3RhdHVzPW5lZWRzX3JldmlldyZzb3J0PWR1ZV9hdF9hc2MmcGFnZV9zaXplPTUiLAogICJzdGF0dXMiOiAyMDAsCiAgImZvcmNlZCI6IGZhbHNlLAogICJwcm9ibGVtcyI6IFtdCiB9LAogewogICJvcCI6ICJsaXN0T3JkZXJzIiwKICAibWV0aG9kIjogIkdFVCIsCiAgInBhdGgiOiAiL2FwaS9vcmRlcnM/c3RhdHVzPWFsbG9jYXRpb25fYmxvY2tlZCZwYWdlX3NpemU9MSIsCiAgInN0YXR1cyI6IDIwMCwKICAiZm9yY2VkIjogZmFsc2UsCiAgInByb2JsZW1zIjogW10KIH0sCiB7CiAgIm9wIjogImdldEluc2lnaHRzU3VtbWFyeSIsCiAgIm1ldGhvZCI6ICJHRVQiLAogICJwYXRoIjogIi9hcGkvaW5zaWdodHMvc3VtbWFyeSIsCiAgInN0YXR1cyI6IDIwMCwKICAiZm9yY2VkIjogZmFsc2UsCiAgInByb2JsZW1zIjogW10KIH0sCiB7CiAgIm9wIjogImdldEluc2lnaHRzVG9kYXkiLAogICJtZXRob2QiOiAiR0VUIiwKICAicGF0aCI6ICIvYXBpL2luc2lnaHRzL3RvZGF5IiwKICAic3RhdHVzIjogMjAwLAogICJmb3JjZWQiOiBmYWxzZSwKICAicHJvYmxlbXMiOiBbXQogfSwKIHsKICAib3AiOiAibGlzdE5vdGlmaWNhdGlvbnMiLAogICJtZXRob2QiOiAiR0VUIiwKICAicGF0aCI6ICIvYXBpL25vdGlmaWNhdGlvbnM/c3RhdHVzPWRyYWZ0JnBhZ2Vfc2l6ZT0xMDAiLAogICJzdGF0dXMiOiAyMDAsCiAgImZvcmNlZCI6IGZhbHNlLAogICJwcm9ibGVtcyI6IFtdCiB9LAogewogICJvcCI6ICJnZXRDYXJyaWVyUmVnaW9uIiwKICAibWV0aG9kIjogIkdFVCIsCiAgInBhdGgiOiAiL2FwaS9pbnNpZ2h0cy9jYXJyaWVyLXJlZ2lvbiIsCiAgInN0YXR1cyI6IDIwMCwKICAiZm9yY2VkIjogZmFsc2UsCiAgInByb2JsZW1zIjogW10KIH0sCiB7CiAgIm9wIjogImdldFJlZmVyZW5jZSIsCiAgIm1ldGhvZCI6ICJHRVQiLAogICJwYXRoIjogIi9hcGkvcmVmZXJlbmNlIiwKICAic3RhdHVzIjogMjAwLAogICJmb3JjZWQiOiBmYWxzZSwKICAicHJvYmxlbXMiOiBbXQogfSwKIHsKICAib3AiOiAibGlzdFJ1bGVzIiwKICAibWV0aG9kIjogIkdFVCIsCiAgInBhdGgiOiAiL2FwaS9ydWxlcyIsCiAgInN0YXR1cyI6IDIwMCwKICAiZm9yY2VkIjogZmFsc2UsCiAgInByb2JsZW1zIjogW10KIH0sCiB7CiAgIm9wIjogInNpbXVsYXRlIiwKICAibWV0aG9kIjogIlBPU1QiLAogICJwYXRoIjogIi9hcGkvc2ltdWxhdGUiLAogICJzdGF0dXMiOiAyMDAsCiAgImZvcmNlZCI6IGZhbHNlLAogICJwcm9ibGVtcyI6IFtdCiB9LAogewogICJvcCI6ICJnZXRNZSIsCiAgIm1ldGhvZCI6ICJHRVQiLAogICJwYXRoIjogIi9hcGkvYXV0aC9tZSIsCiAgInN0YXR1cyI6IDIwMCwKICAiZm9yY2VkIjogZmFsc2UsCiAgInByb2JsZW1zIjogW10KIH0sCiB7CiAgIm9wIjogInNpbXVsYXRlIiwKICAibWV0aG9kIjogIlBPU1QiLAogICJwYXRoIjogIi9hcGkvc2ltdWxhdGUiLAogICJzdGF0dXMiOiAyMDAsCiAgImZvcmNlZCI6IGZhbHNlLAogICJwcm9ibGVtcyI6IFtdCiB9LAogewogICJvcCI6ICJnZXRIZWFsdGgiLAogICJtZXRob2QiOiAiR0VUIiwKICAicGF0aCI6ICIvYXBpL2hlYWx0aCIsCiAgInN0YXR1cyI6IDIwMCwKICAiZm9yY2VkIjogZmFsc2UsCiAgInByb2JsZW1zIjogW10KIH0sCiB7CiAgIm9wIjogImdldE1lIiwKICAibWV0aG9kIjogIkdFVCIsCiAgInBhdGgiOiAiL2FwaS9hdXRoL21lIiwKICAic3RhdHVzIjogMjAwLAogICJmb3JjZWQiOiBmYWxzZSwKICAicHJvYmxlbXMiOiBbXQogfSwKIHsKICAib3AiOiAibGlzdENsaWVudHMiLAogICJtZXRob2QiOiAiR0VUIiwKICAicGF0aCI6ICIvYXBpL2NsaWVudHM/bGltaXQ9MjAiLAogICJzdGF0dXMiOiAyMDAsCiAgImZvcmNlZCI6IGZhbHNlLAogICJwcm9ibGVtcyI6IFtdCiB9LAogewogICJvcCI6ICJnZXRIZWFsdGgiLAogICJtZXRob2QiOiAiR0VUIiwKICAicGF0aCI6ICIvYXBpL2hlYWx0aCIsCiAgInN0YXR1cyI6IDIwMCwKICAiZm9yY2VkIjogZmFsc2UsCiAgInByb2JsZW1zIjogW10KIH0sCiB7CiAgIm9wIjogImdldEluc2lnaHRzVG9kYXkiLAogICJtZXRob2QiOiAiR0VUIiwKICAicGF0aCI6ICIvYXBpL2luc2lnaHRzL3RvZGF5IiwKICAic3RhdHVzIjogMjAwLAogICJmb3JjZWQiOiBmYWxzZSwKICAicHJvYmxlbXMiOiBbXQogfSwKIHsKICAib3AiOiAibGlzdENsaWVudHMiLAogICJtZXRob2QiOiAiR0VUIiwKICAicGF0aCI6ICIvYXBpL2NsaWVudHM/cT1Bc2hva2EmbGltaXQ9MjAiLAogICJzdGF0dXMiOiAyMDAsCiAgImZvcmNlZCI6IGZhbHNlLAogICJwcm9ibGVtcyI6IFtdCiB9LAogewogICJvcCI6ICJjcmVhdGVFbWFpbE9yZGVyIiwKICAibWV0aG9kIjogIlBPU1QiLAogICJwYXRoIjogIi9hcGkvb3JkZXJzL2VtYWlsIiwKICAic3RhdHVzIjogMjAxLAogICJmb3JjZWQiOiBmYWxzZSwKICAicHJvYmxlbXMiOiBbXQogfSwKIHsKICAib3AiOiAiZ2V0SW5zaWdodHNUb2RheSIsCiAgIm1ldGhvZCI6ICJHRVQiLAogICJwYXRoIjogIi9hcGkvaW5zaWdodHMvdG9kYXkiLAogICJzdGF0dXMiOiAyMDAsCiAgImZvcmNlZCI6IGZhbHNlLAogICJwcm9ibGVtcyI6IFtdCiB9Cl0="
+                    },
+                    {
+                      "name": "video",
+                      "contentType": "video/webm",
+                      "path": "/Users/smantripragada/Hackathon 5.0/LastMileLabs/.forge/reports/integration/test-results/walk-S-03-free-text-intake-8fd56-th-missing-fields-cs-agent-/video.webm"
+                    }
+                  ]
+                }
+              ],
+              "status": "expected"
+            }
+          ],
+          "id": "6311817d0e8983164e3b-02fe1df26500ef78383a",
+          "file": "walk.spec.mjs",
+          "line": 205,
+          "column": 1
+        },
+        {
+          "title": "S-03 structured intake → scored order → S-04 shipment card Check stock (cs_agent)",
+          "ok": true,
+          "tags": [],
+          "tests": [
+            {
+              "timeout": 120000,
+              "annotations": [
+                {
+                  "type": "video",
+                  "description": "S-03-structured-intake-stock",
+                  "location": {
+                    "file": "/Users/smantripragada/Hackathon 5.0/LastMileLabs/tests/e2e/integration/walk.spec.mjs",
+                    "line": 223,
+                    "column": 1
+                  }
+                }
+              ],
+              "expectedStatus": "passed",
+              "projectId": "",
+              "projectName": "",
+              "results": [
+                {
+                  "workerIndex": 0,
+                  "parallelIndex": 0,
+                  "status": "passed",
+                  "duration": 1216,
+                  "errors": [],
+                  "stdout": [],
+                  "stderr": [],
+                  "retry": 0,
+                  "startTime": "2026-11-23T18:48:47.470Z",
+                  "annotations": [
+                    {
+                      "type": "video",
+                      "description": "S-03-structured-intake-stock",
+                      "location": {
+                        "file": "/Users/smantripragada/Hackathon 5.0/LastMileLabs/tests/e2e/integration/walk.spec.mjs",
+                        "line": 223,
+                        "column": 1
+                      }
+                    }
+                  ],
+                  "attachments": [
+                    {
+                      "name": "screenshot",
+                      "contentType": "image/png",
+                      "path": "/Users/smantripragada/Hackathon 5.0/LastMileLabs/.forge/reports/integration/test-results/walk-S-03-structured-intak-5b52c--card-Check-stock-cs-agent-/test-finished-1.png"
+                    },
+                    {
+                      "name": "api-calls.json",
+                      "contentType": "application/json",
+                      "body": "WwogewogICJvcCI6ICJsaXN0T3JkZXJzIiwKICAibWV0aG9kIjogIkdFVCIsCiAgInBhdGgiOiAiL2FwaS9vcmRlcnM/c3RhdHVzPWFsbG9jYXRpb25fYmxvY2tlZCZwYWdlX3NpemU9MSIsCiAgInN0YXR1cyI6IDIwMCwKICAiZm9yY2VkIjogZmFsc2UsCiAgInByb2JsZW1zIjogW10KIH0sCiB7CiAgIm9wIjogImxpc3RPcmRlcnMiLAogICJtZXRob2QiOiAiR0VUIiwKICAicGF0aCI6ICIvYXBpL29yZGVycz9zY29wZT10b2RheSZyaXNrX2xldmVsPUhJR0glMkNNRURJVU0mc29ydD1ydXBlZXNfYXRfcmlza19kZXNjJnBhZ2Vfc2l6ZT0xMCIsCiAgInN0YXR1cyI6IDIwMCwKICAiZm9yY2VkIjogZmFsc2UsCiAgInByb2JsZW1zIjogW10KIH0sCiB7CiAgIm9wIjogImdldEluc2lnaHRzU3VtbWFyeSIsCiAgIm1ldGhvZCI6ICJHRVQiLAogICJwYXRoIjogIi9hcGkvaW5zaWdodHMvc3VtbWFyeSIsCiAgInN0YXR1cyI6IDIwMCwKICAiZm9yY2VkIjogZmFsc2UsCiAgInByb2JsZW1zIjogW10KIH0sCiB7CiAgIm9wIjogImxpc3ROb3RpZmljYXRpb25zIiwKICAibWV0aG9kIjogIkdFVCIsCiAgInBhdGgiOiAiL2FwaS9ub3RpZmljYXRpb25zP3N0YXR1cz1kcmFmdCZwYWdlX3NpemU9MTAwIiwKICAic3RhdHVzIjogMjAwLAogICJmb3JjZWQiOiBmYWxzZSwKICAicHJvYmxlbXMiOiBbXQogfSwKIHsKICAib3AiOiAibGlzdE9yZGVycyIsCiAgIm1ldGhvZCI6ICJHRVQiLAogICJwYXRoIjogIi9hcGkvb3JkZXJzP3N0YXR1cz1uZWVkc19yZXZpZXcmc29ydD1kdWVfYXRfYXNjJnBhZ2Vfc2l6ZT01IiwKICAic3RhdHVzIjogMjAwLAogICJmb3JjZWQiOiBmYWxzZSwKICAicHJvYmxlbXMiOiBbXQogfSwKIHsKICAib3AiOiAiZ2V0SW5zaWdodHNUb2RheSIsCiAgIm1ldGhvZCI6ICJHRVQiLAogICJwYXRoIjogIi9hcGkvaW5zaWdodHMvdG9kYXkiLAogICJzdGF0dXMiOiAyMDAsCiAgImZvcmNlZCI6IGZhbHNlLAogICJwcm9ibGVtcyI6IFtdCiB9LAogewogICJvcCI6ICJnZXRSZWZlcmVuY2UiLAogICJtZXRob2QiOiAiR0VUIiwKICAicGF0aCI6ICIvYXBpL3JlZmVyZW5jZSIsCiAgInN0YXR1cyI6IDIwMCwKICAiZm9yY2VkIjogZmFsc2UsCiAgInByb2JsZW1zIjogW10KIH0sCiB7CiAgIm9wIjogImdldENhcnJpZXJSZWdpb24iLAogICJtZXRob2QiOiAiR0VUIiwKICAicGF0aCI6ICIvYXBpL2luc2lnaHRzL2NhcnJpZXItcmVnaW9uIiwKICAic3RhdHVzIjogMjAwLAogICJmb3JjZWQiOiBmYWxzZSwKICAicHJvYmxlbXMiOiBbXQogfSwKIHsKICAib3AiOiAibGlzdFJ1bGVzIiwKICAibWV0aG9kIjogIkdFVCIsCiAgInBhdGgiOiAiL2FwaS9ydWxlcyIsCiAgInN0YXR1cyI6IDIwMCwKICAiZm9yY2VkIjogZmFsc2UsCiAgInByb2JsZW1zIjogW10KIH0sCiB7CiAgIm9wIjogInNpbXVsYXRlIiwKICAibWV0aG9kIjogIlBPU1QiLAogICJwYXRoIjogIi9hcGkvc2ltdWxhdGUiLAogICJzdGF0dXMiOiAyMDAsCiAgImZvcmNlZCI6IGZhbHNlLAogICJwcm9ibGVtcyI6IFtdCiB9LAogewogICJvcCI6ICJnZXRNZSIsCiAgIm1ldGhvZCI6ICJHRVQiLAogICJwYXRoIjogIi9hcGkvYXV0aC9tZSIsCiAgInN0YXR1cyI6IDIwMCwKICAiZm9yY2VkIjogZmFsc2UsCiAgInByb2JsZW1zIjogW10KIH0sCiB7CiAgIm9wIjogInNpbXVsYXRlIiwKICAibWV0aG9kIjogIlBPU1QiLAogICJwYXRoIjogIi9hcGkvc2ltdWxhdGUiLAogICJzdGF0dXMiOiAyMDAsCiAgImZvcmNlZCI6IGZhbHNlLAogICJwcm9ibGVtcyI6IFtdCiB9LAogewogICJvcCI6ICJnZXRIZWFsdGgiLAogICJtZXRob2QiOiAiR0VUIiwKICAicGF0aCI6ICIvYXBpL2hlYWx0aCIsCiAgInN0YXR1cyI6IDIwMCwKICAiZm9yY2VkIjogZmFsc2UsCiAgInByb2JsZW1zIjogW10KIH0sCiB7CiAgIm9wIjogImdldE1lIiwKICAibWV0aG9kIjogIkdFVCIsCiAgInBhdGgiOiAiL2FwaS9hdXRoL21lIiwKICAic3RhdHVzIjogMjAwLAogICJmb3JjZWQiOiBmYWxzZSwKICAicHJvYmxlbXMiOiBbXQogfSwKIHsKICAib3AiOiAiZ2V0SGVhbHRoIiwKICAibWV0aG9kIjogIkdFVCIsCiAgInBhdGgiOiAiL2FwaS9oZWFsdGgiLAogICJzdGF0dXMiOiAyMDAsCiAgImZvcmNlZCI6IGZhbHNlLAogICJwcm9ibGVtcyI6IFtdCiB9LAogewogICJvcCI6ICJsaXN0Q2xpZW50cyIsCiAgIm1ldGhvZCI6ICJHRVQiLAogICJwYXRoIjogIi9hcGkvY2xpZW50cz9saW1pdD0yMCIsCiAgInN0YXR1cyI6IDIwMCwKICAiZm9yY2VkIjogZmFsc2UsCiAgInByb2JsZW1zIjogW10KIH0sCiB7CiAgIm9wIjogImdldEluc2lnaHRzVG9kYXkiLAogICJtZXRob2QiOiAiR0VUIiwKICAicGF0aCI6ICIvYXBpL2luc2lnaHRzL3RvZGF5IiwKICAic3RhdHVzIjogMjAwLAogICJmb3JjZWQiOiBmYWxzZSwKICAicHJvYmxlbXMiOiBbXQogfSwKIHsKICAib3AiOiAiZ2V0UmVmZXJlbmNlIiwKICAibWV0aG9kIjogIkdFVCIsCiAgInBhdGgiOiAiL2FwaS9yZWZlcmVuY2UiLAogICJzdGF0dXMiOiAyMDAsCiAgImZvcmNlZCI6IGZhbHNlLAogICJwcm9ibGVtcyI6IFtdCiB9LAogewogICJvcCI6ICJjcmVhdGVPcmRlciIsCiAgIm1ldGhvZCI6ICJQT1NUIiwKICAicGF0aCI6ICIvYXBpL29yZGVycyIsCiAgInN0YXR1cyI6IDIwMSwKICAiZm9yY2VkIjogZmFsc2UsCiAgInByb2JsZW1zIjogW10KIH0sCiB7CiAgIm9wIjogImdldEluc2lnaHRzVG9kYXkiLAogICJtZXRob2QiOiAiR0VUIiwKICAicGF0aCI6ICIvYXBpL2luc2lnaHRzL3RvZGF5IiwKICAic3RhdHVzIjogMjAwLAogICJmb3JjZWQiOiBmYWxzZSwKICAicHJvYmxlbXMiOiBbXQogfSwKIHsKICAib3AiOiAiZ2V0TWUiLAogICJtZXRob2QiOiAiR0VUIiwKICAicGF0aCI6ICIvYXBpL2F1dGgvbWUiLAogICJzdGF0dXMiOiAyMDAsCiAgImZvcmNlZCI6IGZhbHNlLAogICJwcm9ibGVtcyI6IFtdCiB9LAogewogICJvcCI6ICJnZXRIZWFsdGgiLAogICJtZXRob2QiOiAiR0VUIiwKICAicGF0aCI6ICIvYXBpL2hlYWx0aCIsCiAgInN0YXR1cyI6IDIwMCwKICAiZm9yY2VkIjogZmFsc2UsCiAgInByb2JsZW1zIjogW10KIH0sCiB7CiAgIm9wIjogImdldE9yZGVyIiwKICAibWV0aG9kIjogIkdFVCIsCiAgInBhdGgiOiAiL2FwaS9vcmRlcnMvT1JELTIwMjYxMTI0LTAwMTgiLAogICJzdGF0dXMiOiAyMDAsCiAgImZvcmNlZCI6IGZhbHNlLAogICJwcm9ibGVtcyI6IFtdCiB9LAogewogICJvcCI6ICJnZXRJbnNpZ2h0c1RvZGF5IiwKICAibWV0aG9kIjogIkdFVCIsCiAgInBhdGgiOiAiL2FwaS9pbnNpZ2h0cy90b2RheSIsCiAgInN0YXR1cyI6IDIwMCwKICAiZm9yY2VkIjogZmFsc2UsCiAgInByb2JsZW1zIjogW10KIH0sCiB7CiAgIm9wIjogImdldFJlZmVyZW5jZSIsCiAgIm1ldGhvZCI6ICJHRVQiLAogICJwYXRoIjogIi9hcGkvcmVmZXJlbmNlIiwKICAic3RhdHVzIjogMjAwLAogICJmb3JjZWQiOiBmYWxzZSwKICAicHJvYmxlbXMiOiBbXQogfSwKIHsKICAib3AiOiAiY2hlY2tJbnZlbnRvcnkiLAogICJtZXRob2QiOiAiR0VUIiwKICAicGF0aCI6ICIvYXBpL2ludmVudG9yeS9jaGVjaz93YXJlaG91c2VzPVczJTJDVzQlMkNXNSUyQ1c4JTJDVzklMkNXMTAlMkNXNiUyQ1c3JTJDVzIlMkNXMSZsaW5lcz1TS1UtMDAxJTNBMyIsCiAgInN0YXR1cyI6IDIwMCwKICAiZm9yY2VkIjogZmFsc2UsCiAgInByb2JsZW1zIjogW10KIH0sCiB7CiAgIm9wIjogImxpc3RSdWxlcyIsCiAgIm1ldGhvZCI6ICJHRVQiLAogICJwYXRoIjogIi9hcGkvcnVsZXMiLAogICJzdGF0dXMiOiAyMDAsCiAgImZvcmNlZCI6IGZhbHNlLAogICJwcm9ibGVtcyI6IFtdCiB9LAogewogICJvcCI6ICJsaXN0QXVkaXQiLAogICJtZXRob2QiOiAiR0VUIiwKICAicGF0aCI6ICIvYXBpL2F1ZGl0P2VudGl0eV90eXBlPW9yZGVyJmVudGl0eV9pZD1PUkQtMjAyNjExMjQtMDAxOCZwYWdlX3NpemU9NTAiLAogICJzdGF0dXMiOiAyMDAsCiAgImZvcmNlZCI6IGZhbHNlLAogICJwcm9ibGVtcyI6IFtdCiB9LAogewogICJvcCI6ICJjaGVja0ludmVudG9yeSIsCiAgIm1ldGhvZCI6ICJHRVQiLAogICJwYXRoIjogIi9hcGkvaW52ZW50b3J5L2NoZWNrP3dhcmVob3VzZXM9VzMmbGluZXM9U0tVLTAwMSUzQTMiLAogICJzdGF0dXMiOiAyMDAsCiAgImZvcmNlZCI6IGZhbHNlLAogICJwcm9ibGVtcyI6IFtdCiB9Cl0="
+                    },
+                    {
+                      "name": "video",
+                      "contentType": "video/webm",
+                      "path": "/Users/smantripragada/Hackathon 5.0/LastMileLabs/.forge/reports/integration/test-results/walk-S-03-structured-intak-5b52c--card-Check-stock-cs-agent-/video.webm"
+                    }
+                  ]
+                }
+              ],
+              "status": "expected"
+            }
+          ],
+          "id": "6311817d0e8983164e3b-bb18409f51caf78556e7",
+          "file": "walk.spec.mjs",
+          "line": 223,
+          "column": 1
+        },
+        {
+          "title": "S-05 review queue: due-first order, Send now → fix request sent, row shows waiting for client (cs_agent)",
+          "ok": true,
+          "tags": [],
+          "tests": [
+            {
+              "timeout": 120000,
+              "annotations": [
+                {
+                  "type": "video",
+                  "description": "S-05-review-send-now",
+                  "location": {
+                    "file": "/Users/smantripragada/Hackathon 5.0/LastMileLabs/tests/e2e/integration/walk.spec.mjs",
+                    "line": 244,
+                    "column": 1
+                  }
+                }
+              ],
+              "expectedStatus": "passed",
+              "projectId": "",
+              "projectName": "",
+              "results": [
+                {
+                  "workerIndex": 0,
+                  "parallelIndex": 0,
+                  "status": "passed",
+                  "duration": 1133,
+                  "errors": [],
+                  "stdout": [],
+                  "stderr": [],
+                  "retry": 0,
+                  "startTime": "2026-11-23T18:48:48.690Z",
+                  "annotations": [
+                    {
+                      "type": "video",
+                      "description": "S-05-review-send-now",
+                      "location": {
+                        "file": "/Users/smantripragada/Hackathon 5.0/LastMileLabs/tests/e2e/integration/walk.spec.mjs",
+                        "line": 244,
+                        "column": 1
+                      }
+                    }
+                  ],
+                  "attachments": [
+                    {
+                      "name": "screenshot",
+                      "contentType": "image/png",
+                      "path": "/Users/smantripragada/Hackathon 5.0/LastMileLabs/.forge/reports/integration/test-results/walk-S-05-review-queue-due-6e026-aiting-for-client-cs-agent-/test-finished-1.png"
+                    },
+                    {
+                      "name": "api-calls.json",
+                      "contentType": "application/json",
+                      "body": "WwogewogICJvcCI6ICJsaXN0T3JkZXJzIiwKICAibWV0aG9kIjogIkdFVCIsCiAgInBhdGgiOiAiL2FwaS9vcmRlcnM/c3RhdHVzPWFsbG9jYXRpb25fYmxvY2tlZCZwYWdlX3NpemU9MSIsCiAgInN0YXR1cyI6IDIwMCwKICAiZm9yY2VkIjogZmFsc2UsCiAgInByb2JsZW1zIjogW10KIH0sCiB7CiAgIm9wIjogImdldEluc2lnaHRzU3VtbWFyeSIsCiAgIm1ldGhvZCI6ICJHRVQiLAogICJwYXRoIjogIi9hcGkvaW5zaWdodHMvc3VtbWFyeSIsCiAgInN0YXR1cyI6IDIwMCwKICAiZm9yY2VkIjogZmFsc2UsCiAgInByb2JsZW1zIjogW10KIH0sCiB7CiAgIm9wIjogImxpc3RPcmRlcnMiLAogICJtZXRob2QiOiAiR0VUIiwKICAicGF0aCI6ICIvYXBpL29yZGVycz9zY29wZT10b2RheSZyaXNrX2xldmVsPUhJR0glMkNNRURJVU0mc29ydD1ydXBlZXNfYXRfcmlza19kZXNjJnBhZ2Vfc2l6ZT0xMCIsCiAgInN0YXR1cyI6IDIwMCwKICAiZm9yY2VkIjogZmFsc2UsCiAgInByb2JsZW1zIjogW10KIH0sCiB7CiAgIm9wIjogImdldEluc2lnaHRzVG9kYXkiLAogICJtZXRob2QiOiAiR0VUIiwKICAicGF0aCI6ICIvYXBpL2luc2lnaHRzL3RvZGF5IiwKICAic3RhdHVzIjogMjAwLAogICJmb3JjZWQiOiBmYWxzZSwKICAicHJvYmxlbXMiOiBbXQogfSwKIHsKICAib3AiOiAibGlzdE9yZGVycyIsCiAgIm1ldGhvZCI6ICJHRVQiLAogICJwYXRoIjogIi9hcGkvb3JkZXJzP3N0YXR1cz1uZWVkc19yZXZpZXcmc29ydD1kdWVfYXRfYXNjJnBhZ2Vfc2l6ZT01IiwKICAic3RhdHVzIjogMjAwLAogICJmb3JjZWQiOiBmYWxzZSwKICAicHJvYmxlbXMiOiBbXQogfSwKIHsKICAib3AiOiAibGlzdE5vdGlmaWNhdGlvbnMiLAogICJtZXRob2QiOiAiR0VUIiwKICAicGF0aCI6ICIvYXBpL25vdGlmaWNhdGlvbnM/c3RhdHVzPWRyYWZ0JnBhZ2Vfc2l6ZT0xMDAiLAogICJzdGF0dXMiOiAyMDAsCiAgImZvcmNlZCI6IGZhbHNlLAogICJwcm9ibGVtcyI6IFtdCiB9LAogewogICJvcCI6ICJnZXRDYXJyaWVyUmVnaW9uIiwKICAibWV0aG9kIjogIkdFVCIsCiAgInBhdGgiOiAiL2FwaS9pbnNpZ2h0cy9jYXJyaWVyLXJlZ2lvbiIsCiAgInN0YXR1cyI6IDIwMCwKICAiZm9yY2VkIjogZmFsc2UsCiAgInByb2JsZW1zIjogW10KIH0sCiB7CiAgIm9wIjogImdldFJlZmVyZW5jZSIsCiAgIm1ldGhvZCI6ICJHRVQiLAogICJwYXRoIjogIi9hcGkvcmVmZXJlbmNlIiwKICAic3RhdHVzIjogMjAwLAogICJmb3JjZWQiOiBmYWxzZSwKICAicHJvYmxlbXMiOiBbXQogfSwKIHsKICAib3AiOiAibGlzdFJ1bGVzIiwKICAibWV0aG9kIjogIkdFVCIsCiAgInBhdGgiOiAiL2FwaS9ydWxlcyIsCiAgInN0YXR1cyI6IDIwMCwKICAiZm9yY2VkIjogZmFsc2UsCiAgInByb2JsZW1zIjogW10KIH0sCiB7CiAgIm9wIjogInNpbXVsYXRlIiwKICAibWV0aG9kIjogIlBPU1QiLAogICJwYXRoIjogIi9hcGkvc2ltdWxhdGUiLAogICJzdGF0dXMiOiAyMDAsCiAgImZvcmNlZCI6IGZhbHNlLAogICJwcm9ibGVtcyI6IFtdCiB9LAogewogICJvcCI6ICJnZXRNZSIsCiAgIm1ldGhvZCI6ICJHRVQiLAogICJwYXRoIjogIi9hcGkvYXV0aC9tZSIsCiAgInN0YXR1cyI6IDIwMCwKICAiZm9yY2VkIjogZmFsc2UsCiAgInByb2JsZW1zIjogW10KIH0sCiB7CiAgIm9wIjogInNpbXVsYXRlIiwKICAibWV0aG9kIjogIlBPU1QiLAogICJwYXRoIjogIi9hcGkvc2ltdWxhdGUiLAogICJzdGF0dXMiOiAyMDAsCiAgImZvcmNlZCI6IGZhbHNlLAogICJwcm9ibGVtcyI6IFtdCiB9LAogewogICJvcCI6ICJnZXRIZWFsdGgiLAogICJtZXRob2QiOiAiR0VUIiwKICAicGF0aCI6ICIvYXBpL2hlYWx0aCIsCiAgInN0YXR1cyI6IDIwMCwKICAiZm9yY2VkIjogZmFsc2UsCiAgInByb2JsZW1zIjogW10KIH0sCiB7CiAgIm9wIjogImdldEhlYWx0aCIsCiAgIm1ldGhvZCI6ICJHRVQiLAogICJwYXRoIjogIi9hcGkvaGVhbHRoIiwKICAic3RhdHVzIjogMjAwLAogICJmb3JjZWQiOiBmYWxzZSwKICAicHJvYmxlbXMiOiBbXQogfSwKIHsKICAib3AiOiAiZ2V0UmVmZXJlbmNlIiwKICAibWV0aG9kIjogIkdFVCIsCiAgInBhdGgiOiAiL2FwaS9yZWZlcmVuY2UiLAogICJzdGF0dXMiOiAyMDAsCiAgImZvcmNlZCI6IGZhbHNlLAogICJwcm9ibGVtcyI6IFtdCiB9LAogewogICJvcCI6ICJnZXRNZSIsCiAgIm1ldGhvZCI6ICJHRVQiLAogICJwYXRoIjogIi9hcGkvYXV0aC9tZSIsCiAgInN0YXR1cyI6IDIwMCwKICAiZm9yY2VkIjogZmFsc2UsCiAgInByb2JsZW1zIjogW10KIH0sCiB7CiAgIm9wIjogImxpc3RPcmRlcnMiLAogICJtZXRob2QiOiAiR0VUIiwKICAicGF0aCI6ICIvYXBpL29yZGVycz9zdGF0dXM9bmVlZHNfcmV2aWV3JnNvcnQ9ZHVlX2F0X2FzYyZwYWdlX3NpemU9NTAiLAogICJzdGF0dXMiOiAyMDAsCiAgImZvcmNlZCI6IGZhbHNlLAogICJwcm9ibGVtcyI6IFtdCiB9LAogewogICJvcCI6ICJnZXRJbnNpZ2h0c1RvZGF5IiwKICAibWV0aG9kIjogIkdFVCIsCiAgInBhdGgiOiAiL2FwaS9pbnNpZ2h0cy90b2RheSIsCiAgInN0YXR1cyI6IDIwMCwKICAiZm9yY2VkIjogZmFsc2UsCiAgInByb2JsZW1zIjogW10KIH0sCiB7CiAgIm9wIjogInNlbmRGaXhSZXF1ZXN0IiwKICAibWV0aG9kIjogIlBPU1QiLAogICJwYXRoIjogIi9hcGkvb3JkZXJzL09SRC0yMDI2MTEyMy0wMjgxL2ZpeC1yZXF1ZXN0L3NlbmQiLAogICJzdGF0dXMiOiAyMDAsCiAgImZvcmNlZCI6IGZhbHNlLAogICJwcm9ibGVtcyI6IFtdCiB9LAogewogICJvcCI6ICJnZXRJbnNpZ2h0c1RvZGF5IiwKICAibWV0aG9kIjogIkdFVCIsCiAgInBhdGgiOiAiL2FwaS9pbnNpZ2h0cy90b2RheSIsCiAgInN0YXR1cyI6IDIwMCwKICAiZm9yY2VkIjogZmFsc2UsCiAgInByb2JsZW1zIjogW10KIH0sCiB7CiAgIm9wIjogImxpc3RPcmRlcnMiLAogICJtZXRob2QiOiAiR0VUIiwKICAicGF0aCI6ICIvYXBpL29yZGVycz9zdGF0dXM9bmVlZHNfcmV2aWV3JnNvcnQ9ZHVlX2F0X2FzYyZwYWdlX3NpemU9NTAiLAogICJzdGF0dXMiOiAyMDAsCiAgImZvcmNlZCI6IGZhbHNlLAogICJwcm9ibGVtcyI6IFtdCiB9Cl0="
+                    },
+                    {
+                      "name": "video",
+                      "contentType": "video/webm",
+                      "path": "/Users/smantripragada/Hackathon 5.0/LastMileLabs/.forge/reports/integration/test-results/walk-S-05-review-queue-due-6e026-aiting-for-client-cs-agent-/video.webm"
+                    }
+                  ]
+                }
+              ],
+              "status": "expected"
+            }
+          ],
+          "id": "6311817d0e8983164e3b-a2dff47e922caf1d6644",
+          "file": "walk.spec.mjs",
+          "line": 244,
+          "column": 1
+        },
+        {
+          "title": "S-11 simulated inbox: reply with ORD ref fills the order; unknown ref → 404 notice (cs_agent)",
+          "ok": true,
+          "tags": [],
+          "tests": [
+            {
+              "timeout": 120000,
+              "annotations": [
+                {
+                  "type": "video",
+                  "description": "S-11-inbox-reply",
+                  "location": {
+                    "file": "/Users/smantripragada/Hackathon 5.0/LastMileLabs/tests/e2e/integration/walk.spec.mjs",
+                    "line": 265,
+                    "column": 1
+                  }
+                }
+              ],
+              "expectedStatus": "passed",
+              "projectId": "",
+              "projectName": "",
+              "results": [
+                {
+                  "workerIndex": 0,
+                  "parallelIndex": 0,
+                  "status": "passed",
+                  "duration": 1032,
+                  "errors": [],
+                  "stdout": [],
+                  "stderr": [],
+                  "retry": 0,
+                  "startTime": "2026-11-23T18:48:49.826Z",
+                  "annotations": [
+                    {
+                      "type": "video",
+                      "description": "S-11-inbox-reply",
+                      "location": {
+                        "file": "/Users/smantripragada/Hackathon 5.0/LastMileLabs/tests/e2e/integration/walk.spec.mjs",
+                        "line": 265,
+                        "column": 1
+                      }
+                    }
+                  ],
+                  "attachments": [
+                    {
+                      "name": "screenshot",
+                      "contentType": "image/png",
+                      "path": "/Users/smantripragada/Hackathon 5.0/LastMileLabs/.forge/reports/integration/test-results/walk-S-11-simulated-inbox--11899--ref-→-404-notice-cs-agent-/test-finished-1.png"
+                    },
+                    {
+                      "name": "api-calls.json",
+                      "contentType": "application/json",
+                      "body": "WwogewogICJvcCI6ICJnZXRJbnNpZ2h0c1RvZGF5IiwKICAibWV0aG9kIjogIkdFVCIsCiAgInBhdGgiOiAiL2FwaS9pbnNpZ2h0cy90b2RheSIsCiAgInN0YXR1cyI6IDIwMCwKICAiZm9yY2VkIjogZmFsc2UsCiAgInByb2JsZW1zIjogW10KIH0sCiB7CiAgIm9wIjogImxpc3RPcmRlcnMiLAogICJtZXRob2QiOiAiR0VUIiwKICAicGF0aCI6ICIvYXBpL29yZGVycz9zY29wZT10b2RheSZyaXNrX2xldmVsPUhJR0glMkNNRURJVU0mc29ydD1ydXBlZXNfYXRfcmlza19kZXNjJnBhZ2Vfc2l6ZT0xMCIsCiAgInN0YXR1cyI6IDIwMCwKICAiZm9yY2VkIjogZmFsc2UsCiAgInByb2JsZW1zIjogW10KIH0sCiB7CiAgIm9wIjogImxpc3RPcmRlcnMiLAogICJtZXRob2QiOiAiR0VUIiwKICAicGF0aCI6ICIvYXBpL29yZGVycz9zdGF0dXM9bmVlZHNfcmV2aWV3JnNvcnQ9ZHVlX2F0X2FzYyZwYWdlX3NpemU9NSIsCiAgInN0YXR1cyI6IDIwMCwKICAiZm9yY2VkIjogZmFsc2UsCiAgInByb2JsZW1zIjogW10KIH0sCiB7CiAgIm9wIjogImxpc3RPcmRlcnMiLAogICJtZXRob2QiOiAiR0VUIiwKICAicGF0aCI6ICIvYXBpL29yZGVycz9zdGF0dXM9YWxsb2NhdGlvbl9ibG9ja2VkJnBhZ2Vfc2l6ZT0xIiwKICAic3RhdHVzIjogMjAwLAogICJmb3JjZWQiOiBmYWxzZSwKICAicHJvYmxlbXMiOiBbXQogfSwKIHsKICAib3AiOiAiZ2V0SW5zaWdodHNTdW1tYXJ5IiwKICAibWV0aG9kIjogIkdFVCIsCiAgInBhdGgiOiAiL2FwaS9pbnNpZ2h0cy9zdW1tYXJ5IiwKICAic3RhdHVzIjogMjAwLAogICJmb3JjZWQiOiBmYWxzZSwKICAicHJvYmxlbXMiOiBbXQogfSwKIHsKICAib3AiOiAibGlzdE5vdGlmaWNhdGlvbnMiLAogICJtZXRob2QiOiAiR0VUIiwKICAicGF0aCI6ICIvYXBpL25vdGlmaWNhdGlvbnM/c3RhdHVzPWRyYWZ0JnBhZ2Vfc2l6ZT0xMDAiLAogICJzdGF0dXMiOiAyMDAsCiAgImZvcmNlZCI6IGZhbHNlLAogICJwcm9ibGVtcyI6IFtdCiB9LAogewogICJvcCI6ICJnZXRDYXJyaWVyUmVnaW9uIiwKICAibWV0aG9kIjogIkdFVCIsCiAgInBhdGgiOiAiL2FwaS9pbnNpZ2h0cy9jYXJyaWVyLXJlZ2lvbiIsCiAgInN0YXR1cyI6IDIwMCwKICAiZm9yY2VkIjogZmFsc2UsCiAgInByb2JsZW1zIjogW10KIH0sCiB7CiAgIm9wIjogImdldFJlZmVyZW5jZSIsCiAgIm1ldGhvZCI6ICJHRVQiLAogICJwYXRoIjogIi9hcGkvcmVmZXJlbmNlIiwKICAic3RhdHVzIjogMjAwLAogICJmb3JjZWQiOiBmYWxzZSwKICAicHJvYmxlbXMiOiBbXQogfSwKIHsKICAib3AiOiAibGlzdFJ1bGVzIiwKICAibWV0aG9kIjogIkdFVCIsCiAgInBhdGgiOiAiL2FwaS9ydWxlcyIsCiAgInN0YXR1cyI6IDIwMCwKICAiZm9yY2VkIjogZmFsc2UsCiAgInByb2JsZW1zIjogW10KIH0sCiB7CiAgIm9wIjogInNpbXVsYXRlIiwKICAibWV0aG9kIjogIlBPU1QiLAogICJwYXRoIjogIi9hcGkvc2ltdWxhdGUiLAogICJzdGF0dXMiOiAyMDAsCiAgImZvcmNlZCI6IGZhbHNlLAogICJwcm9ibGVtcyI6IFtdCiB9LAogewogICJvcCI6ICJnZXRNZSIsCiAgIm1ldGhvZCI6ICJHRVQiLAogICJwYXRoIjogIi9hcGkvYXV0aC9tZSIsCiAgInN0YXR1cyI6IDIwMCwKICAiZm9yY2VkIjogZmFsc2UsCiAgInByb2JsZW1zIjogW10KIH0sCiB7CiAgIm9wIjogImdldEhlYWx0aCIsCiAgIm1ldGhvZCI6ICJHRVQiLAogICJwYXRoIjogIi9hcGkvaGVhbHRoIiwKICAic3RhdHVzIjogMjAwLAogICJmb3JjZWQiOiBmYWxzZSwKICAicHJvYmxlbXMiOiBbXQogfSwKIHsKICAib3AiOiAic2ltdWxhdGUiLAogICJtZXRob2QiOiAiUE9TVCIsCiAgInBhdGgiOiAiL2FwaS9zaW11bGF0ZSIsCiAgInN0YXR1cyI6IDIwMCwKICAiZm9yY2VkIjogZmFsc2UsCiAgInByb2JsZW1zIjogW10KIH0sCiB7CiAgIm9wIjogImdldE1lIiwKICAibWV0aG9kIjogIkdFVCIsCiAgInBhdGgiOiAiL2FwaS9hdXRoL21lIiwKICAic3RhdHVzIjogMjAwLAogICJmb3JjZWQiOiBmYWxzZSwKICAicHJvYmxlbXMiOiBbXQogfSwKIHsKICAib3AiOiAiZ2V0SGVhbHRoIiwKICAibWV0aG9kIjogIkdFVCIsCiAgInBhdGgiOiAiL2FwaS9oZWFsdGgiLAogICJzdGF0dXMiOiAyMDAsCiAgImZvcmNlZCI6IGZhbHNlLAogICJwcm9ibGVtcyI6IFtdCiB9LAogewogICJvcCI6ICJsaXN0T3JkZXJzIiwKICAibWV0aG9kIjogIkdFVCIsCiAgInBhdGgiOiAiL2FwaS9vcmRlcnM/c3RhdHVzPW5lZWRzX3JldmlldyZzb3J0PWR1ZV9hdF9hc2MmcGFnZV9zaXplPTUiLAogICJzdGF0dXMiOiAyMDAsCiAgImZvcmNlZCI6IGZhbHNlLAogICJwcm9ibGVtcyI6IFtdCiB9LAogewogICJvcCI6ICJnZXRJbnNpZ2h0c1RvZGF5IiwKICAibWV0aG9kIjogIkdFVCIsCiAgInBhdGgiOiAiL2FwaS9pbnNpZ2h0cy90b2RheSIsCiAgInN0YXR1cyI6IDIwMCwKICAiZm9yY2VkIjogZmFsc2UsCiAgInByb2JsZW1zIjogW10KIH0sCiB7CiAgIm9wIjogInNpbXVsYXRlSW5ib3VuZFJlcGx5IiwKICAibWV0aG9kIjogIlBPU1QiLAogICJwYXRoIjogIi9hcGkvaW5ib3gvc2ltdWxhdGUiLAogICJzdGF0dXMiOiAyMDAsCiAgImZvcmNlZCI6IGZhbHNlLAogICJwcm9ibGVtcyI6IFtdCiB9LAogewogICJvcCI6ICJnZXRJbnNpZ2h0c1RvZGF5IiwKICAibWV0aG9kIjogIkdFVCIsCiAgInBhdGgiOiAiL2FwaS9pbnNpZ2h0cy90b2RheSIsCiAgInN0YXR1cyI6IDIwMCwKICAiZm9yY2VkIjogZmFsc2UsCiAgInByb2JsZW1zIjogW10KIH0sCiB7CiAgIm9wIjogImxpc3RPcmRlcnMiLAogICJtZXRob2QiOiAiR0VUIiwKICAicGF0aCI6ICIvYXBpL29yZGVycz9zdGF0dXM9bmVlZHNfcmV2aWV3JnNvcnQ9ZHVlX2F0X2FzYyZwYWdlX3NpemU9NSIsCiAgInN0YXR1cyI6IDIwMCwKICAiZm9yY2VkIjogZmFsc2UsCiAgInByb2JsZW1zIjogW10KIH0sCiB7CiAgIm9wIjogInNpbXVsYXRlSW5ib3VuZFJlcGx5IiwKICAibWV0aG9kIjogIlBPU1QiLAogICJwYXRoIjogIi9hcGkvaW5ib3gvc2ltdWxhdGUiLAogICJzdGF0dXMiOiA0MDQsCiAgImZvcmNlZCI6IGZhbHNlLAogICJwcm9ibGVtcyI6IFtdCiB9Cl0="
+                    },
+                    {
+                      "name": "video",
+                      "contentType": "video/webm",
+                      "path": "/Users/smantripragada/Hackathon 5.0/LastMileLabs/.forge/reports/integration/test-results/walk-S-11-simulated-inbox--11899--ref-→-404-notice-cs-agent-/video.webm"
+                    }
+                  ]
+                }
+              ],
+              "status": "expected"
+            }
+          ],
+          "id": "6311817d0e8983164e3b-b355938d6f2b587cf029",
+          "file": "walk.spec.mjs",
+          "line": 265,
+          "column": 1
+        },
+        {
+          "title": "S-06 approvals: edit a draft, approve with confirm (approver = session user), reject with reason (cs_agent)",
+          "ok": true,
+          "tags": [],
+          "tests": [
+            {
+              "timeout": 120000,
+              "annotations": [
+                {
+                  "type": "video",
+                  "description": "S-06-approvals",
+                  "location": {
+                    "file": "/Users/smantripragada/Hackathon 5.0/LastMileLabs/tests/e2e/integration/walk.spec.mjs",
+                    "line": 281,
+                    "column": 1
+                  }
+                }
+              ],
+              "expectedStatus": "passed",
+              "projectId": "",
+              "projectName": "",
+              "results": [
+                {
+                  "workerIndex": 0,
+                  "parallelIndex": 0,
+                  "status": "passed",
+                  "duration": 2240,
+                  "errors": [],
+                  "stdout": [],
+                  "stderr": [],
+                  "retry": 0,
+                  "startTime": "2026-11-23T18:48:50.861Z",
+                  "annotations": [
+                    {
+                      "type": "video",
+                      "description": "S-06-approvals",
+                      "location": {
+                        "file": "/Users/smantripragada/Hackathon 5.0/LastMileLabs/tests/e2e/integration/walk.spec.mjs",
+                        "line": 281,
+                        "column": 1
+                      }
+                    }
+                  ],
+                  "attachments": [
+                    {
+                      "name": "screenshot",
+                      "contentType": "image/png",
+                      "path": "/Users/smantripragada/Hackathon 5.0/LastMileLabs/.forge/reports/integration/test-results/walk-S-06-approvals-edit-a-7df20-eject-with-reason-cs-agent-/test-finished-1.png"
+                    },
+                    {
+                      "name": "api-calls.json",
+                      "contentType": "application/json",
+                      "body": "WwogewogICJvcCI6ICJsaXN0T3JkZXJzIiwKICAibWV0aG9kIjogIkdFVCIsCiAgInBhdGgiOiAiL2FwaS9vcmRlcnM/c2NvcGU9dG9kYXkmcmlza19sZXZlbD1ISUdIJTJDTUVESVVNJnNvcnQ9cnVwZWVzX2F0X3Jpc2tfZGVzYyZwYWdlX3NpemU9MTAiLAogICJzdGF0dXMiOiAyMDAsCiAgImZvcmNlZCI6IGZhbHNlLAogICJwcm9ibGVtcyI6IFtdCiB9LAogewogICJvcCI6ICJnZXRJbnNpZ2h0c1RvZGF5IiwKICAibWV0aG9kIjogIkdFVCIsCiAgInBhdGgiOiAiL2FwaS9pbnNpZ2h0cy90b2RheSIsCiAgInN0YXR1cyI6IDIwMCwKICAiZm9yY2VkIjogZmFsc2UsCiAgInByb2JsZW1zIjogW10KIH0sCiB7CiAgIm9wIjogImxpc3RPcmRlcnMiLAogICJtZXRob2QiOiAiR0VUIiwKICAicGF0aCI6ICIvYXBpL29yZGVycz9zdGF0dXM9YWxsb2NhdGlvbl9ibG9ja2VkJnBhZ2Vfc2l6ZT0xIiwKICAic3RhdHVzIjogMjAwLAogICJmb3JjZWQiOiBmYWxzZSwKICAicHJvYmxlbXMiOiBbXQogfSwKIHsKICAib3AiOiAibGlzdE9yZGVycyIsCiAgIm1ldGhvZCI6ICJHRVQiLAogICJwYXRoIjogIi9hcGkvb3JkZXJzP3N0YXR1cz1uZWVkc19yZXZpZXcmc29ydD1kdWVfYXRfYXNjJnBhZ2Vfc2l6ZT01IiwKICAic3RhdHVzIjogMjAwLAogICJmb3JjZWQiOiBmYWxzZSwKICAicHJvYmxlbXMiOiBbXQogfSwKIHsKICAib3AiOiAibGlzdE5vdGlmaWNhdGlvbnMiLAogICJtZXRob2QiOiAiR0VUIiwKICAicGF0aCI6ICIvYXBpL25vdGlmaWNhdGlvbnM/c3RhdHVzPWRyYWZ0JnBhZ2Vfc2l6ZT0xMDAiLAogICJzdGF0dXMiOiAyMDAsCiAgImZvcmNlZCI6IGZhbHNlLAogICJwcm9ibGVtcyI6IFtdCiB9LAogewogICJvcCI6ICJnZXRJbnNpZ2h0c1N1bW1hcnkiLAogICJtZXRob2QiOiAiR0VUIiwKICAicGF0aCI6ICIvYXBpL2luc2lnaHRzL3N1bW1hcnkiLAogICJzdGF0dXMiOiAyMDAsCiAgImZvcmNlZCI6IGZhbHNlLAogICJwcm9ibGVtcyI6IFtdCiB9LAogewogICJvcCI6ICJnZXRDYXJyaWVyUmVnaW9uIiwKICAibWV0aG9kIjogIkdFVCIsCiAgInBhdGgiOiAiL2FwaS9pbnNpZ2h0cy9jYXJyaWVyLXJlZ2lvbiIsCiAgInN0YXR1cyI6IDIwMCwKICAiZm9yY2VkIjogZmFsc2UsCiAgInByb2JsZW1zIjogW10KIH0sCiB7CiAgIm9wIjogImdldFJlZmVyZW5jZSIsCiAgIm1ldGhvZCI6ICJHRVQiLAogICJwYXRoIjogIi9hcGkvcmVmZXJlbmNlIiwKICAic3RhdHVzIjogMjAwLAogICJmb3JjZWQiOiBmYWxzZSwKICAicHJvYmxlbXMiOiBbXQogfSwKIHsKICAib3AiOiAibGlzdFJ1bGVzIiwKICAibWV0aG9kIjogIkdFVCIsCiAgInBhdGgiOiAiL2FwaS9ydWxlcyIsCiAgInN0YXR1cyI6IDIwMCwKICAiZm9yY2VkIjogZmFsc2UsCiAgInByb2JsZW1zIjogW10KIH0sCiB7CiAgIm9wIjogInNpbXVsYXRlIiwKICAibWV0aG9kIjogIlBPU1QiLAogICJwYXRoIjogIi9hcGkvc2ltdWxhdGUiLAogICJzdGF0dXMiOiAyMDAsCiAgImZvcmNlZCI6IGZhbHNlLAogICJwcm9ibGVtcyI6IFtdCiB9LAogewogICJvcCI6ICJnZXRNZSIsCiAgIm1ldGhvZCI6ICJHRVQiLAogICJwYXRoIjogIi9hcGkvYXV0aC9tZSIsCiAgInN0YXR1cyI6IDIwMCwKICAiZm9yY2VkIjogZmFsc2UsCiAgInByb2JsZW1zIjogW10KIH0sCiB7CiAgIm9wIjogInNpbXVsYXRlIiwKICAibWV0aG9kIjogIlBPU1QiLAogICJwYXRoIjogIi9hcGkvc2ltdWxhdGUiLAogICJzdGF0dXMiOiAyMDAsCiAgImZvcmNlZCI6IGZhbHNlLAogICJwcm9ibGVtcyI6IFtdCiB9LAogewogICJvcCI6ICJnZXRIZWFsdGgiLAogICJtZXRob2QiOiAiR0VUIiwKICAicGF0aCI6ICIvYXBpL2hlYWx0aCIsCiAgInN0YXR1cyI6IDIwMCwKICAiZm9yY2VkIjogZmFsc2UsCiAgInByb2JsZW1zIjogW10KIH0sCiB7CiAgIm9wIjogImdldE1lIiwKICAibWV0aG9kIjogIkdFVCIsCiAgInBhdGgiOiAiL2FwaS9hdXRoL21lIiwKICAic3RhdHVzIjogMjAwLAogICJmb3JjZWQiOiBmYWxzZSwKICAicHJvYmxlbXMiOiBbXQogfSwKIHsKICAib3AiOiAiZ2V0SGVhbHRoIiwKICAibWV0aG9kIjogIkdFVCIsCiAgInBhdGgiOiAiL2FwaS9oZWFsdGgiLAogICJzdGF0dXMiOiAyMDAsCiAgImZvcmNlZCI6IGZhbHNlLAogICJwcm9ibGVtcyI6IFtdCiB9LAogewogICJvcCI6ICJnZXRJbnNpZ2h0c1RvZGF5IiwKICAibWV0aG9kIjogIkdFVCIsCiAgInBhdGgiOiAiL2FwaS9pbnNpZ2h0cy90b2RheSIsCiAgInN0YXR1cyI6IDIwMCwKICAiZm9yY2VkIjogZmFsc2UsCiAgInByb2JsZW1zIjogW10KIH0sCiB7CiAgIm9wIjogImxpc3ROb3RpZmljYXRpb25zIiwKICAibWV0aG9kIjogIkdFVCIsCiAgInBhdGgiOiAiL2FwaS9ub3RpZmljYXRpb25zP3BhZ2Vfc2l6ZT0xMDAiLAogICJzdGF0dXMiOiAyMDAsCiAgImZvcmNlZCI6IGZhbHNlLAogICJwcm9ibGVtcyI6IFtdCiB9LAogewogICJvcCI6ICJsaXN0Tm90aWZpY2F0aW9ucyIsCiAgIm1ldGhvZCI6ICJHRVQiLAogICJwYXRoIjogIi9hcGkvbm90aWZpY2F0aW9ucz9zdGF0dXM9ZHJhZnQmcGFnZV9zaXplPTEwMCIsCiAgInN0YXR1cyI6IDIwMCwKICAiZm9yY2VkIjogZmFsc2UsCiAgInByb2JsZW1zIjogW10KIH0sCiB7CiAgIm9wIjogImxpc3RBdWRpdCIsCiAgIm1ldGhvZCI6ICJHRVQiLAogICJwYXRoIjogIi9hcGkvYXVkaXQ/ZW50aXR5X3R5cGU9bm90aWZpY2F0aW9uJmVudGl0eV9pZD1OVEYtMDFNODRTMDUwVldaQjhQQjNEUTRUVzVLNEImcGFnZV9zaXplPTUwIiwKICAic3RhdHVzIjogMjAwLAogICJmb3JjZWQiOiBmYWxzZSwKICAicHJvYmxlbXMiOiBbXQogfSwKIHsKICAib3AiOiAiZ2V0T3JkZXIiLAogICJtZXRob2QiOiAiR0VUIiwKICAicGF0aCI6ICIvYXBpL29yZGVycy9PUkQtMjAyNjExMjMtMDE3NSIsCiAgInN0YXR1cyI6IDIwMCwKICAiZm9yY2VkIjogZmFsc2UsCiAgInByb2JsZW1zIjogW10KIH0sCiB7CiAgIm9wIjogImFwcHJvdmVOb3RpZmljYXRpb24iLAogICJtZXRob2QiOiAiUE9TVCIsCiAgInBhdGgiOiAiL2FwaS9ub3RpZmljYXRpb25zL05URi0wMU04NFMwNTBWV1pCOFBCM0RRNFRXNUs0Qi9hcHByb3ZlIiwKICAic3RhdHVzIjogMjAwLAogICJmb3JjZWQiOiBmYWxzZSwKICAicHJvYmxlbXMiOiBbXQogfSwKIHsKICAib3AiOiAibGlzdEF1ZGl0IiwKICAibWV0aG9kIjogIkdFVCIsCiAgInBhdGgiOiAiL2FwaS9hdWRpdD9lbnRpdHlfdHlwZT1ub3RpZmljYXRpb24mZW50aXR5X2lkPU5URi0wMU04NFMwNTBWV1pCOFBCM0RRNFRXNUs0QiZwYWdlX3NpemU9NTAiLAogICJzdGF0dXMiOiAyMDAsCiAgImZvcmNlZCI6IGZhbHNlLAogICJwcm9ibGVtcyI6IFtdCiB9LAogewogICJvcCI6ICJnZXRPcmRlciIsCiAgIm1ldGhvZCI6ICJHRVQiLAogICJwYXRoIjogIi9hcGkvb3JkZXJzL09SRC0yMDI2MTEyMy0wMTc1IiwKICAic3RhdHVzIjogMjAwLAogICJmb3JjZWQiOiBmYWxzZSwKICAicHJvYmxlbXMiOiBbXQogfSwKIHsKICAib3AiOiAibGlzdE5vdGlmaWNhdGlvbnMiLAogICJtZXRob2QiOiAiR0VUIiwKICAicGF0aCI6ICIvYXBpL25vdGlmaWNhdGlvbnM/c3RhdHVzPWRyYWZ0JnBhZ2Vfc2l6ZT0xMDAiLAogICJzdGF0dXMiOiAyMDAsCiAgImZvcmNlZCI6IGZhbHNlLAogICJwcm9ibGVtcyI6IFtdCiB9LAogewogICJvcCI6ICJsaXN0Tm90aWZpY2F0aW9ucyIsCiAgIm1ldGhvZCI6ICJHRVQiLAogICJwYXRoIjogIi9hcGkvbm90aWZpY2F0aW9ucz9wYWdlX3NpemU9MTAwIiwKICAic3RhdHVzIjogMjAwLAogICJmb3JjZWQiOiBmYWxzZSwKICAicHJvYmxlbXMiOiBbXQogfSwKIHsKICAib3AiOiAiZ2V0SW5zaWdodHNUb2RheSIsCiAgIm1ldGhvZCI6ICJHRVQiLAogICJwYXRoIjogIi9hcGkvaW5zaWdodHMvdG9kYXkiLAogICJzdGF0dXMiOiAyMDAsCiAgImZvcmNlZCI6IGZhbHNlLAogICJwcm9ibGVtcyI6IFtdCiB9LAogewogICJvcCI6ICJsaXN0QXVkaXQiLAogICJtZXRob2QiOiAiR0VUIiwKICAicGF0aCI6ICIvYXBpL2F1ZGl0P2VudGl0eV90eXBlPW5vdGlmaWNhdGlvbiZlbnRpdHlfaWQ9TlRGLTAxTTg0UzA1MFJFTjIxNFdDS1I1NjJKVjhGJnBhZ2Vfc2l6ZT01MCIsCiAgInN0YXR1cyI6IDIwMCwKICAiZm9yY2VkIjogZmFsc2UsCiAgInByb2JsZW1zIjogW10KIH0sCiB7CiAgIm9wIjogImdldE9yZGVyIiwKICAibWV0aG9kIjogIkdFVCIsCiAgInBhdGgiOiAiL2FwaS9vcmRlcnMvT1JELTIwMjYxMTIzLTAxNTgiLAogICJzdGF0dXMiOiAyMDAsCiAgImZvcmNlZCI6IGZhbHNlLAogICJwcm9ibGVtcyI6IFtdCiB9LAogewogICJvcCI6ICJyZWplY3ROb3RpZmljYXRpb24iLAogICJtZXRob2QiOiAiUE9TVCIsCiAgInBhdGgiOiAiL2FwaS9ub3RpZmljYXRpb25zL05URi0wMU04NFMwNTBSRU4yMTRXQ0tSNTYySlY4Ri9yZWplY3QiLAogICJzdGF0dXMiOiAyMDAsCiAgImZvcmNlZCI6IGZhbHNlLAogICJwcm9ibGVtcyI6IFtdCiB9LAogewogICJvcCI6ICJsaXN0QXVkaXQiLAogICJtZXRob2QiOiAiR0VUIiwKICAicGF0aCI6ICIvYXBpL2F1ZGl0P2VudGl0eV90eXBlPW5vdGlmaWNhdGlvbiZlbnRpdHlfaWQ9TlRGLTAxTTg0UzA1MFJFTjIxNFdDS1I1NjJKVjhGJnBhZ2Vfc2l6ZT01MCIsCiAgInN0YXR1cyI6IDIwMCwKICAiZm9yY2VkIjogZmFsc2UsCiAgInByb2JsZW1zIjogW10KIH0sCiB7CiAgIm9wIjogImdldE9yZGVyIiwKICAibWV0aG9kIjogIkdFVCIsCiAgInBhdGgiOiAiL2FwaS9vcmRlcnMvT1JELTIwMjYxMTIzLTAxNTgiLAogICJzdGF0dXMiOiAyMDAsCiAgImZvcmNlZCI6IGZhbHNlLAogICJwcm9ibGVtcyI6IFtdCiB9LAogewogICJvcCI6ICJsaXN0Tm90aWZpY2F0aW9ucyIsCiAgIm1ldGhvZCI6ICJHRVQiLAogICJwYXRoIjogIi9hcGkvbm90aWZpY2F0aW9ucz9zdGF0dXM9ZHJhZnQmcGFnZV9zaXplPTEwMCIsCiAgInN0YXR1cyI6IDIwMCwKICAiZm9yY2VkIjogZmFsc2UsCiAgInByb2JsZW1zIjogW10KIH0sCiB7CiAgIm9wIjogImxpc3ROb3RpZmljYXRpb25zIiwKICAibWV0aG9kIjogIkdFVCIsCiAgInBhdGgiOiAiL2FwaS9ub3RpZmljYXRpb25zP3BhZ2Vfc2l6ZT0xMDAiLAogICJzdGF0dXMiOiAyMDAsCiAgImZvcmNlZCI6IGZhbHNlLAogICJwcm9ibGVtcyI6IFtdCiB9LAogewogICJvcCI6ICJnZXRJbnNpZ2h0c1RvZGF5IiwKICAibWV0aG9kIjogIkdFVCIsCiAgInBhdGgiOiAiL2FwaS9pbnNpZ2h0cy90b2RheSIsCiAgInN0YXR1cyI6IDIwMCwKICAiZm9yY2VkIjogZmFsc2UsCiAgInByb2JsZW1zIjogW10KIH0sCiB7CiAgIm9wIjogImxpc3RBdWRpdCIsCiAgIm1ldGhvZCI6ICJHRVQiLAogICJwYXRoIjogIi9hcGkvYXVkaXQ/ZW50aXR5X3R5cGU9bm90aWZpY2F0aW9uJmVudGl0eV9pZD1OVEYtMDFNODRTMDUwTVJLUDkwN0JSR1NGU1lIUlgmcGFnZV9zaXplPTUwIiwKICAic3RhdHVzIjogMjAwLAogICJmb3JjZWQiOiBmYWxzZSwKICAicHJvYmxlbXMiOiBbXQogfSwKIHsKICAib3AiOiAiZ2V0T3JkZXIiLAogICJtZXRob2QiOiAiR0VUIiwKICAicGF0aCI6ICIvYXBpL29yZGVycy9PUkQtMjAyNjExMjMtMDE0NSIsCiAgInN0YXR1cyI6IDIwMCwKICAiZm9yY2VkIjogZmFsc2UsCiAgInByb2JsZW1zIjogW10KIH0KXQ=="
+                    },
+                    {
+                      "name": "video",
+                      "contentType": "video/webm",
+                      "path": "/Users/smantripragada/Hackathon 5.0/LastMileLabs/.forge/reports/integration/test-results/walk-S-06-approvals-edit-a-7df20-eject-with-reason-cs-agent-/video.webm"
+                    }
+                  ]
+                }
+              ],
+              "status": "expected"
+            }
+          ],
+          "id": "6311817d0e8983164e3b-dead60276dce224d613f",
+          "file": "walk.spec.mjs",
+          "line": 281,
+          "column": 1
+        },
+        {
+          "title": "S-07 simulator: four upstream fixes → projected 7.4%, labelled Projected (viewer)",
+          "ok": true,
+          "tags": [],
+          "tests": [
+            {
+              "timeout": 120000,
+              "annotations": [
+                {
+                  "type": "video",
+                  "description": "S-07-simulator",
+                  "location": {
+                    "file": "/Users/smantripragada/Hackathon 5.0/LastMileLabs/tests/e2e/integration/walk.spec.mjs",
+                    "line": 304,
+                    "column": 1
+                  }
+                }
+              ],
+              "expectedStatus": "passed",
+              "projectId": "",
+              "projectName": "",
+              "results": [
+                {
+                  "workerIndex": 0,
+                  "parallelIndex": 0,
+                  "status": "passed",
+                  "duration": 1509,
+                  "errors": [],
+                  "stdout": [],
+                  "stderr": [],
+                  "retry": 0,
+                  "startTime": "2026-11-23T18:48:53.104Z",
+                  "annotations": [
+                    {
+                      "type": "video",
+                      "description": "S-07-simulator",
+                      "location": {
+                        "file": "/Users/smantripragada/Hackathon 5.0/LastMileLabs/tests/e2e/integration/walk.spec.mjs",
+                        "line": 304,
+                        "column": 1
+                      }
+                    }
+                  ],
+                  "attachments": [
+                    {
+                      "name": "screenshot",
+                      "contentType": "image/png",
+                      "path": "/Users/smantripragada/Hackathon 5.0/LastMileLabs/.forge/reports/integration/test-results/walk-S-07-simulator-four-u-44c9d--labelled-Projected-viewer-/test-finished-1.png"
+                    },
+                    {
+                      "name": "api-calls.json",
+                      "contentType": "application/json",
+                      "body": "WwogewogICJvcCI6ICJsaXN0T3JkZXJzIiwKICAibWV0aG9kIjogIkdFVCIsCiAgInBhdGgiOiAiL2FwaS9vcmRlcnM/c3RhdHVzPWFsbG9jYXRpb25fYmxvY2tlZCZwYWdlX3NpemU9MSIsCiAgInN0YXR1cyI6IDIwMCwKICAiZm9yY2VkIjogZmFsc2UsCiAgInByb2JsZW1zIjogW10KIH0sCiB7CiAgIm9wIjogImxpc3RPcmRlcnMiLAogICJtZXRob2QiOiAiR0VUIiwKICAicGF0aCI6ICIvYXBpL29yZGVycz9zY29wZT10b2RheSZyaXNrX2xldmVsPUhJR0glMkNNRURJVU0mc29ydD1ydXBlZXNfYXRfcmlza19kZXNjJnBhZ2Vfc2l6ZT0xMCIsCiAgInN0YXR1cyI6IDIwMCwKICAiZm9yY2VkIjogZmFsc2UsCiAgInByb2JsZW1zIjogW10KIH0sCiB7CiAgIm9wIjogImdldEluc2lnaHRzU3VtbWFyeSIsCiAgIm1ldGhvZCI6ICJHRVQiLAogICJwYXRoIjogIi9hcGkvaW5zaWdodHMvc3VtbWFyeSIsCiAgInN0YXR1cyI6IDIwMCwKICAiZm9yY2VkIjogZmFsc2UsCiAgInByb2JsZW1zIjogW10KIH0sCiB7CiAgIm9wIjogImdldEluc2lnaHRzVG9kYXkiLAogICJtZXRob2QiOiAiR0VUIiwKICAicGF0aCI6ICIvYXBpL2luc2lnaHRzL3RvZGF5IiwKICAic3RhdHVzIjogMjAwLAogICJmb3JjZWQiOiBmYWxzZSwKICAicHJvYmxlbXMiOiBbXQogfSwKIHsKICAib3AiOiAibGlzdE5vdGlmaWNhdGlvbnMiLAogICJtZXRob2QiOiAiR0VUIiwKICAicGF0aCI6ICIvYXBpL25vdGlmaWNhdGlvbnM/c3RhdHVzPWRyYWZ0JnBhZ2Vfc2l6ZT0xMDAiLAogICJzdGF0dXMiOiAyMDAsCiAgImZvcmNlZCI6IGZhbHNlLAogICJwcm9ibGVtcyI6IFtdCiB9LAogewogICJvcCI6ICJsaXN0T3JkZXJzIiwKICAibWV0aG9kIjogIkdFVCIsCiAgInBhdGgiOiAiL2FwaS9vcmRlcnM/c3RhdHVzPW5lZWRzX3JldmlldyZzb3J0PWR1ZV9hdF9hc2MmcGFnZV9zaXplPTUiLAogICJzdGF0dXMiOiAyMDAsCiAgImZvcmNlZCI6IGZhbHNlLAogICJwcm9ibGVtcyI6IFtdCiB9LAogewogICJvcCI6ICJnZXRDYXJyaWVyUmVnaW9uIiwKICAibWV0aG9kIjogIkdFVCIsCiAgInBhdGgiOiAiL2FwaS9pbnNpZ2h0cy9jYXJyaWVyLXJlZ2lvbiIsCiAgInN0YXR1cyI6IDIwMCwKICAiZm9yY2VkIjogZmFsc2UsCiAgInByb2JsZW1zIjogW10KIH0sCiB7CiAgIm9wIjogImdldFJlZmVyZW5jZSIsCiAgIm1ldGhvZCI6ICJHRVQiLAogICJwYXRoIjogIi9hcGkvcmVmZXJlbmNlIiwKICAic3RhdHVzIjogMjAwLAogICJmb3JjZWQiOiBmYWxzZSwKICAicHJvYmxlbXMiOiBbXQogfSwKIHsKICAib3AiOiAiZ2V0TWUiLAogICJtZXRob2QiOiAiR0VUIiwKICAicGF0aCI6ICIvYXBpL2F1dGgvbWUiLAogICJzdGF0dXMiOiAyMDAsCiAgImZvcmNlZCI6IGZhbHNlLAogICJwcm9ibGVtcyI6IFtdCiB9LAogewogICJvcCI6ICJsaXN0UnVsZXMiLAogICJtZXRob2QiOiAiR0VUIiwKICAicGF0aCI6ICIvYXBpL3J1bGVzIiwKICAic3RhdHVzIjogMjAwLAogICJmb3JjZWQiOiBmYWxzZSwKICAicHJvYmxlbXMiOiBbXQogfSwKIHsKICAib3AiOiAic2ltdWxhdGUiLAogICJtZXRob2QiOiAiUE9TVCIsCiAgInBhdGgiOiAiL2FwaS9zaW11bGF0ZSIsCiAgInN0YXR1cyI6IDIwMCwKICAiZm9yY2VkIjogZmFsc2UsCiAgInByb2JsZW1zIjogW10KIH0sCiB7CiAgIm9wIjogInNpbXVsYXRlIiwKICAibWV0aG9kIjogIlBPU1QiLAogICJwYXRoIjogIi9hcGkvc2ltdWxhdGUiLAogICJzdGF0dXMiOiAyMDAsCiAgImZvcmNlZCI6IGZhbHNlLAogICJwcm9ibGVtcyI6IFtdCiB9LAogewogICJvcCI6ICJnZXRIZWFsdGgiLAogICJtZXRob2QiOiAiR0VUIiwKICAicGF0aCI6ICIvYXBpL2hlYWx0aCIsCiAgInN0YXR1cyI6IDIwMCwKICAiZm9yY2VkIjogZmFsc2UsCiAgInByb2JsZW1zIjogW10KIH0sCiB7CiAgIm9wIjogImdldE1lIiwKICAibWV0aG9kIjogIkdFVCIsCiAgInBhdGgiOiAiL2FwaS9hdXRoL21lIiwKICAic3RhdHVzIjogMjAwLAogICJmb3JjZWQiOiBmYWxzZSwKICAicHJvYmxlbXMiOiBbXQogfSwKIHsKICAib3AiOiAiZ2V0SGVhbHRoIiwKICAibWV0aG9kIjogIkdFVCIsCiAgInBhdGgiOiAiL2FwaS9oZWFsdGgiLAogICJzdGF0dXMiOiAyMDAsCiAgImZvcmNlZCI6IGZhbHNlLAogICJwcm9ibGVtcyI6IFtdCiB9LAogewogICJvcCI6ICJnZXRJbnNpZ2h0c1RvZGF5IiwKICAibWV0aG9kIjogIkdFVCIsCiAgInBhdGgiOiAiL2FwaS9pbnNpZ2h0cy90b2RheSIsCiAgInN0YXR1cyI6IDIwMCwKICAiZm9yY2VkIjogZmFsc2UsCiAgInByb2JsZW1zIjogW10KIH0sCiB7CiAgIm9wIjogInNpbXVsYXRlIiwKICAibWV0aG9kIjogIlBPU1QiLAogICJwYXRoIjogIi9hcGkvc2ltdWxhdGUiLAogICJzdGF0dXMiOiAyMDAsCiAgImZvcmNlZCI6IGZhbHNlLAogICJwcm9ibGVtcyI6IFtdCiB9LAogewogICJvcCI6ICJnZXRJbnNpZ2h0c1N1bW1hcnkiLAogICJtZXRob2QiOiAiR0VUIiwKICAicGF0aCI6ICIvYXBpL2luc2lnaHRzL3N1bW1hcnkiLAogICJzdGF0dXMiOiAyMDAsCiAgImZvcmNlZCI6IGZhbHNlLAogICJwcm9ibGVtcyI6IFtdCiB9LAogewogICJvcCI6ICJsaXN0UnVsZXMiLAogICJtZXRob2QiOiAiR0VUIiwKICAicGF0aCI6ICIvYXBpL3J1bGVzIiwKICAic3RhdHVzIjogMjAwLAogICJmb3JjZWQiOiBmYWxzZSwKICAicHJvYmxlbXMiOiBbXQogfSwKIHsKICAib3AiOiAic2ltdWxhdGUiLAogICJtZXRob2QiOiAiUE9TVCIsCiAgInBhdGgiOiAiL2FwaS9zaW11bGF0ZSIsCiAgInN0YXR1cyI6IDIwMCwKICAiZm9yY2VkIjogZmFsc2UsCiAgInByb2JsZW1zIjogW10KIH0KXQ=="
+                    },
+                    {
+                      "name": "video",
+                      "contentType": "video/webm",
+                      "path": "/Users/smantripragada/Hackathon 5.0/LastMileLabs/.forge/reports/integration/test-results/walk-S-07-simulator-four-u-44c9d--labelled-Projected-viewer-/video.webm"
+                    }
+                  ]
+                }
+              ],
+              "status": "expected"
+            }
+          ],
+          "id": "6311817d0e8983164e3b-5953bb960ee7b00f0deb",
+          "file": "walk.spec.mjs",
+          "line": 304,
+          "column": 1
+        },
+        {
+          "title": "S-08 at-risk clients → open orders link filters S-02 by client (viewer)",
+          "ok": true,
+          "tags": [],
+          "tests": [
+            {
+              "timeout": 120000,
+              "annotations": [
+                {
+                  "type": "video",
+                  "description": "S-08-clients-to-orders",
+                  "location": {
+                    "file": "/Users/smantripragada/Hackathon 5.0/LastMileLabs/tests/e2e/integration/walk.spec.mjs",
+                    "line": 317,
+                    "column": 1
+                  }
+                }
+              ],
+              "expectedStatus": "passed",
+              "projectId": "",
+              "projectName": "",
+              "results": [
+                {
+                  "workerIndex": 0,
+                  "parallelIndex": 0,
+                  "status": "passed",
+                  "duration": 1127,
+                  "errors": [],
+                  "stdout": [],
+                  "stderr": [],
+                  "retry": 0,
+                  "startTime": "2026-11-23T18:48:54.617Z",
+                  "annotations": [
+                    {
+                      "type": "video",
+                      "description": "S-08-clients-to-orders",
+                      "location": {
+                        "file": "/Users/smantripragada/Hackathon 5.0/LastMileLabs/tests/e2e/integration/walk.spec.mjs",
+                        "line": 317,
+                        "column": 1
+                      }
+                    }
+                  ],
+                  "attachments": [
+                    {
+                      "name": "screenshot",
+                      "contentType": "image/png",
+                      "path": "/Users/smantripragada/Hackathon 5.0/LastMileLabs/.forge/reports/integration/test-results/walk-S-08-at-risk-clients--ac5cd-ters-S-02-by-client-viewer-/test-finished-1.png"
+                    },
+                    {
+                      "name": "api-calls.json",
+                      "contentType": "application/json",
+                      "body": "WwogewogICJvcCI6ICJsaXN0T3JkZXJzIiwKICAibWV0aG9kIjogIkdFVCIsCiAgInBhdGgiOiAiL2FwaS9vcmRlcnM/c2NvcGU9dG9kYXkmcmlza19sZXZlbD1ISUdIJTJDTUVESVVNJnNvcnQ9cnVwZWVzX2F0X3Jpc2tfZGVzYyZwYWdlX3NpemU9MTAiLAogICJzdGF0dXMiOiAyMDAsCiAgImZvcmNlZCI6IGZhbHNlLAogICJwcm9ibGVtcyI6IFtdCiB9LAogewogICJvcCI6ICJzaW11bGF0ZSIsCiAgIm1ldGhvZCI6ICJQT1NUIiwKICAicGF0aCI6ICIvYXBpL3NpbXVsYXRlIiwKICAic3RhdHVzIjogMjAwLAogICJmb3JjZWQiOiBmYWxzZSwKICAicHJvYmxlbXMiOiBbXQogfSwKIHsKICAib3AiOiAibGlzdE9yZGVycyIsCiAgIm1ldGhvZCI6ICJHRVQiLAogICJwYXRoIjogIi9hcGkvb3JkZXJzP3N0YXR1cz1uZWVkc19yZXZpZXcmc29ydD1kdWVfYXRfYXNjJnBhZ2Vfc2l6ZT01IiwKICAic3RhdHVzIjogMjAwLAogICJmb3JjZWQiOiBmYWxzZSwKICAicHJvYmxlbXMiOiBbXQogfSwKIHsKICAib3AiOiAibGlzdE9yZGVycyIsCiAgIm1ldGhvZCI6ICJHRVQiLAogICJwYXRoIjogIi9hcGkvb3JkZXJzP3N0YXR1cz1hbGxvY2F0aW9uX2Jsb2NrZWQmcGFnZV9zaXplPTEiLAogICJzdGF0dXMiOiAyMDAsCiAgImZvcmNlZCI6IGZhbHNlLAogICJwcm9ibGVtcyI6IFtdCiB9LAogewogICJvcCI6ICJsaXN0Tm90aWZpY2F0aW9ucyIsCiAgIm1ldGhvZCI6ICJHRVQiLAogICJwYXRoIjogIi9hcGkvbm90aWZpY2F0aW9ucz9zdGF0dXM9ZHJhZnQmcGFnZV9zaXplPTEwMCIsCiAgInN0YXR1cyI6IDIwMCwKICAiZm9yY2VkIjogZmFsc2UsCiAgInByb2JsZW1zIjogW10KIH0sCiB7CiAgIm9wIjogImdldEluc2lnaHRzVG9kYXkiLAogICJtZXRob2QiOiAiR0VUIiwKICAicGF0aCI6ICIvYXBpL2luc2lnaHRzL3RvZGF5IiwKICAic3RhdHVzIjogMjAwLAogICJmb3JjZWQiOiBmYWxzZSwKICAicHJvYmxlbXMiOiBbXQogfSwKIHsKICAib3AiOiAiZ2V0SW5zaWdodHNTdW1tYXJ5IiwKICAibWV0aG9kIjogIkdFVCIsCiAgInBhdGgiOiAiL2FwaS9pbnNpZ2h0cy9zdW1tYXJ5IiwKICAic3RhdHVzIjogMjAwLAogICJmb3JjZWQiOiBmYWxzZSwKICAicHJvYmxlbXMiOiBbXQogfSwKIHsKICAib3AiOiAiZ2V0Q2FycmllclJlZ2lvbiIsCiAgIm1ldGhvZCI6ICJHRVQiLAogICJwYXRoIjogIi9hcGkvaW5zaWdodHMvY2Fycmllci1yZWdpb24iLAogICJzdGF0dXMiOiAyMDAsCiAgImZvcmNlZCI6IGZhbHNlLAogICJwcm9ibGVtcyI6IFtdCiB9LAogewogICJvcCI6ICJnZXRSZWZlcmVuY2UiLAogICJtZXRob2QiOiAiR0VUIiwKICAicGF0aCI6ICIvYXBpL3JlZmVyZW5jZSIsCiAgInN0YXR1cyI6IDIwMCwKICAiZm9yY2VkIjogZmFsc2UsCiAgInByb2JsZW1zIjogW10KIH0sCiB7CiAgIm9wIjogInNpbXVsYXRlIiwKICAibWV0aG9kIjogIlBPU1QiLAogICJwYXRoIjogIi9hcGkvc2ltdWxhdGUiLAogICJzdGF0dXMiOiAyMDAsCiAgImZvcmNlZCI6IGZhbHNlLAogICJwcm9ibGVtcyI6IFtdCiB9LAogewogICJvcCI6ICJnZXRNZSIsCiAgIm1ldGhvZCI6ICJHRVQiLAogICJwYXRoIjogIi9hcGkvYXV0aC9tZSIsCiAgInN0YXR1cyI6IDIwMCwKICAiZm9yY2VkIjogZmFsc2UsCiAgInByb2JsZW1zIjogW10KIH0sCiB7CiAgIm9wIjogImxpc3RSdWxlcyIsCiAgIm1ldGhvZCI6ICJHRVQiLAogICJwYXRoIjogIi9hcGkvcnVsZXMiLAogICJzdGF0dXMiOiAyMDAsCiAgImZvcmNlZCI6IGZhbHNlLAogICJwcm9ibGVtcyI6IFtdCiB9LAogewogICJvcCI6ICJnZXRIZWFsdGgiLAogICJtZXRob2QiOiAiR0VUIiwKICAicGF0aCI6ICIvYXBpL2hlYWx0aCIsCiAgInN0YXR1cyI6IDIwMCwKICAiZm9yY2VkIjogZmFsc2UsCiAgInByb2JsZW1zIjogW10KIH0sCiB7CiAgIm9wIjogImdldE1lIiwKICAibWV0aG9kIjogIkdFVCIsCiAgInBhdGgiOiAiL2FwaS9hdXRoL21lIiwKICAic3RhdHVzIjogMjAwLAogICJmb3JjZWQiOiBmYWxzZSwKICAicHJvYmxlbXMiOiBbXQogfSwKIHsKICAib3AiOiAiZ2V0SGVhbHRoIiwKICAibWV0aG9kIjogIkdFVCIsCiAgInBhdGgiOiAiL2FwaS9oZWFsdGgiLAogICJzdGF0dXMiOiAyMDAsCiAgImZvcmNlZCI6IGZhbHNlLAogICJwcm9ibGVtcyI6IFtdCiB9LAogewogICJvcCI6ICJnZXRDbGllbnRzQXRSaXNrIiwKICAibWV0aG9kIjogIkdFVCIsCiAgInBhdGgiOiAiL2FwaS9pbnNpZ2h0cy9jbGllbnRzLWF0LXJpc2siLAogICJzdGF0dXMiOiAyMDAsCiAgImZvcmNlZCI6IGZhbHNlLAogICJwcm9ibGVtcyI6IFtdCiB9LAogewogICJvcCI6ICJnZXRJbnNpZ2h0c1RvZGF5IiwKICAibWV0aG9kIjogIkdFVCIsCiAgInBhdGgiOiAiL2FwaS9pbnNpZ2h0cy90b2RheSIsCiAgInN0YXR1cyI6IDIwMCwKICAiZm9yY2VkIjogZmFsc2UsCiAgInByb2JsZW1zIjogW10KIH0sCiB7CiAgIm9wIjogImxpc3RPcmRlcnMiLAogICJtZXRob2QiOiAiR0VUIiwKICAicGF0aCI6ICIvYXBpL29yZGVycz9zb3J0PXJlY2VpdmVkX2Rlc2MmcGFnZT0xJnBhZ2Vfc2l6ZT0yNSZjbGllbnRfaWQ9QzI2MyIsCiAgInN0YXR1cyI6IDIwMCwKICAiZm9yY2VkIjogZmFsc2UsCiAgInByb2JsZW1zIjogW10KIH0KXQ=="
+                    },
+                    {
+                      "name": "video",
+                      "contentType": "video/webm",
+                      "path": "/Users/smantripragada/Hackathon 5.0/LastMileLabs/.forge/reports/integration/test-results/walk-S-08-at-risk-clients--ac5cd-ters-S-02-by-client-viewer-/video.webm"
+                    }
+                  ]
+                }
+              ],
+              "status": "expected"
+            }
+          ],
+          "id": "6311817d0e8983164e3b-8eac01d2344504ab22d3",
+          "file": "walk.spec.mjs",
+          "line": 317,
+          "column": 1
+        },
+        {
+          "title": "S-09 data integrity: C1–C3, N1–N4 and DQ items load (viewer)",
+          "ok": true,
+          "tags": [],
+          "tests": [
+            {
+              "timeout": 120000,
+              "annotations": [
+                {
+                  "type": "video",
+                  "description": "S-09-integrity",
+                  "location": {
+                    "file": "/Users/smantripragada/Hackathon 5.0/LastMileLabs/tests/e2e/integration/walk.spec.mjs",
+                    "line": 326,
+                    "column": 1
+                  }
+                }
+              ],
+              "expectedStatus": "passed",
+              "projectId": "",
+              "projectName": "",
+              "results": [
+                {
+                  "workerIndex": 0,
+                  "parallelIndex": 0,
+                  "status": "passed",
+                  "duration": 1402,
+                  "errors": [],
+                  "stdout": [],
+                  "stderr": [],
+                  "retry": 0,
+                  "startTime": "2026-11-23T18:48:55.747Z",
+                  "annotations": [
+                    {
+                      "type": "video",
+                      "description": "S-09-integrity",
+                      "location": {
+                        "file": "/Users/smantripragada/Hackathon 5.0/LastMileLabs/tests/e2e/integration/walk.spec.mjs",
+                        "line": 326,
+                        "column": 1
+                      }
+                    }
+                  ],
+                  "attachments": [
+                    {
+                      "name": "screenshot",
+                      "contentType": "image/png",
+                      "path": "/Users/smantripragada/Hackathon 5.0/LastMileLabs/.forge/reports/integration/test-results/walk-S-09-data-integrity-C-1a54d-4-and-DQ-items-load-viewer-/test-finished-1.png"
+                    },
+                    {
+                      "name": "api-calls.json",
+                      "contentType": "application/json",
+                      "body": "WwogewogICJvcCI6ICJsaXN0T3JkZXJzIiwKICAibWV0aG9kIjogIkdFVCIsCiAgInBhdGgiOiAiL2FwaS9vcmRlcnM/c2NvcGU9dG9kYXkmcmlza19sZXZlbD1ISUdIJTJDTUVESVVNJnNvcnQ9cnVwZWVzX2F0X3Jpc2tfZGVzYyZwYWdlX3NpemU9MTAiLAogICJzdGF0dXMiOiAyMDAsCiAgImZvcmNlZCI6IGZhbHNlLAogICJwcm9ibGVtcyI6IFtdCiB9LAogewogICJvcCI6ICJsaXN0T3JkZXJzIiwKICAibWV0aG9kIjogIkdFVCIsCiAgInBhdGgiOiAiL2FwaS9vcmRlcnM/c3RhdHVzPWFsbG9jYXRpb25fYmxvY2tlZCZwYWdlX3NpemU9MSIsCiAgInN0YXR1cyI6IDIwMCwKICAiZm9yY2VkIjogZmFsc2UsCiAgInByb2JsZW1zIjogW10KIH0sCiB7CiAgIm9wIjogImdldEluc2lnaHRzVG9kYXkiLAogICJtZXRob2QiOiAiR0VUIiwKICAicGF0aCI6ICIvYXBpL2luc2lnaHRzL3RvZGF5IiwKICAic3RhdHVzIjogMjAwLAogICJmb3JjZWQiOiBmYWxzZSwKICAicHJvYmxlbXMiOiBbXQogfSwKIHsKICAib3AiOiAibGlzdE9yZGVycyIsCiAgIm1ldGhvZCI6ICJHRVQiLAogICJwYXRoIjogIi9hcGkvb3JkZXJzP3N0YXR1cz1uZWVkc19yZXZpZXcmc29ydD1kdWVfYXRfYXNjJnBhZ2Vfc2l6ZT01IiwKICAic3RhdHVzIjogMjAwLAogICJmb3JjZWQiOiBmYWxzZSwKICAicHJvYmxlbXMiOiBbXQogfSwKIHsKICAib3AiOiAibGlzdE5vdGlmaWNhdGlvbnMiLAogICJtZXRob2QiOiAiR0VUIiwKICAicGF0aCI6ICIvYXBpL25vdGlmaWNhdGlvbnM/c3RhdHVzPWRyYWZ0JnBhZ2Vfc2l6ZT0xMDAiLAogICJzdGF0dXMiOiAyMDAsCiAgImZvcmNlZCI6IGZhbHNlLAogICJwcm9ibGVtcyI6IFtdCiB9LAogewogICJvcCI6ICJnZXRJbnNpZ2h0c1N1bW1hcnkiLAogICJtZXRob2QiOiAiR0VUIiwKICAicGF0aCI6ICIvYXBpL2luc2lnaHRzL3N1bW1hcnkiLAogICJzdGF0dXMiOiAyMDAsCiAgImZvcmNlZCI6IGZhbHNlLAogICJwcm9ibGVtcyI6IFtdCiB9LAogewogICJvcCI6ICJnZXRSZWZlcmVuY2UiLAogICJtZXRob2QiOiAiR0VUIiwKICAicGF0aCI6ICIvYXBpL3JlZmVyZW5jZSIsCiAgInN0YXR1cyI6IDIwMCwKICAiZm9yY2VkIjogZmFsc2UsCiAgInByb2JsZW1zIjogW10KIH0sCiB7CiAgIm9wIjogImdldENhcnJpZXJSZWdpb24iLAogICJtZXRob2QiOiAiR0VUIiwKICAicGF0aCI6ICIvYXBpL2luc2lnaHRzL2NhcnJpZXItcmVnaW9uIiwKICAic3RhdHVzIjogMjAwLAogICJmb3JjZWQiOiBmYWxzZSwKICAicHJvYmxlbXMiOiBbXQogfSwKIHsKICAib3AiOiAibGlzdFJ1bGVzIiwKICAibWV0aG9kIjogIkdFVCIsCiAgInBhdGgiOiAiL2FwaS9ydWxlcyIsCiAgInN0YXR1cyI6IDIwMCwKICAiZm9yY2VkIjogZmFsc2UsCiAgInByb2JsZW1zIjogW10KIH0sCiB7CiAgIm9wIjogInNpbXVsYXRlIiwKICAibWV0aG9kIjogIlBPU1QiLAogICJwYXRoIjogIi9hcGkvc2ltdWxhdGUiLAogICJzdGF0dXMiOiAyMDAsCiAgImZvcmNlZCI6IGZhbHNlLAogICJwcm9ibGVtcyI6IFtdCiB9LAogewogICJvcCI6ICJnZXRNZSIsCiAgIm1ldGhvZCI6ICJHRVQiLAogICJwYXRoIjogIi9hcGkvYXV0aC9tZSIsCiAgInN0YXR1cyI6IDIwMCwKICAiZm9yY2VkIjogZmFsc2UsCiAgInByb2JsZW1zIjogW10KIH0sCiB7CiAgIm9wIjogInNpbXVsYXRlIiwKICAibWV0aG9kIjogIlBPU1QiLAogICJwYXRoIjogIi9hcGkvc2ltdWxhdGUiLAogICJzdGF0dXMiOiAyMDAsCiAgImZvcmNlZCI6IGZhbHNlLAogICJwcm9ibGVtcyI6IFtdCiB9LAogewogICJvcCI6ICJnZXRIZWFsdGgiLAogICJtZXRob2QiOiAiR0VUIiwKICAicGF0aCI6ICIvYXBpL2hlYWx0aCIsCiAgInN0YXR1cyI6IDIwMCwKICAiZm9yY2VkIjogZmFsc2UsCiAgInByb2JsZW1zIjogW10KIH0sCiB7CiAgIm9wIjogImdldE1lIiwKICAibWV0aG9kIjogIkdFVCIsCiAgInBhdGgiOiAiL2FwaS9hdXRoL21lIiwKICAic3RhdHVzIjogMjAwLAogICJmb3JjZWQiOiBmYWxzZSwKICAicHJvYmxlbXMiOiBbXQogfSwKIHsKICAib3AiOiAiZ2V0SGVhbHRoIiwKICAibWV0aG9kIjogIkdFVCIsCiAgInBhdGgiOiAiL2FwaS9oZWFsdGgiLAogICJzdGF0dXMiOiAyMDAsCiAgImZvcmNlZCI6IGZhbHNlLAogICJwcm9ibGVtcyI6IFtdCiB9LAogewogICJvcCI6ICJnZXRJbnRlZ3JpdHkiLAogICJtZXRob2QiOiAiR0VUIiwKICAicGF0aCI6ICIvYXBpL2luc2lnaHRzL2ludGVncml0eSIsCiAgInN0YXR1cyI6IDIwMCwKICAiZm9yY2VkIjogZmFsc2UsCiAgInByb2JsZW1zIjogW10KIH0sCiB7CiAgIm9wIjogImdldEluc2lnaHRzVG9kYXkiLAogICJtZXRob2QiOiAiR0VUIiwKICAicGF0aCI6ICIvYXBpL2luc2lnaHRzL3RvZGF5IiwKICAic3RhdHVzIjogMjAwLAogICJmb3JjZWQiOiBmYWxzZSwKICAicHJvYmxlbXMiOiBbXQogfQpd"
+                    },
+                    {
+                      "name": "video",
+                      "contentType": "video/webm",
+                      "path": "/Users/smantripragada/Hackathon 5.0/LastMileLabs/.forge/reports/integration/test-results/walk-S-09-data-integrity-C-1a54d-4-and-DQ-items-load-viewer-/video.webm"
+                    }
+                  ]
+                }
+              ],
+              "status": "expected"
+            }
+          ],
+          "id": "6311817d0e8983164e3b-cf445efe42a8a60512bf",
+          "file": "walk.spec.mjs",
+          "line": 326,
+          "column": 1
+        },
+        {
+          "title": "S-10 rules: versions and values, read-only with no activate control (admin)",
+          "ok": true,
+          "tags": [],
+          "tests": [
+            {
+              "timeout": 120000,
+              "annotations": [
+                {
+                  "type": "video",
+                  "description": "S-10-rules",
+                  "location": {
+                    "file": "/Users/smantripragada/Hackathon 5.0/LastMileLabs/tests/e2e/integration/walk.spec.mjs",
+                    "line": 334,
+                    "column": 1
+                  }
+                }
+              ],
+              "expectedStatus": "passed",
+              "projectId": "",
+              "projectName": "",
+              "results": [
+                {
+                  "workerIndex": 0,
+                  "parallelIndex": 0,
+                  "status": "passed",
+                  "duration": 1099,
+                  "errors": [],
+                  "stdout": [],
+                  "stderr": [],
+                  "retry": 0,
+                  "startTime": "2026-11-23T18:48:57.152Z",
+                  "annotations": [
+                    {
+                      "type": "video",
+                      "description": "S-10-rules",
+                      "location": {
+                        "file": "/Users/smantripragada/Hackathon 5.0/LastMileLabs/tests/e2e/integration/walk.spec.mjs",
+                        "line": 334,
+                        "column": 1
+                      }
+                    }
+                  ],
+                  "attachments": [
+                    {
+                      "name": "screenshot",
+                      "contentType": "image/png",
+                      "path": "/Users/smantripragada/Hackathon 5.0/LastMileLabs/.forge/reports/integration/test-results/walk-S-10-rules-versions-a-845ed--no-activate-control-admin-/test-finished-1.png"
+                    },
+                    {
+                      "name": "api-calls.json",
+                      "contentType": "application/json",
+                      "body": "WwogewogICJvcCI6ICJsaXN0T3JkZXJzIiwKICAibWV0aG9kIjogIkdFVCIsCiAgInBhdGgiOiAiL2FwaS9vcmRlcnM/c3RhdHVzPWFsbG9jYXRpb25fYmxvY2tlZCZwYWdlX3NpemU9MSIsCiAgInN0YXR1cyI6IDIwMCwKICAiZm9yY2VkIjogZmFsc2UsCiAgInByb2JsZW1zIjogW10KIH0sCiB7CiAgIm9wIjogImxpc3RPcmRlcnMiLAogICJtZXRob2QiOiAiR0VUIiwKICAicGF0aCI6ICIvYXBpL29yZGVycz9zY29wZT10b2RheSZyaXNrX2xldmVsPUhJR0glMkNNRURJVU0mc29ydD1ydXBlZXNfYXRfcmlza19kZXNjJnBhZ2Vfc2l6ZT0xMCIsCiAgInN0YXR1cyI6IDIwMCwKICAiZm9yY2VkIjogZmFsc2UsCiAgInByb2JsZW1zIjogW10KIH0sCiB7CiAgIm9wIjogImdldEluc2lnaHRzU3VtbWFyeSIsCiAgIm1ldGhvZCI6ICJHRVQiLAogICJwYXRoIjogIi9hcGkvaW5zaWdodHMvc3VtbWFyeSIsCiAgInN0YXR1cyI6IDIwMCwKICAiZm9yY2VkIjogZmFsc2UsCiAgInByb2JsZW1zIjogW10KIH0sCiB7CiAgIm9wIjogImxpc3ROb3RpZmljYXRpb25zIiwKICAibWV0aG9kIjogIkdFVCIsCiAgInBhdGgiOiAiL2FwaS9ub3RpZmljYXRpb25zP3N0YXR1cz1kcmFmdCZwYWdlX3NpemU9MTAwIiwKICAic3RhdHVzIjogMjAwLAogICJmb3JjZWQiOiBmYWxzZSwKICAicHJvYmxlbXMiOiBbXQogfSwKIHsKICAib3AiOiAiZ2V0SW5zaWdodHNUb2RheSIsCiAgIm1ldGhvZCI6ICJHRVQiLAogICJwYXRoIjogIi9hcGkvaW5zaWdodHMvdG9kYXkiLAogICJzdGF0dXMiOiAyMDAsCiAgImZvcmNlZCI6IGZhbHNlLAogICJwcm9ibGVtcyI6IFtdCiB9LAogewogICJvcCI6ICJsaXN0T3JkZXJzIiwKICAibWV0aG9kIjogIkdFVCIsCiAgInBhdGgiOiAiL2FwaS9vcmRlcnM/c3RhdHVzPW5lZWRzX3JldmlldyZzb3J0PWR1ZV9hdF9hc2MmcGFnZV9zaXplPTUiLAogICJzdGF0dXMiOiAyMDAsCiAgImZvcmNlZCI6IGZhbHNlLAogICJwcm9ibGVtcyI6IFtdCiB9LAogewogICJvcCI6ICJnZXRDYXJyaWVyUmVnaW9uIiwKICAibWV0aG9kIjogIkdFVCIsCiAgInBhdGgiOiAiL2FwaS9pbnNpZ2h0cy9jYXJyaWVyLXJlZ2lvbiIsCiAgInN0YXR1cyI6IDIwMCwKICAiZm9yY2VkIjogZmFsc2UsCiAgInByb2JsZW1zIjogW10KIH0sCiB7CiAgIm9wIjogImdldFJlZmVyZW5jZSIsCiAgIm1ldGhvZCI6ICJHRVQiLAogICJwYXRoIjogIi9hcGkvcmVmZXJlbmNlIiwKICAic3RhdHVzIjogMjAwLAogICJmb3JjZWQiOiBmYWxzZSwKICAicHJvYmxlbXMiOiBbXQogfSwKIHsKICAib3AiOiAibGlzdFJ1bGVzIiwKICAibWV0aG9kIjogIkdFVCIsCiAgInBhdGgiOiAiL2FwaS9ydWxlcyIsCiAgInN0YXR1cyI6IDIwMCwKICAiZm9yY2VkIjogZmFsc2UsCiAgInByb2JsZW1zIjogW10KIH0sCiB7CiAgIm9wIjogImdldE1lIiwKICAibWV0aG9kIjogIkdFVCIsCiAgInBhdGgiOiAiL2FwaS9hdXRoL21lIiwKICAic3RhdHVzIjogMjAwLAogICJmb3JjZWQiOiBmYWxzZSwKICAicHJvYmxlbXMiOiBbXQogfSwKIHsKICAib3AiOiAic2ltdWxhdGUiLAogICJtZXRob2QiOiAiUE9TVCIsCiAgInBhdGgiOiAiL2FwaS9zaW11bGF0ZSIsCiAgInN0YXR1cyI6IDIwMCwKICAiZm9yY2VkIjogZmFsc2UsCiAgInByb2JsZW1zIjogW10KIH0sCiB7CiAgIm9wIjogInNpbXVsYXRlIiwKICAibWV0aG9kIjogIlBPU1QiLAogICJwYXRoIjogIi9hcGkvc2ltdWxhdGUiLAogICJzdGF0dXMiOiAyMDAsCiAgImZvcmNlZCI6IGZhbHNlLAogICJwcm9ibGVtcyI6IFtdCiB9LAogewogICJvcCI6ICJnZXRIZWFsdGgiLAogICJtZXRob2QiOiAiR0VUIiwKICAicGF0aCI6ICIvYXBpL2hlYWx0aCIsCiAgInN0YXR1cyI6IDIwMCwKICAiZm9yY2VkIjogZmFsc2UsCiAgInByb2JsZW1zIjogW10KIH0sCiB7CiAgIm9wIjogImdldE1lIiwKICAibWV0aG9kIjogIkdFVCIsCiAgInBhdGgiOiAiL2FwaS9hdXRoL21lIiwKICAic3RhdHVzIjogMjAwLAogICJmb3JjZWQiOiBmYWxzZSwKICAicHJvYmxlbXMiOiBbXQogfSwKIHsKICAib3AiOiAiZ2V0SGVhbHRoIiwKICAibWV0aG9kIjogIkdFVCIsCiAgInBhdGgiOiAiL2FwaS9oZWFsdGgiLAogICJzdGF0dXMiOiAyMDAsCiAgImZvcmNlZCI6IGZhbHNlLAogICJwcm9ibGVtcyI6IFtdCiB9LAogewogICJvcCI6ICJsaXN0UnVsZXMiLAogICJtZXRob2QiOiAiR0VUIiwKICAicGF0aCI6ICIvYXBpL3J1bGVzIiwKICAic3RhdHVzIjogMjAwLAogICJmb3JjZWQiOiBmYWxzZSwKICAicHJvYmxlbXMiOiBbXQogfSwKIHsKICAib3AiOiAiZ2V0SW5zaWdodHNUb2RheSIsCiAgIm1ldGhvZCI6ICJHRVQiLAogICJwYXRoIjogIi9hcGkvaW5zaWdodHMvdG9kYXkiLAogICJzdGF0dXMiOiAyMDAsCiAgImZvcmNlZCI6IGZhbHNlLAogICJwcm9ibGVtcyI6IFtdCiB9Cl0="
+                    },
+                    {
+                      "name": "video",
+                      "contentType": "video/webm",
+                      "path": "/Users/smantripragada/Hackathon 5.0/LastMileLabs/.forge/reports/integration/test-results/walk-S-10-rules-versions-a-845ed--no-activate-control-admin-/video.webm"
+                    }
+                  ]
+                }
+              ],
+              "status": "expected"
+            }
+          ],
+          "id": "6311817d0e8983164e3b-9c23fe6af83521c03c56",
+          "file": "walk.spec.mjs",
+          "line": 334,
+          "column": 1
+        },
+        {
+          "title": "ROLE viewer: every write control is disabled in the UI and the server refuses a bypass with 403 (viewer)",
+          "ok": true,
+          "tags": [],
+          "tests": [
+            {
+              "timeout": 120000,
+              "annotations": [
+                {
+                  "type": "video",
+                  "description": "ROLE-viewer-read-only",
+                  "location": {
+                    "file": "/Users/smantripragada/Hackathon 5.0/LastMileLabs/tests/e2e/integration/walk.spec.mjs",
+                    "line": 342,
+                    "column": 1
+                  }
+                }
+              ],
+              "expectedStatus": "passed",
+              "projectId": "",
+              "projectName": "",
+              "results": [
+                {
+                  "workerIndex": 0,
+                  "parallelIndex": 0,
+                  "status": "passed",
+                  "duration": 1424,
+                  "errors": [],
+                  "stdout": [],
+                  "stderr": [],
+                  "retry": 0,
+                  "startTime": "2026-11-23T18:48:58.255Z",
+                  "annotations": [
+                    {
+                      "type": "video",
+                      "description": "ROLE-viewer-read-only",
+                      "location": {
+                        "file": "/Users/smantripragada/Hackathon 5.0/LastMileLabs/tests/e2e/integration/walk.spec.mjs",
+                        "line": 342,
+                        "column": 1
+                      }
+                    }
+                  ],
+                  "attachments": [
+                    {
+                      "name": "screenshot",
+                      "contentType": "image/png",
+                      "path": "/Users/smantripragada/Hackathon 5.0/LastMileLabs/.forge/reports/integration/test-results/walk-ROLE-viewer-every-wri-18561-s-a-bypass-with-403-viewer-/test-finished-1.png"
+                    },
+                    {
+                      "name": "api-calls.json",
+                      "contentType": "application/json",
+                      "body": "WwogewogICJvcCI6ICJsaXN0T3JkZXJzIiwKICAibWV0aG9kIjogIkdFVCIsCiAgInBhdGgiOiAiL2FwaS9vcmRlcnM/c2NvcGU9dG9kYXkmcmlza19sZXZlbD1ISUdIJTJDTUVESVVNJnNvcnQ9cnVwZWVzX2F0X3Jpc2tfZGVzYyZwYWdlX3NpemU9MTAiLAogICJzdGF0dXMiOiAyMDAsCiAgImZvcmNlZCI6IGZhbHNlLAogICJwcm9ibGVtcyI6IFtdCiB9LAogewogICJvcCI6ICJnZXRJbnNpZ2h0c1RvZGF5IiwKICAibWV0aG9kIjogIkdFVCIsCiAgInBhdGgiOiAiL2FwaS9pbnNpZ2h0cy90b2RheSIsCiAgInN0YXR1cyI6IDIwMCwKICAiZm9yY2VkIjogZmFsc2UsCiAgInByb2JsZW1zIjogW10KIH0sCiB7CiAgIm9wIjogImxpc3RPcmRlcnMiLAogICJtZXRob2QiOiAiR0VUIiwKICAicGF0aCI6ICIvYXBpL29yZGVycz9zdGF0dXM9YWxsb2NhdGlvbl9ibG9ja2VkJnBhZ2Vfc2l6ZT0xIiwKICAic3RhdHVzIjogMjAwLAogICJmb3JjZWQiOiBmYWxzZSwKICAicHJvYmxlbXMiOiBbXQogfSwKIHsKICAib3AiOiAibGlzdE9yZGVycyIsCiAgIm1ldGhvZCI6ICJHRVQiLAogICJwYXRoIjogIi9hcGkvb3JkZXJzP3N0YXR1cz1uZWVkc19yZXZpZXcmc29ydD1kdWVfYXRfYXNjJnBhZ2Vfc2l6ZT01IiwKICAic3RhdHVzIjogMjAwLAogICJmb3JjZWQiOiBmYWxzZSwKICAicHJvYmxlbXMiOiBbXQogfSwKIHsKICAib3AiOiAiZ2V0SW5zaWdodHNTdW1tYXJ5IiwKICAibWV0aG9kIjogIkdFVCIsCiAgInBhdGgiOiAiL2FwaS9pbnNpZ2h0cy9zdW1tYXJ5IiwKICAic3RhdHVzIjogMjAwLAogICJmb3JjZWQiOiBmYWxzZSwKICAicHJvYmxlbXMiOiBbXQogfSwKIHsKICAib3AiOiAibGlzdE5vdGlmaWNhdGlvbnMiLAogICJtZXRob2QiOiAiR0VUIiwKICAicGF0aCI6ICIvYXBpL25vdGlmaWNhdGlvbnM/c3RhdHVzPWRyYWZ0JnBhZ2Vfc2l6ZT0xMDAiLAogICJzdGF0dXMiOiAyMDAsCiAgImZvcmNlZCI6IGZhbHNlLAogICJwcm9ibGVtcyI6IFtdCiB9LAogewogICJvcCI6ICJnZXRSZWZlcmVuY2UiLAogICJtZXRob2QiOiAiR0VUIiwKICAicGF0aCI6ICIvYXBpL3JlZmVyZW5jZSIsCiAgInN0YXR1cyI6IDIwMCwKICAiZm9yY2VkIjogZmFsc2UsCiAgInByb2JsZW1zIjogW10KIH0sCiB7CiAgIm9wIjogImxpc3RSdWxlcyIsCiAgIm1ldGhvZCI6ICJHRVQiLAogICJwYXRoIjogIi9hcGkvcnVsZXMiLAogICJzdGF0dXMiOiAyMDAsCiAgImZvcmNlZCI6IGZhbHNlLAogICJwcm9ibGVtcyI6IFtdCiB9LAogewogICJvcCI6ICJnZXRDYXJyaWVyUmVnaW9uIiwKICAibWV0aG9kIjogIkdFVCIsCiAgInBhdGgiOiAiL2FwaS9pbnNpZ2h0cy9jYXJyaWVyLXJlZ2lvbiIsCiAgInN0YXR1cyI6IDIwMCwKICAiZm9yY2VkIjogZmFsc2UsCiAgInByb2JsZW1zIjogW10KIH0sCiB7CiAgIm9wIjogImdldE1lIiwKICAibWV0aG9kIjogIkdFVCIsCiAgInBhdGgiOiAiL2FwaS9hdXRoL21lIiwKICAic3RhdHVzIjogMjAwLAogICJmb3JjZWQiOiBmYWxzZSwKICAicHJvYmxlbXMiOiBbXQogfSwKIHsKICAib3AiOiAic2ltdWxhdGUiLAogICJtZXRob2QiOiAiUE9TVCIsCiAgInBhdGgiOiAiL2FwaS9zaW11bGF0ZSIsCiAgInN0YXR1cyI6IDIwMCwKICAiZm9yY2VkIjogZmFsc2UsCiAgInByb2JsZW1zIjogW10KIH0sCiB7CiAgIm9wIjogInNpbXVsYXRlIiwKICAibWV0aG9kIjogIlBPU1QiLAogICJwYXRoIjogIi9hcGkvc2ltdWxhdGUiLAogICJzdGF0dXMiOiAyMDAsCiAgImZvcmNlZCI6IGZhbHNlLAogICJwcm9ibGVtcyI6IFtdCiB9LAogewogICJvcCI6ICJnZXRIZWFsdGgiLAogICJtZXRob2QiOiAiR0VUIiwKICAicGF0aCI6ICIvYXBpL2hlYWx0aCIsCiAgInN0YXR1cyI6IDIwMCwKICAiZm9yY2VkIjogZmFsc2UsCiAgInByb2JsZW1zIjogW10KIH0sCiB7CiAgIm9wIjogImdldE1lIiwKICAibWV0aG9kIjogIkdFVCIsCiAgInBhdGgiOiAiL2FwaS9hdXRoL21lIiwKICAic3RhdHVzIjogMjAwLAogICJmb3JjZWQiOiBmYWxzZSwKICAicHJvYmxlbXMiOiBbXQogfSwKIHsKICAib3AiOiAiZ2V0SGVhbHRoIiwKICAibWV0aG9kIjogIkdFVCIsCiAgInBhdGgiOiAiL2FwaS9oZWFsdGgiLAogICJzdGF0dXMiOiAyMDAsCiAgImZvcmNlZCI6IGZhbHNlLAogICJwcm9ibGVtcyI6IFtdCiB9LAogewogICJvcCI6ICJsaXN0Q2xpZW50cyIsCiAgIm1ldGhvZCI6ICJHRVQiLAogICJwYXRoIjogIi9hcGkvY2xpZW50cz9saW1pdD0yMCIsCiAgInN0YXR1cyI6IDIwMCwKICAiZm9yY2VkIjogZmFsc2UsCiAgInByb2JsZW1zIjogW10KIH0sCiB7CiAgIm9wIjogImdldEluc2lnaHRzVG9kYXkiLAogICJtZXRob2QiOiAiR0VUIiwKICAicGF0aCI6ICIvYXBpL2luc2lnaHRzL3RvZGF5IiwKICAic3RhdHVzIjogMjAwLAogICJmb3JjZWQiOiBmYWxzZSwKICAicHJvYmxlbXMiOiBbXQogfSwKIHsKICAib3AiOiAiZ2V0UmVmZXJlbmNlIiwKICAibWV0aG9kIjogIkdFVCIsCiAgInBhdGgiOiAiL2FwaS9yZWZlcmVuY2UiLAogICJzdGF0dXMiOiAyMDAsCiAgImZvcmNlZCI6IGZhbHNlLAogICJwcm9ibGVtcyI6IFtdCiB9LAogewogICJvcCI6ICJnZXRNZSIsCiAgIm1ldGhvZCI6ICJHRVQiLAogICJwYXRoIjogIi9hcGkvYXV0aC9tZSIsCiAgInN0YXR1cyI6IDIwMCwKICAiZm9yY2VkIjogZmFsc2UsCiAgInByb2JsZW1zIjogW10KIH0sCiB7CiAgIm9wIjogImdldEhlYWx0aCIsCiAgIm1ldGhvZCI6ICJHRVQiLAogICJwYXRoIjogIi9hcGkvaGVhbHRoIiwKICAic3RhdHVzIjogMjAwLAogICJmb3JjZWQiOiBmYWxzZSwKICAicHJvYmxlbXMiOiBbXQogfSwKIHsKICAib3AiOiAiZ2V0SW5zaWdodHNUb2RheSIsCiAgIm1ldGhvZCI6ICJHRVQiLAogICJwYXRoIjogIi9hcGkvaW5zaWdodHMvdG9kYXkiLAogICJzdGF0dXMiOiAyMDAsCiAgImZvcmNlZCI6IGZhbHNlLAogICJwcm9ibGVtcyI6IFtdCiB9LAogewogICJvcCI6ICJsaXN0T3JkZXJzIiwKICAibWV0aG9kIjogIkdFVCIsCiAgInBhdGgiOiAiL2FwaS9vcmRlcnM/c3RhdHVzPW5lZWRzX3JldmlldyZzb3J0PWR1ZV9hdF9hc2MmcGFnZV9zaXplPTUwIiwKICAic3RhdHVzIjogMjAwLAogICJmb3JjZWQiOiBmYWxzZSwKICAicHJvYmxlbXMiOiBbXQogfSwKIHsKICAib3AiOiAiZ2V0TWUiLAogICJtZXRob2QiOiAiR0VUIiwKICAicGF0aCI6ICIvYXBpL2F1dGgvbWUiLAogICJzdGF0dXMiOiAyMDAsCiAgImZvcmNlZCI6IGZhbHNlLAogICJwcm9ibGVtcyI6IFtdCiB9LAogewogICJvcCI6ICJnZXRIZWFsdGgiLAogICJtZXRob2QiOiAiR0VUIiwKICAicGF0aCI6ICIvYXBpL2hlYWx0aCIsCiAgInN0YXR1cyI6IDIwMCwKICAiZm9yY2VkIjogZmFsc2UsCiAgInByb2JsZW1zIjogW10KIH0sCiB7CiAgIm9wIjogImdldEluc2lnaHRzVG9kYXkiLAogICJtZXRob2QiOiAiR0VUIiwKICAicGF0aCI6ICIvYXBpL2luc2lnaHRzL3RvZGF5IiwKICAic3RhdHVzIjogMjAwLAogICJmb3JjZWQiOiBmYWxzZSwKICAicHJvYmxlbXMiOiBbXQogfSwKIHsKICAib3AiOiAibGlzdE5vdGlmaWNhdGlvbnMiLAogICJtZXRob2QiOiAiR0VUIiwKICAicGF0aCI6ICIvYXBpL25vdGlmaWNhdGlvbnM/c3RhdHVzPWRyYWZ0JnBhZ2Vfc2l6ZT0xMDAiLAogICJzdGF0dXMiOiAyMDAsCiAgImZvcmNlZCI6IGZhbHNlLAogICJwcm9ibGVtcyI6IFtdCiB9LAogewogICJvcCI6ICJsaXN0Tm90aWZpY2F0aW9ucyIsCiAgIm1ldGhvZCI6ICJHRVQiLAogICJwYXRoIjogIi9hcGkvbm90aWZpY2F0aW9ucz9wYWdlX3NpemU9MTAwIiwKICAic3RhdHVzIjogMjAwLAogICJmb3JjZWQiOiBmYWxzZSwKICAicHJvYmxlbXMiOiBbXQogfSwKIHsKICAib3AiOiAibGlzdEF1ZGl0IiwKICAibWV0aG9kIjogIkdFVCIsCiAgInBhdGgiOiAiL2FwaS9hdWRpdD9lbnRpdHlfdHlwZT1ub3RpZmljYXRpb24mZW50aXR5X2lkPU5URi0wMU04NFMwNTBNUktQOTA3QlJHU0ZTWUhSWCZwYWdlX3NpemU9NTAiLAogICJzdGF0dXMiOiAyMDAsCiAgImZvcmNlZCI6IGZhbHNlLAogICJwcm9ibGVtcyI6IFtdCiB9LAogewogICJvcCI6ICJnZXRPcmRlciIsCiAgIm1ldGhvZCI6ICJHRVQiLAogICJwYXRoIjogIi9hcGkvb3JkZXJzL09SRC0yMDI2MTEyMy0wMTQ1IiwKICAic3RhdHVzIjogMjAwLAogICJmb3JjZWQiOiBmYWxzZSwKICAicHJvYmxlbXMiOiBbXQogfSwKIHsKICAib3AiOiAiZ2V0TWUiLAogICJtZXRob2QiOiAiR0VUIiwKICAicGF0aCI6ICIvYXBpL2F1dGgvbWUiLAogICJzdGF0dXMiOiAyMDAsCiAgImZvcmNlZCI6IGZhbHNlLAogICJwcm9ibGVtcyI6IFtdCiB9LAogewogICJvcCI6ICJnZXRIZWFsdGgiLAogICJtZXRob2QiOiAiR0VUIiwKICAicGF0aCI6ICIvYXBpL2hlYWx0aCIsCiAgInN0YXR1cyI6IDIwMCwKICAiZm9yY2VkIjogZmFsc2UsCiAgInByb2JsZW1zIjogW10KIH0sCiB7CiAgIm9wIjogImxpc3RPcmRlcnMiLAogICJtZXRob2QiOiAiR0VUIiwKICAicGF0aCI6ICIvYXBpL29yZGVycz9zdGF0dXM9bmVlZHNfcmV2aWV3JnNvcnQ9ZHVlX2F0X2FzYyZwYWdlX3NpemU9NSIsCiAgInN0YXR1cyI6IDIwMCwKICAiZm9yY2VkIjogZmFsc2UsCiAgInByb2JsZW1zIjogW10KIH0sCiB7CiAgIm9wIjogImdldEluc2lnaHRzVG9kYXkiLAogICJtZXRob2QiOiAiR0VUIiwKICAicGF0aCI6ICIvYXBpL2luc2lnaHRzL3RvZGF5IiwKICAic3RhdHVzIjogMjAwLAogICJmb3JjZWQiOiBmYWxzZSwKICAicHJvYmxlbXMiOiBbXQogfQpd"
+                    },
+                    {
+                      "name": "video",
+                      "contentType": "video/webm",
+                      "path": "/Users/smantripragada/Hackathon 5.0/LastMileLabs/.forge/reports/integration/test-results/walk-ROLE-viewer-every-wri-18561-s-a-bypass-with-403-viewer-/video.webm"
+                    }
+                  ]
+                }
+              ],
+              "status": "expected"
+            }
+          ],
+          "id": "6311817d0e8983164e3b-6c8cf5356b39837c66ad",
+          "file": "walk.spec.mjs",
+          "line": 342,
+          "column": 1
+        },
+        {
+          "title": "S-01 dashboard at 375 px: no horizontal overflow (admin)",
+          "ok": true,
+          "tags": [],
+          "tests": [
+            {
+              "timeout": 120000,
+              "annotations": [
+                {
+                  "type": "video",
+                  "description": "S-01-dashboard-mobile",
+                  "location": {
+                    "file": "/Users/smantripragada/Hackathon 5.0/LastMileLabs/tests/e2e/integration/walk.spec.mjs",
+                    "line": 360,
+                    "column": 1
+                  }
+                }
+              ],
+              "expectedStatus": "passed",
+              "projectId": "",
+              "projectName": "",
+              "results": [
+                {
+                  "workerIndex": 0,
+                  "parallelIndex": 0,
+                  "status": "passed",
+                  "duration": 1234,
+                  "errors": [],
+                  "stdout": [],
+                  "stderr": [],
+                  "retry": 0,
+                  "startTime": "2026-11-23T18:48:59.681Z",
+                  "annotations": [
+                    {
+                      "type": "video",
+                      "description": "S-01-dashboard-mobile",
+                      "location": {
+                        "file": "/Users/smantripragada/Hackathon 5.0/LastMileLabs/tests/e2e/integration/walk.spec.mjs",
+                        "line": 360,
+                        "column": 1
+                      }
+                    }
+                  ],
+                  "attachments": [
+                    {
+                      "name": "screenshot",
+                      "contentType": "image/png",
+                      "path": "/Users/smantripragada/Hackathon 5.0/LastMileLabs/.forge/reports/integration/test-results/walk-S-01-dashboard-at-375-px-no-horizontal-overflow-admin-/test-finished-1.png"
+                    },
+                    {
+                      "name": "api-calls.json",
+                      "contentType": "application/json",
+                      "body": "WwogewogICJvcCI6ICJsaXN0T3JkZXJzIiwKICAibWV0aG9kIjogIkdFVCIsCiAgInBhdGgiOiAiL2FwaS9vcmRlcnM/c2NvcGU9dG9kYXkmcmlza19sZXZlbD1ISUdIJTJDTUVESVVNJnNvcnQ9cnVwZWVzX2F0X3Jpc2tfZGVzYyZwYWdlX3NpemU9MTAiLAogICJzdGF0dXMiOiAyMDAsCiAgImZvcmNlZCI6IGZhbHNlLAogICJwcm9ibGVtcyI6IFtdCiB9LAogewogICJvcCI6ICJnZXRJbnNpZ2h0c1RvZGF5IiwKICAibWV0aG9kIjogIkdFVCIsCiAgInBhdGgiOiAiL2FwaS9pbnNpZ2h0cy90b2RheSIsCiAgInN0YXR1cyI6IDIwMCwKICAiZm9yY2VkIjogZmFsc2UsCiAgInByb2JsZW1zIjogW10KIH0sCiB7CiAgIm9wIjogImxpc3RPcmRlcnMiLAogICJtZXRob2QiOiAiR0VUIiwKICAicGF0aCI6ICIvYXBpL29yZGVycz9zdGF0dXM9bmVlZHNfcmV2aWV3JnNvcnQ9ZHVlX2F0X2FzYyZwYWdlX3NpemU9NSIsCiAgInN0YXR1cyI6IDIwMCwKICAiZm9yY2VkIjogZmFsc2UsCiAgInByb2JsZW1zIjogW10KIH0sCiB7CiAgIm9wIjogImdldEluc2lnaHRzU3VtbWFyeSIsCiAgIm1ldGhvZCI6ICJHRVQiLAogICJwYXRoIjogIi9hcGkvaW5zaWdodHMvc3VtbWFyeSIsCiAgInN0YXR1cyI6IDIwMCwKICAiZm9yY2VkIjogZmFsc2UsCiAgInByb2JsZW1zIjogW10KIH0sCiB7CiAgIm9wIjogImxpc3RPcmRlcnMiLAogICJtZXRob2QiOiAiR0VUIiwKICAicGF0aCI6ICIvYXBpL29yZGVycz9zdGF0dXM9YWxsb2NhdGlvbl9ibG9ja2VkJnBhZ2Vfc2l6ZT0xIiwKICAic3RhdHVzIjogMjAwLAogICJmb3JjZWQiOiBmYWxzZSwKICAicHJvYmxlbXMiOiBbXQogfSwKIHsKICAib3AiOiAibGlzdE5vdGlmaWNhdGlvbnMiLAogICJtZXRob2QiOiAiR0VUIiwKICAicGF0aCI6ICIvYXBpL25vdGlmaWNhdGlvbnM/c3RhdHVzPWRyYWZ0JnBhZ2Vfc2l6ZT0xMDAiLAogICJzdGF0dXMiOiAyMDAsCiAgImZvcmNlZCI6IGZhbHNlLAogICJwcm9ibGVtcyI6IFtdCiB9LAogewogICJvcCI6ICJnZXRSZWZlcmVuY2UiLAogICJtZXRob2QiOiAiR0VUIiwKICAicGF0aCI6ICIvYXBpL3JlZmVyZW5jZSIsCiAgInN0YXR1cyI6IDIwMCwKICAiZm9yY2VkIjogZmFsc2UsCiAgInByb2JsZW1zIjogW10KIH0sCiB7CiAgIm9wIjogImdldENhcnJpZXJSZWdpb24iLAogICJtZXRob2QiOiAiR0VUIiwKICAicGF0aCI6ICIvYXBpL2luc2lnaHRzL2NhcnJpZXItcmVnaW9uIiwKICAic3RhdHVzIjogMjAwLAogICJmb3JjZWQiOiBmYWxzZSwKICAicHJvYmxlbXMiOiBbXQogfSwKIHsKICAib3AiOiAibGlzdFJ1bGVzIiwKICAibWV0aG9kIjogIkdFVCIsCiAgInBhdGgiOiAiL2FwaS9ydWxlcyIsCiAgInN0YXR1cyI6IDIwMCwKICAiZm9yY2VkIjogZmFsc2UsCiAgInByb2JsZW1zIjogW10KIH0sCiB7CiAgIm9wIjogInNpbXVsYXRlIiwKICAibWV0aG9kIjogIlBPU1QiLAogICJwYXRoIjogIi9hcGkvc2ltdWxhdGUiLAogICJzdGF0dXMiOiAyMDAsCiAgImZvcmNlZCI6IGZhbHNlLAogICJwcm9ibGVtcyI6IFtdCiB9LAogewogICJvcCI6ICJnZXRNZSIsCiAgIm1ldGhvZCI6ICJHRVQiLAogICJwYXRoIjogIi9hcGkvYXV0aC9tZSIsCiAgInN0YXR1cyI6IDIwMCwKICAiZm9yY2VkIjogZmFsc2UsCiAgInByb2JsZW1zIjogW10KIH0sCiB7CiAgIm9wIjogInNpbXVsYXRlIiwKICAibWV0aG9kIjogIlBPU1QiLAogICJwYXRoIjogIi9hcGkvc2ltdWxhdGUiLAogICJzdGF0dXMiOiAyMDAsCiAgImZvcmNlZCI6IGZhbHNlLAogICJwcm9ibGVtcyI6IFtdCiB9LAogewogICJvcCI6ICJnZXRIZWFsdGgiLAogICJtZXRob2QiOiAiR0VUIiwKICAicGF0aCI6ICIvYXBpL2hlYWx0aCIsCiAgInN0YXR1cyI6IDIwMCwKICAiZm9yY2VkIjogZmFsc2UsCiAgInByb2JsZW1zIjogW10KIH0KXQ=="
+                    },
+                    {
+                      "name": "video",
+                      "contentType": "video/webm",
+                      "path": "/Users/smantripragada/Hackathon 5.0/LastMileLabs/.forge/reports/integration/test-results/walk-S-01-dashboard-at-375-px-no-horizontal-overflow-admin-/video.webm"
+                    }
+                  ]
+                }
+              ],
+              "status": "expected"
+            }
+          ],
+          "id": "6311817d0e8983164e3b-3df4ba97737abe87009d",
+          "file": "walk.spec.mjs",
+          "line": 360,
+          "column": 1
+        },
+        {
+          "title": "ERR S-01/S-02/S-06 designed error states: 500 + Retry, network down, 403 on approve (cs_agent)",
+          "ok": true,
+          "tags": [],
+          "tests": [
+            {
+              "timeout": 120000,
+              "annotations": [
+                {
+                  "type": "video",
+                  "description": "ERR-500-network-403",
+                  "location": {
+                    "file": "/Users/smantripragada/Hackathon 5.0/LastMileLabs/tests/e2e/integration/walk.spec.mjs",
+                    "line": 369,
+                    "column": 1
+                  }
+                }
+              ],
+              "expectedStatus": "passed",
+              "projectId": "",
+              "projectName": "",
+              "results": [
+                {
+                  "workerIndex": 0,
+                  "parallelIndex": 0,
+                  "status": "passed",
+                  "duration": 3239,
+                  "errors": [],
+                  "stdout": [],
+                  "stderr": [],
+                  "retry": 0,
+                  "startTime": "2026-11-23T18:49:00.918Z",
+                  "annotations": [
+                    {
+                      "type": "video",
+                      "description": "ERR-500-network-403",
+                      "location": {
+                        "file": "/Users/smantripragada/Hackathon 5.0/LastMileLabs/tests/e2e/integration/walk.spec.mjs",
+                        "line": 369,
+                        "column": 1
+                      }
+                    }
+                  ],
+                  "attachments": [
+                    {
+                      "name": "screenshot",
+                      "contentType": "image/png",
+                      "path": "/Users/smantripragada/Hackathon 5.0/LastMileLabs/.forge/reports/integration/test-results/walk-ERR-S-01-S-02-S-06-de-266cb-wn-403-on-approve-cs-agent-/test-finished-1.png"
+                    },
+                    {
+                      "name": "api-calls.json",
+                      "contentType": "application/json",
+                      "body": "WwogewogICJvcCI6ICJnZXRJbnNpZ2h0c1RvZGF5IiwKICAibWV0aG9kIjogIkdFVCIsCiAgInBhdGgiOiAiL2FwaS9pbnNpZ2h0cy90b2RheSIsCiAgInN0YXR1cyI6IDUwMCwKICAiZm9yY2VkIjogdHJ1ZSwKICAicHJvYmxlbXMiOiBbCiAgICJzdGF0dXMgNTAwIHVuZG9jdW1lbnRlZCIKICBdCiB9LAogewogICJvcCI6ICJsaXN0T3JkZXJzIiwKICAibWV0aG9kIjogIkdFVCIsCiAgInBhdGgiOiAiL2FwaS9vcmRlcnM/c3RhdHVzPWFsbG9jYXRpb25fYmxvY2tlZCZwYWdlX3NpemU9MSIsCiAgInN0YXR1cyI6IDIwMCwKICAiZm9yY2VkIjogZmFsc2UsCiAgInByb2JsZW1zIjogW10KIH0sCiB7CiAgIm9wIjogImxpc3RPcmRlcnMiLAogICJtZXRob2QiOiAiR0VUIiwKICAicGF0aCI6ICIvYXBpL29yZGVycz9zY29wZT10b2RheSZyaXNrX2xldmVsPUhJR0glMkNNRURJVU0mc29ydD1ydXBlZXNfYXRfcmlza19kZXNjJnBhZ2Vfc2l6ZT0xMCIsCiAgInN0YXR1cyI6IDIwMCwKICAiZm9yY2VkIjogZmFsc2UsCiAgInByb2JsZW1zIjogW10KIH0sCiB7CiAgIm9wIjogImxpc3RPcmRlcnMiLAogICJtZXRob2QiOiAiR0VUIiwKICAicGF0aCI6ICIvYXBpL29yZGVycz9zdGF0dXM9bmVlZHNfcmV2aWV3JnNvcnQ9ZHVlX2F0X2FzYyZwYWdlX3NpemU9NSIsCiAgInN0YXR1cyI6IDIwMCwKICAiZm9yY2VkIjogZmFsc2UsCiAgInByb2JsZW1zIjogW10KIH0sCiB7CiAgIm9wIjogImdldEluc2lnaHRzU3VtbWFyeSIsCiAgIm1ldGhvZCI6ICJHRVQiLAogICJwYXRoIjogIi9hcGkvaW5zaWdodHMvc3VtbWFyeSIsCiAgInN0YXR1cyI6IDIwMCwKICAiZm9yY2VkIjogZmFsc2UsCiAgInByb2JsZW1zIjogW10KIH0sCiB7CiAgIm9wIjogImdldENhcnJpZXJSZWdpb24iLAogICJtZXRob2QiOiAiR0VUIiwKICAicGF0aCI6ICIvYXBpL2luc2lnaHRzL2NhcnJpZXItcmVnaW9uIiwKICAic3RhdHVzIjogMjAwLAogICJmb3JjZWQiOiBmYWxzZSwKICAicHJvYmxlbXMiOiBbXQogfSwKIHsKICAib3AiOiAibGlzdE5vdGlmaWNhdGlvbnMiLAogICJtZXRob2QiOiAiR0VUIiwKICAicGF0aCI6ICIvYXBpL25vdGlmaWNhdGlvbnM/c3RhdHVzPWRyYWZ0JnBhZ2Vfc2l6ZT0xMDAiLAogICJzdGF0dXMiOiAyMDAsCiAgImZvcmNlZCI6IGZhbHNlLAogICJwcm9ibGVtcyI6IFtdCiB9LAogewogICJvcCI6ICJzaW11bGF0ZSIsCiAgIm1ldGhvZCI6ICJQT1NUIiwKICAicGF0aCI6ICIvYXBpL3NpbXVsYXRlIiwKICAic3RhdHVzIjogMjAwLAogICJmb3JjZWQiOiBmYWxzZSwKICAicHJvYmxlbXMiOiBbXQogfSwKIHsKICAib3AiOiAiZ2V0UmVmZXJlbmNlIiwKICAibWV0aG9kIjogIkdFVCIsCiAgInBhdGgiOiAiL2FwaS9yZWZlcmVuY2UiLAogICJzdGF0dXMiOiAyMDAsCiAgImZvcmNlZCI6IGZhbHNlLAogICJwcm9ibGVtcyI6IFtdCiB9LAogewogICJvcCI6ICJsaXN0UnVsZXMiLAogICJtZXRob2QiOiAiR0VUIiwKICAicGF0aCI6ICIvYXBpL3J1bGVzIiwKICAic3RhdHVzIjogMjAwLAogICJmb3JjZWQiOiBmYWxzZSwKICAicHJvYmxlbXMiOiBbXQogfSwKIHsKICAib3AiOiAic2ltdWxhdGUiLAogICJtZXRob2QiOiAiUE9TVCIsCiAgInBhdGgiOiAiL2FwaS9zaW11bGF0ZSIsCiAgInN0YXR1cyI6IDIwMCwKICAiZm9yY2VkIjogZmFsc2UsCiAgInByb2JsZW1zIjogW10KIH0sCiB7CiAgIm9wIjogImdldE1lIiwKICAibWV0aG9kIjogIkdFVCIsCiAgInBhdGgiOiAiL2FwaS9hdXRoL21lIiwKICAic3RhdHVzIjogMjAwLAogICJmb3JjZWQiOiBmYWxzZSwKICAicHJvYmxlbXMiOiBbXQogfSwKIHsKICAib3AiOiAiZ2V0SGVhbHRoIiwKICAibWV0aG9kIjogIkdFVCIsCiAgInBhdGgiOiAiL2FwaS9oZWFsdGgiLAogICJzdGF0dXMiOiAyMDAsCiAgImZvcmNlZCI6IGZhbHNlLAogICJwcm9ibGVtcyI6IFtdCiB9LAogewogICJvcCI6ICJnZXRJbnNpZ2h0c1RvZGF5IiwKICAibWV0aG9kIjogIkdFVCIsCiAgInBhdGgiOiAiL2FwaS9pbnNpZ2h0cy90b2RheSIsCiAgInN0YXR1cyI6IDUwMCwKICAiZm9yY2VkIjogdHJ1ZSwKICAicHJvYmxlbXMiOiBbCiAgICJzdGF0dXMgNTAwIHVuZG9jdW1lbnRlZCIKICBdCiB9LAogewogICJvcCI6ICJnZXRJbnNpZ2h0c1RvZGF5IiwKICAibWV0aG9kIjogIkdFVCIsCiAgInBhdGgiOiAiL2FwaS9pbnNpZ2h0cy90b2RheSIsCiAgInN0YXR1cyI6IDIwMCwKICAiZm9yY2VkIjogZmFsc2UsCiAgInByb2JsZW1zIjogW10KIH0sCiB7CiAgIm9wIjogImdldE1lIiwKICAibWV0aG9kIjogIkdFVCIsCiAgInBhdGgiOiAiL2FwaS9hdXRoL21lIiwKICAic3RhdHVzIjogMjAwLAogICJmb3JjZWQiOiBmYWxzZSwKICAicHJvYmxlbXMiOiBbXQogfSwKIHsKICAib3AiOiAiZ2V0SGVhbHRoIiwKICAibWV0aG9kIjogIkdFVCIsCiAgInBhdGgiOiAiL2FwaS9oZWFsdGgiLAogICJzdGF0dXMiOiAyMDAsCiAgImZvcmNlZCI6IGZhbHNlLAogICJwcm9ibGVtcyI6IFtdCiB9LAogewogICJvcCI6ICJnZXRJbnNpZ2h0c1RvZGF5IiwKICAibWV0aG9kIjogIkdFVCIsCiAgInBhdGgiOiAiL2FwaS9pbnNpZ2h0cy90b2RheSIsCiAgInN0YXR1cyI6IDIwMCwKICAiZm9yY2VkIjogZmFsc2UsCiAgInByb2JsZW1zIjogW10KIH0sCiB7CiAgIm9wIjogImdldE1lIiwKICAibWV0aG9kIjogIkdFVCIsCiAgInBhdGgiOiAiL2FwaS9hdXRoL21lIiwKICAic3RhdHVzIjogMjAwLAogICJmb3JjZWQiOiBmYWxzZSwKICAicHJvYmxlbXMiOiBbXQogfSwKIHsKICAib3AiOiAiZ2V0SGVhbHRoIiwKICAibWV0aG9kIjogIkdFVCIsCiAgInBhdGgiOiAiL2FwaS9oZWFsdGgiLAogICJzdGF0dXMiOiAyMDAsCiAgImZvcmNlZCI6IGZhbHNlLAogICJwcm9ibGVtcyI6IFtdCiB9LAogewogICJvcCI6ICJsaXN0Tm90aWZpY2F0aW9ucyIsCiAgIm1ldGhvZCI6ICJHRVQiLAogICJwYXRoIjogIi9hcGkvbm90aWZpY2F0aW9ucz9zdGF0dXM9ZHJhZnQmcGFnZV9zaXplPTEwMCIsCiAgInN0YXR1cyI6IDIwMCwKICAiZm9yY2VkIjogZmFsc2UsCiAgInByb2JsZW1zIjogW10KIH0sCiB7CiAgIm9wIjogImxpc3ROb3RpZmljYXRpb25zIiwKICAibWV0aG9kIjogIkdFVCIsCiAgInBhdGgiOiAiL2FwaS9ub3RpZmljYXRpb25zP3BhZ2Vfc2l6ZT0xMDAiLAogICJzdGF0dXMiOiAyMDAsCiAgImZvcmNlZCI6IGZhbHNlLAogICJwcm9ibGVtcyI6IFtdCiB9LAogewogICJvcCI6ICJnZXRJbnNpZ2h0c1RvZGF5IiwKICAibWV0aG9kIjogIkdFVCIsCiAgInBhdGgiOiAiL2FwaS9pbnNpZ2h0cy90b2RheSIsCiAgInN0YXR1cyI6IDIwMCwKICAiZm9yY2VkIjogZmFsc2UsCiAgInByb2JsZW1zIjogW10KIH0sCiB7CiAgIm9wIjogImxpc3RBdWRpdCIsCiAgIm1ldGhvZCI6ICJHRVQiLAogICJwYXRoIjogIi9hcGkvYXVkaXQ/ZW50aXR5X3R5cGU9bm90aWZpY2F0aW9uJmVudGl0eV9pZD1OVEYtMDFNODRTMDUwTVJLUDkwN0JSR1NGU1lIUlgmcGFnZV9zaXplPTUwIiwKICAic3RhdHVzIjogMjAwLAogICJmb3JjZWQiOiBmYWxzZSwKICAicHJvYmxlbXMiOiBbXQogfSwKIHsKICAib3AiOiAiZ2V0T3JkZXIiLAogICJtZXRob2QiOiAiR0VUIiwKICAicGF0aCI6ICIvYXBpL29yZGVycy9PUkQtMjAyNjExMjMtMDE0NSIsCiAgInN0YXR1cyI6IDIwMCwKICAiZm9yY2VkIjogZmFsc2UsCiAgInByb2JsZW1zIjogW10KIH0sCiB7CiAgIm9wIjogImFwcHJvdmVOb3RpZmljYXRpb24iLAogICJtZXRob2QiOiAiUE9TVCIsCiAgInBhdGgiOiAiL2FwaS9ub3RpZmljYXRpb25zL05URi0wMU04NFMwNTBNUktQOTA3QlJHU0ZTWUhSWC9hcHByb3ZlIiwKICAic3RhdHVzIjogNDAzLAogICJmb3JjZWQiOiB0cnVlLAogICJwcm9ibGVtcyI6IFtdCiB9LAogewogICJvcCI6ICJsaXN0Tm90aWZpY2F0aW9ucyIsCiAgIm1ldGhvZCI6ICJHRVQiLAogICJwYXRoIjogIi9hcGkvbm90aWZpY2F0aW9ucz9zdGF0dXM9ZHJhZnQmcGFnZV9zaXplPTEwMCIsCiAgInN0YXR1cyI6IDIwMCwKICAiZm9yY2VkIjogZmFsc2UsCiAgInByb2JsZW1zIjogW10KIH0sCiB7CiAgIm9wIjogImxpc3ROb3RpZmljYXRpb25zIiwKICAibWV0aG9kIjogIkdFVCIsCiAgInBhdGgiOiAiL2FwaS9ub3RpZmljYXRpb25zP3BhZ2Vfc2l6ZT0xMDAiLAogICJzdGF0dXMiOiAyMDAsCiAgImZvcmNlZCI6IGZhbHNlLAogICJwcm9ibGVtcyI6IFtdCiB9LAogewogICJvcCI6ICJnZXRJbnNpZ2h0c1RvZGF5IiwKICAibWV0aG9kIjogIkdFVCIsCiAgInBhdGgiOiAiL2FwaS9pbnNpZ2h0cy90b2RheSIsCiAgInN0YXR1cyI6IDIwMCwKICAiZm9yY2VkIjogZmFsc2UsCiAgInByb2JsZW1zIjogW10KIH0KXQ=="
+                    },
+                    {
+                      "name": "video",
+                      "contentType": "video/webm",
+                      "path": "/Users/smantripragada/Hackathon 5.0/LastMileLabs/.forge/reports/integration/test-results/walk-ERR-S-01-S-02-S-06-de-266cb-wn-403-on-approve-cs-agent-/video.webm"
+                    }
+                  ]
+                }
+              ],
+              "status": "expected"
+            }
+          ],
+          "id": "6311817d0e8983164e3b-bd93875e1953cf8b4eb1",
+          "file": "walk.spec.mjs",
+          "line": 369,
+          "column": 1
+        },
+        {
+          "title": "ERR S-04 stale version: fill fields gets 409 → reload prompt (cs_agent)",
+          "ok": true,
+          "tags": [],
+          "tests": [
+            {
+              "timeout": 120000,
+              "annotations": [
+                {
+                  "type": "video",
+                  "description": "ERR-409-stale-version",
+                  "location": {
+                    "file": "/Users/smantripragada/Hackathon 5.0/LastMileLabs/tests/e2e/integration/walk.spec.mjs",
+                    "line": 389,
+                    "column": 1
+                  }
+                }
+              ],
+              "expectedStatus": "passed",
+              "projectId": "",
+              "projectName": "",
+              "results": [
+                {
+                  "workerIndex": 0,
+                  "parallelIndex": 0,
+                  "status": "passed",
+                  "duration": 1368,
+                  "errors": [],
+                  "stdout": [],
+                  "stderr": [],
+                  "retry": 0,
+                  "startTime": "2026-11-23T18:49:04.161Z",
+                  "annotations": [
+                    {
+                      "type": "video",
+                      "description": "ERR-409-stale-version",
+                      "location": {
+                        "file": "/Users/smantripragada/Hackathon 5.0/LastMileLabs/tests/e2e/integration/walk.spec.mjs",
+                        "line": 389,
+                        "column": 1
+                      }
+                    }
+                  ],
+                  "attachments": [
+                    {
+                      "name": "screenshot",
+                      "contentType": "image/png",
+                      "path": "/Users/smantripragada/Hackathon 5.0/LastMileLabs/.forge/reports/integration/test-results/walk-ERR-S-04-stale-versio-7cf40-9-→-reload-prompt-cs-agent-/test-finished-1.png"
+                    },
+                    {
+                      "name": "api-calls.json",
+                      "contentType": "application/json",
+                      "body": "WwogewogICJvcCI6ICJnZXRJbnNpZ2h0c1RvZGF5IiwKICAibWV0aG9kIjogIkdFVCIsCiAgInBhdGgiOiAiL2FwaS9pbnNpZ2h0cy90b2RheSIsCiAgInN0YXR1cyI6IDIwMCwKICAiZm9yY2VkIjogZmFsc2UsCiAgInByb2JsZW1zIjogW10KIH0sCiB7CiAgIm9wIjogImxpc3RPcmRlcnMiLAogICJtZXRob2QiOiAiR0VUIiwKICAicGF0aCI6ICIvYXBpL29yZGVycz9zdGF0dXM9YWxsb2NhdGlvbl9ibG9ja2VkJnBhZ2Vfc2l6ZT0xIiwKICAic3RhdHVzIjogMjAwLAogICJmb3JjZWQiOiBmYWxzZSwKICAicHJvYmxlbXMiOiBbXQogfSwKIHsKICAib3AiOiAibGlzdE9yZGVycyIsCiAgIm1ldGhvZCI6ICJHRVQiLAogICJwYXRoIjogIi9hcGkvb3JkZXJzP3Njb3BlPXRvZGF5JnJpc2tfbGV2ZWw9SElHSCUyQ01FRElVTSZzb3J0PXJ1cGVlc19hdF9yaXNrX2Rlc2MmcGFnZV9zaXplPTEwIiwKICAic3RhdHVzIjogMjAwLAogICJmb3JjZWQiOiBmYWxzZSwKICAicHJvYmxlbXMiOiBbXQogfSwKIHsKICAib3AiOiAibGlzdE5vdGlmaWNhdGlvbnMiLAogICJtZXRob2QiOiAiR0VUIiwKICAicGF0aCI6ICIvYXBpL25vdGlmaWNhdGlvbnM/c3RhdHVzPWRyYWZ0JnBhZ2Vfc2l6ZT0xMDAiLAogICJzdGF0dXMiOiAyMDAsCiAgImZvcmNlZCI6IGZhbHNlLAogICJwcm9ibGVtcyI6IFtdCiB9LAogewogICJvcCI6ICJnZXRJbnNpZ2h0c1N1bW1hcnkiLAogICJtZXRob2QiOiAiR0VUIiwKICAicGF0aCI6ICIvYXBpL2luc2lnaHRzL3N1bW1hcnkiLAogICJzdGF0dXMiOiAyMDAsCiAgImZvcmNlZCI6IGZhbHNlLAogICJwcm9ibGVtcyI6IFtdCiB9LAogewogICJvcCI6ICJsaXN0T3JkZXJzIiwKICAibWV0aG9kIjogIkdFVCIsCiAgInBhdGgiOiAiL2FwaS9vcmRlcnM/c3RhdHVzPW5lZWRzX3JldmlldyZzb3J0PWR1ZV9hdF9hc2MmcGFnZV9zaXplPTUiLAogICJzdGF0dXMiOiAyMDAsCiAgImZvcmNlZCI6IGZhbHNlLAogICJwcm9ibGVtcyI6IFtdCiB9LAogewogICJvcCI6ICJnZXRSZWZlcmVuY2UiLAogICJtZXRob2QiOiAiR0VUIiwKICAicGF0aCI6ICIvYXBpL3JlZmVyZW5jZSIsCiAgInN0YXR1cyI6IDIwMCwKICAiZm9yY2VkIjogZmFsc2UsCiAgInByb2JsZW1zIjogW10KIH0sCiB7CiAgIm9wIjogImdldENhcnJpZXJSZWdpb24iLAogICJtZXRob2QiOiAiR0VUIiwKICAicGF0aCI6ICIvYXBpL2luc2lnaHRzL2NhcnJpZXItcmVnaW9uIiwKICAic3RhdHVzIjogMjAwLAogICJmb3JjZWQiOiBmYWxzZSwKICAicHJvYmxlbXMiOiBbXQogfSwKIHsKICAib3AiOiAibGlzdFJ1bGVzIiwKICAibWV0aG9kIjogIkdFVCIsCiAgInBhdGgiOiAiL2FwaS9ydWxlcyIsCiAgInN0YXR1cyI6IDIwMCwKICAiZm9yY2VkIjogZmFsc2UsCiAgInByb2JsZW1zIjogW10KIH0sCiB7CiAgIm9wIjogImdldE1lIiwKICAibWV0aG9kIjogIkdFVCIsCiAgInBhdGgiOiAiL2FwaS9hdXRoL21lIiwKICAic3RhdHVzIjogMjAwLAogICJmb3JjZWQiOiBmYWxzZSwKICAicHJvYmxlbXMiOiBbXQogfSwKIHsKICAib3AiOiAic2ltdWxhdGUiLAogICJtZXRob2QiOiAiUE9TVCIsCiAgInBhdGgiOiAiL2FwaS9zaW11bGF0ZSIsCiAgInN0YXR1cyI6IDIwMCwKICAiZm9yY2VkIjogZmFsc2UsCiAgInByb2JsZW1zIjogW10KIH0sCiB7CiAgIm9wIjogInNpbXVsYXRlIiwKICAibWV0aG9kIjogIlBPU1QiLAogICJwYXRoIjogIi9hcGkvc2ltdWxhdGUiLAogICJzdGF0dXMiOiAyMDAsCiAgImZvcmNlZCI6IGZhbHNlLAogICJwcm9ibGVtcyI6IFtdCiB9LAogewogICJvcCI6ICJnZXRIZWFsdGgiLAogICJtZXRob2QiOiAiR0VUIiwKICAicGF0aCI6ICIvYXBpL2hlYWx0aCIsCiAgInN0YXR1cyI6IDIwMCwKICAiZm9yY2VkIjogZmFsc2UsCiAgInByb2JsZW1zIjogW10KIH0sCiB7CiAgIm9wIjogImdldE1lIiwKICAibWV0aG9kIjogIkdFVCIsCiAgInBhdGgiOiAiL2FwaS9hdXRoL21lIiwKICAic3RhdHVzIjogMjAwLAogICJmb3JjZWQiOiBmYWxzZSwKICAicHJvYmxlbXMiOiBbXQogfSwKIHsKICAib3AiOiAiZ2V0SW5zaWdodHNUb2RheSIsCiAgIm1ldGhvZCI6ICJHRVQiLAogICJwYXRoIjogIi9hcGkvaW5zaWdodHMvdG9kYXkiLAogICJzdGF0dXMiOiAyMDAsCiAgImZvcmNlZCI6IGZhbHNlLAogICJwcm9ibGVtcyI6IFtdCiB9LAogewogICJvcCI6ICJnZXRIZWFsdGgiLAogICJtZXRob2QiOiAiR0VUIiwKICAicGF0aCI6ICIvYXBpL2hlYWx0aCIsCiAgInN0YXR1cyI6IDIwMCwKICAiZm9yY2VkIjogZmFsc2UsCiAgInByb2JsZW1zIjogW10KIH0sCiB7CiAgIm9wIjogImdldE9yZGVyIiwKICAibWV0aG9kIjogIkdFVCIsCiAgInBhdGgiOiAiL2FwaS9vcmRlcnMvT1JELTIwMjYxMTI0LTAwMjEiLAogICJzdGF0dXMiOiAyMDAsCiAgImZvcmNlZCI6IGZhbHNlLAogICJwcm9ibGVtcyI6IFtdCiB9LAogewogICJvcCI6ICJnZXRSZWZlcmVuY2UiLAogICJtZXRob2QiOiAiR0VUIiwKICAicGF0aCI6ICIvYXBpL3JlZmVyZW5jZSIsCiAgInN0YXR1cyI6IDIwMCwKICAiZm9yY2VkIjogZmFsc2UsCiAgInByb2JsZW1zIjogW10KIH0sCiB7CiAgIm9wIjogImxpc3RSdWxlcyIsCiAgIm1ldGhvZCI6ICJHRVQiLAogICJwYXRoIjogIi9hcGkvcnVsZXMiLAogICJzdGF0dXMiOiAyMDAsCiAgImZvcmNlZCI6IGZhbHNlLAogICJwcm9ibGVtcyI6IFtdCiB9LAogewogICJvcCI6ICJsaXN0QXVkaXQiLAogICJtZXRob2QiOiAiR0VUIiwKICAicGF0aCI6ICIvYXBpL2F1ZGl0P2VudGl0eV90eXBlPW9yZGVyJmVudGl0eV9pZD1PUkQtMjAyNjExMjQtMDAyMSZwYWdlX3NpemU9NTAiLAogICJzdGF0dXMiOiAyMDAsCiAgImZvcmNlZCI6IGZhbHNlLAogICJwcm9ibGVtcyI6IFtdCiB9LAogewogICJvcCI6ICJ1cGRhdGVPcmRlckZpZWxkcyIsCiAgIm1ldGhvZCI6ICJQQVRDSCIsCiAgInBhdGgiOiAiL2FwaS9vcmRlcnMvT1JELTIwMjYxMTI0LTAwMjEvZmllbGRzIiwKICAic3RhdHVzIjogNDA5LAogICJmb3JjZWQiOiB0cnVlLAogICJwcm9ibGVtcyI6IFtdCiB9LAogewogICJvcCI6ICJsaXN0QXVkaXQiLAogICJtZXRob2QiOiAiR0VUIiwKICAicGF0aCI6ICIvYXBpL2F1ZGl0P2VudGl0eV90eXBlPW9yZGVyJmVudGl0eV9pZD1PUkQtMjAyNjExMjQtMDAyMSZwYWdlX3NpemU9NTAiLAogICJzdGF0dXMiOiAyMDAsCiAgImZvcmNlZCI6IGZhbHNlLAogICJwcm9ibGVtcyI6IFtdCiB9LAogewogICJvcCI6ICJnZXRPcmRlciIsCiAgIm1ldGhvZCI6ICJHRVQiLAogICJwYXRoIjogIi9hcGkvb3JkZXJzL09SRC0yMDI2MTEyNC0wMDIxIiwKICAic3RhdHVzIjogMjAwLAogICJmb3JjZWQiOiBmYWxzZSwKICAicHJvYmxlbXMiOiBbXQogfSwKIHsKICAib3AiOiAiZ2V0SW5zaWdodHNUb2RheSIsCiAgIm1ldGhvZCI6ICJHRVQiLAogICJwYXRoIjogIi9hcGkvaW5zaWdodHMvdG9kYXkiLAogICJzdGF0dXMiOiAyMDAsCiAgImZvcmNlZCI6IGZhbHNlLAogICJwcm9ibGVtcyI6IFtdCiB9Cl0="
+                    },
+                    {
+                      "name": "video",
+                      "contentType": "video/webm",
+                      "path": "/Users/smantripragada/Hackathon 5.0/LastMileLabs/.forge/reports/integration/test-results/walk-ERR-S-04-stale-versio-7cf40-9-→-reload-prompt-cs-agent-/video.webm"
+                    }
+                  ]
+                }
+              ],
+              "status": "expected"
+            }
+          ],
+          "id": "6311817d0e8983164e3b-4eea84a93f2812715038",
+          "file": "walk.spec.mjs",
+          "line": 389,
+          "column": 1
+        },
+        {
+          "title": "AUTH session revoked on the server while the cookie still verifies → login with expired notice, no redirect loop (cs_agent)",
+          "ok": true,
+          "tags": [],
+          "tests": [
+            {
+              "timeout": 120000,
+              "annotations": [
+                {
+                  "type": "video",
+                  "description": "AUTH-revoked-session-no-loop",
+                  "location": {
+                    "file": "/Users/smantripragada/Hackathon 5.0/LastMileLabs/tests/e2e/integration/walk.spec.mjs",
+                    "line": 403,
+                    "column": 1
+                  }
+                }
+              ],
+              "expectedStatus": "passed",
+              "projectId": "",
+              "projectName": "",
+              "results": [
+                {
+                  "workerIndex": 0,
+                  "parallelIndex": 0,
+                  "status": "passed",
+                  "duration": 4979,
+                  "errors": [],
+                  "stdout": [],
+                  "stderr": [],
+                  "retry": 0,
+                  "startTime": "2026-11-23T18:49:05.532Z",
+                  "annotations": [
+                    {
+                      "type": "video",
+                      "description": "AUTH-revoked-session-no-loop",
+                      "location": {
+                        "file": "/Users/smantripragada/Hackathon 5.0/LastMileLabs/tests/e2e/integration/walk.spec.mjs",
+                        "line": 403,
+                        "column": 1
+                      }
+                    }
+                  ],
+                  "attachments": [
+                    {
+                      "name": "screenshot",
+                      "contentType": "image/png",
+                      "path": "/Users/smantripragada/Hackathon 5.0/LastMileLabs/.forge/reports/integration/test-results/walk-AUTH-session-revoked--1680f--no-redirect-loop-cs-agent-/test-finished-1.png"
+                    },
+                    {
+                      "name": "api-calls.json",
+                      "contentType": "application/json",
+                      "body": "WwogewogICJvcCI6ICJnZXRNZSIsCiAgIm1ldGhvZCI6ICJHRVQiLAogICJwYXRoIjogIi9hcGkvYXV0aC9tZSIsCiAgInN0YXR1cyI6IDQwMSwKICAiZm9yY2VkIjogZmFsc2UsCiAgInByb2JsZW1zIjogW10KIH0sCiB7CiAgIm9wIjogImxvZ2luIiwKICAibWV0aG9kIjogIlBPU1QiLAogICJwYXRoIjogIi9hcGkvYXV0aC9sb2dpbiIsCiAgInN0YXR1cyI6IDIwMCwKICAiZm9yY2VkIjogZmFsc2UsCiAgInByb2JsZW1zIjogW10KIH0sCiB7CiAgIm9wIjogImdldE1lIiwKICAibWV0aG9kIjogIkdFVCIsCiAgInBhdGgiOiAiL2FwaS9hdXRoL21lIiwKICAic3RhdHVzIjogMjAwLAogICJmb3JjZWQiOiBmYWxzZSwKICAicHJvYmxlbXMiOiBbXQogfSwKIHsKICAib3AiOiAiZ2V0SGVhbHRoIiwKICAibWV0aG9kIjogIkdFVCIsCiAgInBhdGgiOiAiL2FwaS9oZWFsdGgiLAogICJzdGF0dXMiOiAyMDAsCiAgImZvcmNlZCI6IGZhbHNlLAogICJwcm9ibGVtcyI6IFtdCiB9LAogewogICJvcCI6ICJnZXRJbnNpZ2h0c1RvZGF5IiwKICAibWV0aG9kIjogIkdFVCIsCiAgInBhdGgiOiAiL2FwaS9pbnNpZ2h0cy90b2RheSIsCiAgInN0YXR1cyI6IDIwMCwKICAiZm9yY2VkIjogZmFsc2UsCiAgInByb2JsZW1zIjogW10KIH0sCiB7CiAgIm9wIjogImxpc3RPcmRlcnMiLAogICJtZXRob2QiOiAiR0VUIiwKICAicGF0aCI6ICIvYXBpL29yZGVycz9zb3J0PXJlY2VpdmVkX2Rlc2MmcGFnZT0xJnBhZ2Vfc2l6ZT0yNSIsCiAgInN0YXR1cyI6IDIwMCwKICAiZm9yY2VkIjogZmFsc2UsCiAgInByb2JsZW1zIjogW10KIH0sCiB7CiAgIm9wIjogImdldEluc2lnaHRzVG9kYXkiLAogICJtZXRob2QiOiAiR0VUIiwKICAicGF0aCI6ICIvYXBpL2luc2lnaHRzL3RvZGF5IiwKICAic3RhdHVzIjogNDAxLAogICJmb3JjZWQiOiBmYWxzZSwKICAicHJvYmxlbXMiOiBbXQogfSwKIHsKICAib3AiOiAiZ2V0TWUiLAogICJtZXRob2QiOiAiR0VUIiwKICAicGF0aCI6ICIvYXBpL2F1dGgvbWUiLAogICJzdGF0dXMiOiA0MDEsCiAgImZvcmNlZCI6IGZhbHNlLAogICJwcm9ibGVtcyI6IFtdCiB9LAogewogICJvcCI6ICJnZXRIZWFsdGgiLAogICJtZXRob2QiOiAiR0VUIiwKICAicGF0aCI6ICIvYXBpL2hlYWx0aCIsCiAgInN0YXR1cyI6IDIwMCwKICAiZm9yY2VkIjogZmFsc2UsCiAgInByb2JsZW1zIjogW10KIH0sCiB7CiAgIm9wIjogImdldE1lIiwKICAibWV0aG9kIjogIkdFVCIsCiAgInBhdGgiOiAiL2FwaS9hdXRoL21lIiwKICAic3RhdHVzIjogNDAxLAogICJmb3JjZWQiOiBmYWxzZSwKICAicHJvYmxlbXMiOiBbXQogfSwKIHsKICAib3AiOiAic2ltdWxhdGUiLAogICJtZXRob2QiOiAiUE9TVCIsCiAgInBhdGgiOiAiL2FwaS9zaW11bGF0ZSIsCiAgInN0YXR1cyI6IDQwMSwKICAiZm9yY2VkIjogZmFsc2UsCiAgInByb2JsZW1zIjogW10KIH0sCiB7CiAgIm9wIjogImdldEluc2lnaHRzVG9kYXkiLAogICJtZXRob2QiOiAiR0VUIiwKICAicGF0aCI6ICIvYXBpL2luc2lnaHRzL3RvZGF5IiwKICAic3RhdHVzIjogNDAxLAogICJmb3JjZWQiOiBmYWxzZSwKICAicHJvYmxlbXMiOiBbXQogfSwKIHsKICAib3AiOiAibGlzdE9yZGVycyIsCiAgIm1ldGhvZCI6ICJHRVQiLAogICJwYXRoIjogIi9hcGkvb3JkZXJzP3Njb3BlPXRvZGF5JnJpc2tfbGV2ZWw9SElHSCUyQ01FRElVTSZzb3J0PXJ1cGVlc19hdF9yaXNrX2Rlc2MmcGFnZV9zaXplPTEwIiwKICAic3RhdHVzIjogNDAxLAogICJmb3JjZWQiOiBmYWxzZSwKICAicHJvYmxlbXMiOiBbXQogfSwKIHsKICAib3AiOiAibGlzdE9yZGVycyIsCiAgIm1ldGhvZCI6ICJHRVQiLAogICJwYXRoIjogIi9hcGkvb3JkZXJzP3N0YXR1cz1uZWVkc19yZXZpZXcmc29ydD1kdWVfYXRfYXNjJnBhZ2Vfc2l6ZT01IiwKICAic3RhdHVzIjogNDAxLAogICJmb3JjZWQiOiBmYWxzZSwKICAicHJvYmxlbXMiOiBbXQogfSwKIHsKICAib3AiOiAibGlzdE9yZGVycyIsCiAgIm1ldGhvZCI6ICJHRVQiLAogICJwYXRoIjogIi9hcGkvb3JkZXJzP3N0YXR1cz1hbGxvY2F0aW9uX2Jsb2NrZWQmcGFnZV9zaXplPTEiLAogICJzdGF0dXMiOiA0MDEsCiAgImZvcmNlZCI6IGZhbHNlLAogICJwcm9ibGVtcyI6IFtdCiB9LAogewogICJvcCI6ICJsaXN0Tm90aWZpY2F0aW9ucyIsCiAgIm1ldGhvZCI6ICJHRVQiLAogICJwYXRoIjogIi9hcGkvbm90aWZpY2F0aW9ucz9zdGF0dXM9ZHJhZnQmcGFnZV9zaXplPTEwMCIsCiAgInN0YXR1cyI6IDQwMSwKICAiZm9yY2VkIjogZmFsc2UsCiAgInByb2JsZW1zIjogW10KIH0sCiB7CiAgIm9wIjogImdldEluc2lnaHRzU3VtbWFyeSIsCiAgIm1ldGhvZCI6ICJHRVQiLAogICJwYXRoIjogIi9hcGkvaW5zaWdodHMvc3VtbWFyeSIsCiAgInN0YXR1cyI6IDQwMSwKICAiZm9yY2VkIjogZmFsc2UsCiAgInByb2JsZW1zIjogW10KIH0sCiB7CiAgIm9wIjogImdldENhcnJpZXJSZWdpb24iLAogICJtZXRob2QiOiAiR0VUIiwKICAicGF0aCI6ICIvYXBpL2luc2lnaHRzL2NhcnJpZXItcmVnaW9uIiwKICAic3RhdHVzIjogNDAxLAogICJmb3JjZWQiOiBmYWxzZSwKICAicHJvYmxlbXMiOiBbXQogfSwKIHsKICAib3AiOiAiZ2V0UmVmZXJlbmNlIiwKICAibWV0aG9kIjogIkdFVCIsCiAgInBhdGgiOiAiL2FwaS9yZWZlcmVuY2UiLAogICJzdGF0dXMiOiA0MDEsCiAgImZvcmNlZCI6IGZhbHNlLAogICJwcm9ibGVtcyI6IFtdCiB9LAogewogICJvcCI6ICJsaXN0UnVsZXMiLAogICJtZXRob2QiOiAiR0VUIiwKICAicGF0aCI6ICIvYXBpL3J1bGVzIiwKICAic3RhdHVzIjogNDAxLAogICJmb3JjZWQiOiBmYWxzZSwKICAicHJvYmxlbXMiOiBbXQogfSwKIHsKICAib3AiOiAiZ2V0TWUiLAogICJtZXRob2QiOiAiR0VUIiwKICAicGF0aCI6ICIvYXBpL2F1dGgvbWUiLAogICJzdGF0dXMiOiA0MDEsCiAgImZvcmNlZCI6IGZhbHNlLAogICJwcm9ibGVtcyI6IFtdCiB9LAogewogICJvcCI6ICJnZXRIZWFsdGgiLAogICJtZXRob2QiOiAiR0VUIiwKICAicGF0aCI6ICIvYXBpL2hlYWx0aCIsCiAgInN0YXR1cyI6IDIwMCwKICAiZm9yY2VkIjogZmFsc2UsCiAgInByb2JsZW1zIjogW10KIH0sCiB7CiAgIm9wIjogInNpbXVsYXRlIiwKICAibWV0aG9kIjogIlBPU1QiLAogICJwYXRoIjogIi9hcGkvc2ltdWxhdGUiLAogICJzdGF0dXMiOiA0MDEsCiAgImZvcmNlZCI6IGZhbHNlLAogICJwcm9ibGVtcyI6IFtdCiB9LAogewogICJvcCI6ICJnZXRNZSIsCiAgIm1ldGhvZCI6ICJHRVQiLAogICJwYXRoIjogIi9hcGkvYXV0aC9tZSIsCiAgInN0YXR1cyI6IDQwMSwKICAiZm9yY2VkIjogZmFsc2UsCiAgInByb2JsZW1zIjogW10KIH0sCiB7CiAgIm9wIjogImxvZ2luIiwKICAibWV0aG9kIjogIlBPU1QiLAogICJwYXRoIjogIi9hcGkvYXV0aC9sb2dpbiIsCiAgInN0YXR1cyI6IDIwMCwKICAiZm9yY2VkIjogZmFsc2UsCiAgInByb2JsZW1zIjogW10KIH0sCiB7CiAgIm9wIjogInNpbXVsYXRlIiwKICAibWV0aG9kIjogIlBPU1QiLAogICJwYXRoIjogIi9hcGkvc2ltdWxhdGUiLAogICJzdGF0dXMiOiAyMDAsCiAgImZvcmNlZCI6IGZhbHNlLAogICJwcm9ibGVtcyI6IFtdCiB9LAogewogICJvcCI6ICJsaXN0T3JkZXJzIiwKICAibWV0aG9kIjogIkdFVCIsCiAgInBhdGgiOiAiL2FwaS9vcmRlcnM/c2NvcGU9dG9kYXkmcmlza19sZXZlbD1ISUdIJTJDTUVESVVNJnNvcnQ9cnVwZWVzX2F0X3Jpc2tfZGVzYyZwYWdlX3NpemU9MTAiLAogICJzdGF0dXMiOiAyMDAsCiAgImZvcmNlZCI6IGZhbHNlLAogICJwcm9ibGVtcyI6IFtdCiB9LAogewogICJvcCI6ICJsaXN0T3JkZXJzIiwKICAibWV0aG9kIjogIkdFVCIsCiAgInBhdGgiOiAiL2FwaS9vcmRlcnM/c3RhdHVzPW5lZWRzX3JldmlldyZzb3J0PWR1ZV9hdF9hc2MmcGFnZV9zaXplPTUiLAogICJzdGF0dXMiOiAyMDAsCiAgImZvcmNlZCI6IGZhbHNlLAogICJwcm9ibGVtcyI6IFtdCiB9LAogewogICJvcCI6ICJsaXN0T3JkZXJzIiwKICAibWV0aG9kIjogIkdFVCIsCiAgInBhdGgiOiAiL2FwaS9vcmRlcnM/c3RhdHVzPWFsbG9jYXRpb25fYmxvY2tlZCZwYWdlX3NpemU9MSIsCiAgInN0YXR1cyI6IDIwMCwKICAiZm9yY2VkIjogZmFsc2UsCiAgInByb2JsZW1zIjogW10KIH0sCiB7CiAgIm9wIjogImxpc3ROb3RpZmljYXRpb25zIiwKICAibWV0aG9kIjogIkdFVCIsCiAgInBhdGgiOiAiL2FwaS9ub3RpZmljYXRpb25zP3N0YXR1cz1kcmFmdCZwYWdlX3NpemU9MTAwIiwKICAic3RhdHVzIjogMjAwLAogICJmb3JjZWQiOiBmYWxzZSwKICAicHJvYmxlbXMiOiBbXQogfSwKIHsKICAib3AiOiAiZ2V0SW5zaWdodHNUb2RheSIsCiAgIm1ldGhvZCI6ICJHRVQiLAogICJwYXRoIjogIi9hcGkvaW5zaWdodHMvdG9kYXkiLAogICJzdGF0dXMiOiAyMDAsCiAgImZvcmNlZCI6IGZhbHNlLAogICJwcm9ibGVtcyI6IFtdCiB9LAogewogICJvcCI6ICJnZXRJbnNpZ2h0c1N1bW1hcnkiLAogICJtZXRob2QiOiAiR0VUIiwKICAicGF0aCI6ICIvYXBpL2luc2lnaHRzL3N1bW1hcnkiLAogICJzdGF0dXMiOiAyMDAsCiAgImZvcmNlZCI6IGZhbHNlLAogICJwcm9ibGVtcyI6IFtdCiB9LAogewogICJvcCI6ICJzaW11bGF0ZSIsCiAgIm1ldGhvZCI6ICJQT1NUIiwKICAicGF0aCI6ICIvYXBpL3NpbXVsYXRlIiwKICAic3RhdHVzIjogMjAwLAogICJmb3JjZWQiOiBmYWxzZSwKICAicHJvYmxlbXMiOiBbXQogfSwKIHsKICAib3AiOiAiZ2V0SGVhbHRoIiwKICAibWV0aG9kIjogIkdFVCIsCiAgInBhdGgiOiAiL2FwaS9oZWFsdGgiLAogICJzdGF0dXMiOiAyMDAsCiAgImZvcmNlZCI6IGZhbHNlLAogICJwcm9ibGVtcyI6IFtdCiB9LAogewogICJvcCI6ICJnZXRSZWZlcmVuY2UiLAogICJtZXRob2QiOiAiR0VUIiwKICAicGF0aCI6ICIvYXBpL3JlZmVyZW5jZSIsCiAgInN0YXR1cyI6IDIwMCwKICAiZm9yY2VkIjogZmFsc2UsCiAgInByb2JsZW1zIjogW10KIH0sCiB7CiAgIm9wIjogImdldENhcnJpZXJSZWdpb24iLAogICJtZXRob2QiOiAiR0VUIiwKICAicGF0aCI6ICIvYXBpL2luc2lnaHRzL2NhcnJpZXItcmVnaW9uIiwKICAic3RhdHVzIjogMjAwLAogICJmb3JjZWQiOiBmYWxzZSwKICAicHJvYmxlbXMiOiBbXQogfSwKIHsKICAib3AiOiAibGlzdFJ1bGVzIiwKICAibWV0aG9kIjogIkdFVCIsCiAgInBhdGgiOiAiL2FwaS9ydWxlcyIsCiAgInN0YXR1cyI6IDIwMCwKICAiZm9yY2VkIjogZmFsc2UsCiAgInByb2JsZW1zIjogW10KIH0KXQ=="
+                    },
+                    {
+                      "name": "video",
+                      "contentType": "video/webm",
+                      "path": "/Users/smantripragada/Hackathon 5.0/LastMileLabs/.forge/reports/integration/test-results/walk-AUTH-session-revoked--1680f--no-redirect-loop-cs-agent-/video.webm"
+                    }
+                  ]
+                }
+              ],
+              "status": "expected"
+            }
+          ],
+          "id": "6311817d0e8983164e3b-7e10a4019f8852aa59a0",
+          "file": "walk.spec.mjs",
+          "line": 403,
+          "column": 1
+        },
+        {
+          "title": "AUTH sign out: logout 204 → /login, staff pages redirect, old cookie revoked; dropped cookie → login (cs_agent)",
+          "ok": true,
+          "tags": [],
+          "tests": [
+            {
+              "timeout": 120000,
+              "annotations": [
+                {
+                  "type": "video",
+                  "description": "AUTH-sign-out",
+                  "location": {
+                    "file": "/Users/smantripragada/Hackathon 5.0/LastMileLabs/tests/e2e/integration/walk.spec.mjs",
+                    "line": 423,
+                    "column": 1
+                  }
+                }
+              ],
+              "expectedStatus": "passed",
+              "projectId": "",
+              "projectName": "",
+              "results": [
+                {
+                  "workerIndex": 0,
+                  "parallelIndex": 0,
+                  "status": "passed",
+                  "duration": 2912,
+                  "errors": [],
+                  "stdout": [],
+                  "stderr": [],
+                  "retry": 0,
+                  "startTime": "2026-11-23T18:49:10.514Z",
+                  "annotations": [
+                    {
+                      "type": "video",
+                      "description": "AUTH-sign-out",
+                      "location": {
+                        "file": "/Users/smantripragada/Hackathon 5.0/LastMileLabs/tests/e2e/integration/walk.spec.mjs",
+                        "line": 423,
+                        "column": 1
+                      }
+                    }
+                  ],
+                  "attachments": [
+                    {
+                      "name": "screenshot",
+                      "contentType": "image/png",
+                      "path": "/Users/smantripragada/Hackathon 5.0/LastMileLabs/.forge/reports/integration/test-results/walk-AUTH-sign-out-logout--8a983-ed-cookie-→-login-cs-agent-/test-finished-1.png"
+                    },
+                    {
+                      "name": "api-calls.json",
+                      "contentType": "application/json",
+                      "body": "WwogewogICJvcCI6ICJnZXRNZSIsCiAgIm1ldGhvZCI6ICJHRVQiLAogICJwYXRoIjogIi9hcGkvYXV0aC9tZSIsCiAgInN0YXR1cyI6IDQwMSwKICAiZm9yY2VkIjogZmFsc2UsCiAgInByb2JsZW1zIjogW10KIH0sCiB7CiAgIm9wIjogImxvZ2luIiwKICAibWV0aG9kIjogIlBPU1QiLAogICJwYXRoIjogIi9hcGkvYXV0aC9sb2dpbiIsCiAgInN0YXR1cyI6IDIwMCwKICAiZm9yY2VkIjogZmFsc2UsCiAgInByb2JsZW1zIjogW10KIH0sCiB7CiAgIm9wIjogImxpc3RPcmRlcnMiLAogICJtZXRob2QiOiAiR0VUIiwKICAicGF0aCI6ICIvYXBpL29yZGVycz9zY29wZT10b2RheSZyaXNrX2xldmVsPUhJR0glMkNNRURJVU0mc29ydD1ydXBlZXNfYXRfcmlza19kZXNjJnBhZ2Vfc2l6ZT0xMCIsCiAgInN0YXR1cyI6IDIwMCwKICAiZm9yY2VkIjogZmFsc2UsCiAgInByb2JsZW1zIjogW10KIH0sCiB7CiAgIm9wIjogImdldEluc2lnaHRzVG9kYXkiLAogICJtZXRob2QiOiAiR0VUIiwKICAicGF0aCI6ICIvYXBpL2luc2lnaHRzL3RvZGF5IiwKICAic3RhdHVzIjogMjAwLAogICJmb3JjZWQiOiBmYWxzZSwKICAicHJvYmxlbXMiOiBbXQogfSwKIHsKICAib3AiOiAibGlzdE9yZGVycyIsCiAgIm1ldGhvZCI6ICJHRVQiLAogICJwYXRoIjogIi9hcGkvb3JkZXJzP3N0YXR1cz1hbGxvY2F0aW9uX2Jsb2NrZWQmcGFnZV9zaXplPTEiLAogICJzdGF0dXMiOiAyMDAsCiAgImZvcmNlZCI6IGZhbHNlLAogICJwcm9ibGVtcyI6IFtdCiB9LAogewogICJvcCI6ICJsaXN0Tm90aWZpY2F0aW9ucyIsCiAgIm1ldGhvZCI6ICJHRVQiLAogICJwYXRoIjogIi9hcGkvbm90aWZpY2F0aW9ucz9zdGF0dXM9ZHJhZnQmcGFnZV9zaXplPTEwMCIsCiAgInN0YXR1cyI6IDIwMCwKICAiZm9yY2VkIjogZmFsc2UsCiAgInByb2JsZW1zIjogW10KIH0sCiB7CiAgIm9wIjogImxpc3RPcmRlcnMiLAogICJtZXRob2QiOiAiR0VUIiwKICAicGF0aCI6ICIvYXBpL29yZGVycz9zdGF0dXM9bmVlZHNfcmV2aWV3JnNvcnQ9ZHVlX2F0X2FzYyZwYWdlX3NpemU9NSIsCiAgInN0YXR1cyI6IDIwMCwKICAiZm9yY2VkIjogZmFsc2UsCiAgInByb2JsZW1zIjogW10KIH0sCiB7CiAgIm9wIjogImdldEluc2lnaHRzU3VtbWFyeSIsCiAgIm1ldGhvZCI6ICJHRVQiLAogICJwYXRoIjogIi9hcGkvaW5zaWdodHMvc3VtbWFyeSIsCiAgInN0YXR1cyI6IDIwMCwKICAiZm9yY2VkIjogZmFsc2UsCiAgInByb2JsZW1zIjogW10KIH0sCiB7CiAgIm9wIjogImdldENhcnJpZXJSZWdpb24iLAogICJtZXRob2QiOiAiR0VUIiwKICAicGF0aCI6ICIvYXBpL2luc2lnaHRzL2NhcnJpZXItcmVnaW9uIiwKICAic3RhdHVzIjogMjAwLAogICJmb3JjZWQiOiBmYWxzZSwKICAicHJvYmxlbXMiOiBbXQogfSwKIHsKICAib3AiOiAiZ2V0UmVmZXJlbmNlIiwKICAibWV0aG9kIjogIkdFVCIsCiAgInBhdGgiOiAiL2FwaS9yZWZlcmVuY2UiLAogICJzdGF0dXMiOiAyMDAsCiAgImZvcmNlZCI6IGZhbHNlLAogICJwcm9ibGVtcyI6IFtdCiB9LAogewogICJvcCI6ICJsaXN0UnVsZXMiLAogICJtZXRob2QiOiAiR0VUIiwKICAicGF0aCI6ICIvYXBpL3J1bGVzIiwKICAic3RhdHVzIjogMjAwLAogICJmb3JjZWQiOiBmYWxzZSwKICAicHJvYmxlbXMiOiBbXQogfSwKIHsKICAib3AiOiAic2ltdWxhdGUiLAogICJtZXRob2QiOiAiUE9TVCIsCiAgInBhdGgiOiAiL2FwaS9zaW11bGF0ZSIsCiAgInN0YXR1cyI6IDIwMCwKICAiZm9yY2VkIjogZmFsc2UsCiAgInByb2JsZW1zIjogW10KIH0sCiB7CiAgIm9wIjogImdldEhlYWx0aCIsCiAgIm1ldGhvZCI6ICJHRVQiLAogICJwYXRoIjogIi9hcGkvaGVhbHRoIiwKICAic3RhdHVzIjogMjAwLAogICJmb3JjZWQiOiBmYWxzZSwKICAicHJvYmxlbXMiOiBbXQogfSwKIHsKICAib3AiOiAic2ltdWxhdGUiLAogICJtZXRob2QiOiAiUE9TVCIsCiAgInBhdGgiOiAiL2FwaS9zaW11bGF0ZSIsCiAgInN0YXR1cyI6IDIwMCwKICAiZm9yY2VkIjogZmFsc2UsCiAgInByb2JsZW1zIjogW10KIH0sCiB7CiAgIm9wIjogImxvZ291dCIsCiAgIm1ldGhvZCI6ICJQT1NUIiwKICAicGF0aCI6ICIvYXBpL2F1dGgvbG9nb3V0IiwKICAic3RhdHVzIjogMjA0LAogICJmb3JjZWQiOiBmYWxzZSwKICAicHJvYmxlbXMiOiBbXQogfSwKIHsKICAib3AiOiAiZ2V0TWUiLAogICJtZXRob2QiOiAiR0VUIiwKICAicGF0aCI6ICIvYXBpL2F1dGgvbWUiLAogICJzdGF0dXMiOiA0MDEsCiAgImZvcmNlZCI6IGZhbHNlLAogICJwcm9ibGVtcyI6IFtdCiB9LAogewogICJvcCI6ICJnZXRJbnNpZ2h0c1RvZGF5IiwKICAibWV0aG9kIjogIkdFVCIsCiAgInBhdGgiOiAiL2FwaS9pbnNpZ2h0cy90b2RheSIsCiAgInN0YXR1cyI6IDQwMSwKICAiZm9yY2VkIjogZmFsc2UsCiAgInByb2JsZW1zIjogW10KIH0sCiB7CiAgIm9wIjogImdldEhlYWx0aCIsCiAgIm1ldGhvZCI6ICJHRVQiLAogICJwYXRoIjogIi9hcGkvaGVhbHRoIiwKICAic3RhdHVzIjogMjAwLAogICJmb3JjZWQiOiBmYWxzZSwKICAicHJvYmxlbXMiOiBbXQogfSwKIHsKICAib3AiOiAiZ2V0TWUiLAogICJtZXRob2QiOiAiR0VUIiwKICAicGF0aCI6ICIvYXBpL2F1dGgvbWUiLAogICJzdGF0dXMiOiA0MDEsCiAgImZvcmNlZCI6IGZhbHNlLAogICJwcm9ibGVtcyI6IFtdCiB9LAogewogICJvcCI6ICJnZXRNZSIsCiAgIm1ldGhvZCI6ICJHRVQiLAogICJwYXRoIjogIi9hcGkvYXV0aC9tZSIsCiAgInN0YXR1cyI6IDQwMSwKICAiZm9yY2VkIjogZmFsc2UsCiAgInByb2JsZW1zIjogW10KIH0KXQ=="
+                    },
+                    {
+                      "name": "video",
+                      "contentType": "video/webm",
+                      "path": "/Users/smantripragada/Hackathon 5.0/LastMileLabs/.forge/reports/integration/test-results/walk-AUTH-sign-out-logout--8a983-ed-cookie-→-login-cs-agent-/video.webm"
+                    }
+                  ]
+                }
+              ],
+              "status": "expected"
+            }
+          ],
+          "id": "6311817d0e8983164e3b-51884ffb06c88a08b53a",
+          "file": "walk.spec.mjs",
+          "line": 423,
+          "column": 1
+        }
+      ]
+    }
+  ],
+  "errors": [],
+  "stats": {
+    "startTime": "2026-11-23T18:48:35.496Z",
+    "duration": 38021.122,
+    "expected": 21,
+    "skipped": 0,
+    "unexpected": 0,
+    "flaky": 0
+  }
+}

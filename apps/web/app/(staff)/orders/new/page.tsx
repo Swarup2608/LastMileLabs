@@ -15,6 +15,7 @@ import { useClients, useCreateEmailOrder, useCreateOrder, useMe, useReference } 
 import type { ClientRef, Order, ParsedEmail } from '@/lib/api/types';
 import { CARRIER_IDS, COMMITMENT_TYPES, LLM_MAX_INPUT_CHARS, roleAtLeast, type CarrierId, type CommitmentType } from '@/lib/constants';
 import { count, time } from '@/lib/format';
+import { provenanceFor } from '@/lib/provenance';
 import { emailOrderSchema, fieldErrors, missingFieldLabel, PINCODE_RE } from '@/lib/validation';
 
 // A realistic synthetic client email for the demo (prototype S-03 sample). Not data: the API parses it.
@@ -99,7 +100,7 @@ const PROV_LABEL: Record<string, [Parameters<typeof ProvenanceChip>[0]['kind'], 
   rules: ['email', 'in text'], llm: ['email', 'in text'], input: ['input', 'input'], staff: ['staff', 'staff'], client: ['client', 'client'],
 };
 function ResultCard({ order, parsed, mode }: { order: Order; parsed: ParsedEmail; mode?: string }) {
-  const prov = (k: string, missing: boolean) => (missing ? <ProvenanceChip kind="missing">not in text</ProvenanceChip> : <ProvenanceChip kind={PROV_LABEL[order.field_provenance[k] ?? 'rules']?.[0] ?? 'email'}>{PROV_LABEL[order.field_provenance[k] ?? 'rules']?.[1] ?? 'in text'}</ProvenanceChip>);
+  const prov = (k: string, missing: boolean) => (missing ? <ProvenanceChip kind="missing">not in text</ProvenanceChip> : <ProvenanceChip kind={PROV_LABEL[provenanceFor(order, k) ?? 'rules']?.[0] ?? 'email'}>{PROV_LABEL[provenanceFor(order, k) ?? 'rules']?.[1] ?? 'in text'}</ProvenanceChip>);
   const miss = (p: string) => order.missing_fields.includes(p);
   const d = order.destination;
   const val = (v: string | null | undefined, p: string) => (v && !miss(p) ? v : <span className="missing-val">missing</span>);
@@ -127,7 +128,7 @@ function ResultCard({ order, parsed, mode }: { order: Order; parsed: ParsedEmail
             <tr><td>Pincode</td><td className="mono">{val(d.pincode, 'destination.pincode')} {prov('destination.pincode', miss('destination.pincode'))}</td></tr>
             <tr><td>Contact</td><td className="mono">{val(d.contact_phone ?? d.contact_email, 'destination.contact')} {prov('destination.contact', miss('destination.contact'))}</td></tr>
             {order.line_items.length ? order.line_items.map((l) => (
-              <tr key={l.line_no}><td>Line {l.line_no}</td><td><span className="mono">{l.sku ?? 'unmatched'}</span> {l.sku_name ?? l.product_text} × {l.qty ?? '?'} {prov('line_items', !l.sku)}</td></tr>
+              <tr key={l.line_no}><td>Line {l.line_no}</td><td><span className="mono">{l.sku ?? 'unmatched'}</span> {l.sku_name ?? l.product_text} × {l.qty ?? '?'} {prov(`line_items[${l.line_no - 1}]`, !l.sku)}</td></tr>
             )) : <tr><td>Lines</td><td><span className="missing-val">missing</span> <ProvenanceChip kind="missing">not in text</ProvenanceChip></td></tr>}
             <tr><td>Requested carrier</td><td className="mono">{order.requested_carrier_id ?? <span className="subtle">none (system suggests)</span>}</td></tr>
           </tbody>

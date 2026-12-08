@@ -91,11 +91,11 @@ export const tickSecret = () => process.env.TICK_SECRET!;
 // ---------------------------------------------------------------- OpenAPI response validation
 type Json = Record<string, unknown>;
 export const spec = parseYaml(readFileSync(OPENAPI_PATH, 'utf8')) as Json;
-// Test-only overlay for a known contract defect (.forge/reports/contract-issues.md #5, pending a contract decision):
-// `allOf: [$ref <schema with additionalProperties: false>, { properties: {...} }]` can never accept the properties
-// the second branch adds (JSON Schema evaluates additionalProperties per branch). The intent is unambiguous, so for
-// validation only each such allOf is merged into one closed object. `patchedAllOf` lists what was merged; the
-// contract suite pins it to the known instances so a new occurrence fails loudly instead of being masked.
+// Guard for contract-issues #5 (fixed in contract 1.2.0): `allOf: [$ref <schema with additionalProperties: false>,
+// { properties: {...} }]` can never accept the properties the second branch adds (JSON Schema evaluates
+// additionalProperties per branch). 1.2.0 composes over open `*Fields` schemas closed by `unevaluatedProperties`
+// instead. Any reintroduced instance is merged here for validation and listed in `patchedAllOf`, which the contract
+// suite requires to be empty, so it fails loudly instead of being masked.
 export const patchedAllOf: string[] = [];
 {
   const schemas = (spec.components as Json).schemas as Record<string, Json>;

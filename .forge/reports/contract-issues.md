@@ -52,3 +52,18 @@ already exist in the cached `summary` payload, so it is a small, additive API ch
 | 7 | `rerunOrder`, `sendFixRequest`, `createNotificationDraft`, `approveNotification` | A request with a stray body returns 400 `VALIDATION_ERROR` (empty-body strict schema), but 400 is not documented. | add a 400 response |
 | 8 | `RulesConfigInput.fix_request_daily_deadline` | Pattern `^[0-2][0-9]:[0-5][0-9]$` accepts `24:00`..`29:59`, which are not times of day (API and contract agree, so both accept it). | pattern `^([01][0-9]\|2[0-3]):[0-5][0-9]$`, and the same in zod |
 | 9 | `OrderId` | `ORD-YYYYMMDD-NNNN` caps one IST day at 9,999 orders. The 10,000th order of a day fails the Mongo validator and the API answers 500. | widen to `[0-9]{4,}` (validator and zod too), or return a documented 409/503 at the cap |
+
+## Resolution log (contract-weaver, Stage 8 integration, 2026-11-23): contract 1.2.0
+
+All items decided; details and evidence in `.forge/reports/integration.md` §3.
+
+| # | Decision | Status |
+|---|---|---|
+| 1–3 | Adopted in 1.1.0; verified end to end against the real API (S-13 aggregates, S-01/S-02 columns, S-02 server-side `q`) | resolved |
+| 4 | Not an integration mismatch (S-13 shows only what the payload has, nothing hard-coded). Deferred feature | **open**, owner core-engine (contract 1.3.0 + API), then interface-forge (S-13) |
+| 5 | Shared property sets are now open `DestinationFields` / `RulesConfigFields`; `Destination`, `RulesConfigInput`, `Order.destination`, `RulesConfig` close themselves with `unevaluatedProperties: false`. Test overlay retired (`patchedAllOf` must be `[]`) | resolved (1.2.0) |
+| 6 | `simulate` documents 403 | resolved (1.2.0) |
+| 7 | `rerunOrder`, `sendFixRequest`, `createNotificationDraft`, `approveNotification` document 400 | resolved (1.2.0) |
+| 8 | `fix_request_daily_deadline` (and `pick_list_cutoff`) `^([01][0-9]\|2[0-3]):[0-5][0-9]$` in contract, zod and Mongo validator | resolved (1.2.0) |
+| 9 | `OrderId` / shipment id daily sequence `[0-9]{4,}` in contract, zod, Mongo validator, inbox matcher, web `ORDER_REF_RE` | resolved (1.2.0) |
+| new | Documented: `Health.redis`; `Order.field_provenance` key vocabulary (stored field paths); `PublicUpdateForm.fields` never offers bare `line_items` and may be empty | resolved (1.2.0, doc-only) |

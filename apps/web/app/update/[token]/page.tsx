@@ -36,6 +36,9 @@ export default function UpdatePage() {
       : code === 'TOKEN_USED' ? <End title="Already received" kind="ok">These details were already submitted. Thank you.</End>
         : code === 'UNAUTHORIZED' || code === 'NOT_FOUND' || code === 'VALIDATION_ERROR' ? <End title="This link isn’t valid" kind="error">Please use the latest link from our email, or reply to that email with the details.</End>
           : <End title="Something went wrong" kind="error" retry={() => form.refetch()}>We couldn’t load this page. Please try again in a minute.</End>;
+  } else if (!form.data.data.fields.length) {
+    // Nothing on this link can be filled in a form (only products are missing): products come by replying to the email (I-05).
+    view = <End title="Please reply to our email" kind="info" order={form.data.data.order_ref}>We still need the products and quantities for this order. Please reply to our email with them; nothing else is missing here.</End>;
   } else {
     view = <UpdateForm f={form.data.data} submit={submit} />;
   }

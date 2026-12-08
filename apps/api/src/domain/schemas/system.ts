@@ -285,7 +285,7 @@ export const RulesConfigInputSchema = z.strictObject({
   redelivery_cost_inr: z.number().int().min(0),
   p_late_min_n: z.number().int().min(1),
   fix_request_timeout_min: z.number().int().min(1).max(1440),
-  fix_request_daily_deadline: z.string().regex(/^[0-2][0-9]:[0-5][0-9]$/),
+  fix_request_daily_deadline: z.string().regex(/^([01][0-9]|2[0-3]):[0-5][0-9]$/), // contract 1.2.0 (#8): 00:00–23:59 only
   update_token_ttl_hours: z.number().int().min(1).max(168),
   transit_km_per_day: z.number().int().min(100),
   local_km_threshold: z.number().int().min(0),

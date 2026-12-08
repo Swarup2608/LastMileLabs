@@ -27,6 +27,7 @@ import {
 import type { Order, RecommendedAction, RiskAssessment } from '@/lib/api/types';
 import { CHANNEL_LABEL, COMMITMENT_LABEL, type CarrierId } from '@/lib/constants';
 import { date, dateShort, dateTime, inr, p2, time } from '@/lib/format';
+import { provenanceFor } from '@/lib/provenance';
 import { missingFieldLabel, reasonSchema } from '@/lib/validation';
 
 export default function OrderDetailPage() {
@@ -382,7 +383,7 @@ function ParsedOrder({ o, canWrite, writeReason, onStale, onSaved, skus }: {
   const miss = (p: string) => o.missing_fields.includes(p);
   const src = (k: string, missing: boolean) => {
     if (missing) return <ProvenanceChip kind="missing">{o.channel === 'email' || o.channel === 'other' ? 'not in text' : 'not in input'}</ProvenanceChip>;
-    const p = o.field_provenance[k];
+    const p = provenanceFor(o, k);
     if (!p) return <span className="subtle">—</span>;
     const [kind, label] = PROV[p] ?? ['email', p];
     return <ProvenanceChip kind={kind}>{p === 'rules' || p === 'llm' ? `${o.channel === 'email' ? 'email' : 'message'} text${p === 'llm' ? ' · llm' : ''}` : label}</ProvenanceChip>;
@@ -428,7 +429,7 @@ function ParsedOrder({ o, canWrite, writeReason, onStale, onSaved, skus }: {
                 <tr key={l.line_no}>
                   <td>Line {l.line_no}</td>
                   <td className="mono">{l.sku ?? <span className="missing-val">unmatched</span>} × {l.qty ?? <span className="missing-val">?</span>} <span className="subtle" style={{ fontFamily: 'var(--font-sans)' }}>{l.sku_name ?? l.product_text}</span></td>
-                  <td>{src('line_items', m)}</td>
+                  <td>{src(`line_items[${l.line_no - 1}]`, m)}</td>
                 </tr>
               );
             }) : <tr><td>Lines</td><td><span className="missing-val">missing</span></td><td>{src('line_items', true)}</td></tr>}

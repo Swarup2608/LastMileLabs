@@ -76,7 +76,7 @@ const validators: Record<string, Document> = {
         redelivery_cost_inr: num,
         p_late_min_n: num,
         fix_request_timeout_min: num,
-        fix_request_daily_deadline: { bsonType: 'string', pattern: '^[0-2][0-9]:[0-5][0-9]$' },
+        fix_request_daily_deadline: { bsonType: 'string', pattern: '^([01][0-9]|2[0-3]):[0-5][0-9]$' },
         update_token_ttl_hours: num,
         transit_km_per_day: num,
         local_km_threshold: num,
@@ -92,7 +92,7 @@ const validators: Record<string, Document> = {
       bsonType: 'object',
       required: ['_id', 'client_id', 'channel', 'demo_batch', 'received_at', 'pick_list_date', 'destination', 'address_status', 'address_reasons', 'line_items', 'missing_fields', 'field_provenance', 'warehouse_ranking', 'allocation', 'shipments', 'status', 'pipeline', 'version', 'created_at', 'updated_at'],
       properties: {
-        _id: { bsonType: 'string', pattern: '^ORD-[0-9]{8}-[0-9]{4}$' },
+        _id: { bsonType: 'string', pattern: '^ORD-[0-9]{8}-[0-9]{4,}$' }, // contract 1.2.0 (#9): > 9,999 orders/day
         client_id: { bsonType: 'string', pattern: '^C[0-9]{3}$' },
         channel: { enum: [...CHANNELS] },
         external_ref: nstr,

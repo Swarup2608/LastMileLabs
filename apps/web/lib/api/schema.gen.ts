@@ -763,6 +763,11 @@ export type components = {
              * @enum {string}
              */
             llm: "enabled" | "disabled" | "degraded";
+            /**
+             * @description Added in 1.2.0 (the API already sent it). disabled = no REDIS_URL (Mongo fallbacks); degraded = connection lost
+             * @enum {string}
+             */
+            redis?: "ok" | "degraded" | "disabled";
             rules_version: string;
             /** Format: date */
             demo_date?: string | null;
@@ -805,13 +810,15 @@ export type components = {
             /** @enum {string} */
             account_status: "active" | "threatening_to_leave";
         };
-        Destination: {
+        /** @description Open property set shared by `Destination` (requests, closed) and `Order.destination` (response, closed, adds `region`). 1.2.0, contract-issues */
+        DestinationFields: {
             street?: string | null;
             city?: string | null;
             pincode?: string | null;
             contact_phone?: string | null;
             contact_email?: string | null;
         };
+        Destination: components["schemas"]["DestinationFields"];
         LineItemInput: {
             sku?: string | null;
             product_text?: string | null;
@@ -879,6 +886,7 @@ export type components = {
         PublicUpdateForm: {
             order_ref: string;
             client_name: string;
+            /** @description The token's missing fields that can be filled here. Bare `line_items` (no product parsed at all) is never offered (products are supplied by replying to the email), so the array can be empty; such a field still appears in `still_missing`. 1.2.0 doc clarification (Stage 8, I-05). */
             fields: {
                 path: components["schemas"]["MissingFieldPath"];
                 label: string;
@@ -1084,7 +1092,7 @@ export type components = {
             eta_date?: string | null;
             /** @enum {string|null} */
             commitment_type?: "same_day" | "next_day" | "standard" | null;
-            destination: components["schemas"]["Destination"] & {
+            destination: components["schemas"]["DestinationFields"] & {
                 /** @enum {string|null} */
                 region?: "North" | "South" | "East" | "West" | null;
             };
@@ -1101,6 +1109,7 @@ export type components = {
             /** @enum {string|null} */
             requested_carrier_id?: "A" | "B" | "C" | "D" | "E" | "F" | null;
             missing_fields: components["schemas"]["MissingFieldPath"][];
+            /** @description Keyed by the stored field path, e.g. `commitment_type`, `destination.street`, `destination.contact_phone`, `destination.contact_email`, `line_items[0].sku`, `line_items[0].qty`, `requested_carrier_id` (not the MissingFieldPath grouping `destination.contact` / `line_items`). */
             field_provenance: {
                 [key: string]: "input" | "llm" | "rules" | "staff" | "client";
             };
@@ -1293,7 +1302,8 @@ export type components = {
             /** @constant */
             projected: true;
         };
-        RulesConfigInput: {
+        /** @description Open property set shared by `RulesConfigInput` (request, closed) and `RulesConfig` (response, closed, adds status fields). 1.2.0, contract-issues */
+        RulesConfigFields: {
             version: string;
             notes: string;
             cutoff_hour: number;
@@ -1321,7 +1331,8 @@ export type components = {
             llm_carrier_max_cost_ratio: number;
             max_shipments_per_order: number;
         };
-        RulesConfig: components["schemas"]["RulesConfigInput"] & {
+        RulesConfigInput: components["schemas"]["RulesConfigFields"];
+        RulesConfig: components["schemas"]["RulesConfigFields"] & {
             active: boolean;
             /** Format: date-time */
             created_at: string;
@@ -1897,6 +1908,7 @@ export interface operations {
                     "application/json": components["schemas"]["OrderEnvelope"];
                 };
             };
+            400: components["responses"]["ValidationError"];
             401: components["responses"]["Unauthorized"];
             403: components["responses"]["Forbidden"];
             404: components["responses"]["NotFound"];
@@ -1962,6 +1974,7 @@ export interface operations {
                     };
                 };
             };
+            400: components["responses"]["ValidationError"];
             401: components["responses"]["Unauthorized"];
             403: components["responses"]["Forbidden"];
             404: components["responses"]["NotFound"];
@@ -1988,6 +2001,7 @@ export interface operations {
                     "application/json": components["schemas"]["NotificationEnvelope"];
                 };
             };
+            400: components["responses"]["ValidationError"];
             401: components["responses"]["Unauthorized"];
             403: components["responses"]["Forbidden"];
             404: components["responses"]["NotFound"];
@@ -2107,6 +2121,7 @@ export interface operations {
                     "application/json": components["schemas"]["NotificationEnvelope"];
                 };
             };
+            400: components["responses"]["ValidationError"];
             401: components["responses"]["Unauthorized"];
             403: components["responses"]["Forbidden"];
             404: components["responses"]["NotFound"];
@@ -2428,6 +2443,7 @@ export interface operations {
             };
             400: components["responses"]["ValidationError"];
             401: components["responses"]["Unauthorized"];
+            403: components["responses"]["Forbidden"];
         };
     };
     listRules: {

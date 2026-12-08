@@ -36,11 +36,11 @@ describe('openapi.yaml coverage', () => {
       expect(o.op['x-roles'], o.operationId).toBeDefined();
       expect(o.op['x-stories'], o.operationId).toBeDefined();
     }
-    expect((spec.info as { version: string }).version).toBe('1.1.0');
+    expect((spec.info as { version: string }).version).toBe('1.2.0');
   });
 
-  it('known contract defect #5 (allOf over a closed schema) is limited to the two logged instances', () => {
-    expect(patchedAllOf.sort()).toEqual(['Order.destination', 'RulesConfig']);
+  it('no allOf composes over a closed (additionalProperties: false) schema (contract-issues #5, fixed in 1.2.0)', () => {
+    expect(patchedAllOf).toEqual([]);
   });
 
   it('every operation is routed (never the catch-all 404)', async () => {
@@ -168,7 +168,7 @@ describe('happy-path responses match the documented schemas', () => {
     expect(d.status).toBe(200);
     expect(d.text).toMatch(/swagger/i);
     const j = await request(app).get('/docs/openapi.json');
-    expect(j.body.info.version).toBe('1.1.0');
+    expect(j.body.info.version).toBe('1.2.0');
   });
 
   it('X-Request-Id is echoed and appears in meta.request_id', async () => {

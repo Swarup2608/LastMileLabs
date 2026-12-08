@@ -31,7 +31,10 @@ export async function proxy(req: NextRequest) {
   const { pathname, search } = req.nextUrl;
   const authed = await hasSession(req);
   if (pathname === '/login') {
-    if (authed) return NextResponse.redirect(new URL(safeNext(req.nextUrl.searchParams.get('next')), req.url));
+    // `?reason=expired` means the API already answered 401 for this cookie (revoked jti, deleted user, ...), even though
+    // the JWT still verifies here. Bouncing to `next` would loop /login ↔ page forever (Stage 8 integration fix I-03),
+    // so the login page is shown; its own getMe check still forwards a session the API accepts.
+    if (authed && req.nextUrl.searchParams.get('reason') !== 'expired') return NextResponse.redirect(new URL(safeNext(req.nextUrl.searchParams.get('next')), req.url));
     return NextResponse.next();
   }
   if (!authed) {

@@ -5,7 +5,7 @@ import request from 'supertest';
 import { afterAll, beforeAll, beforeEach, describe, expect, it } from 'vitest';
 import { cols } from '../../src/db/client';
 import { resetRateLimits } from '../../src/middleware/rate-limit';
-import { type Client, expectContract, loginAs, operations, setupApp, teardown } from '../helpers';
+import { type Client, expectContract, loginAs, setupApp, teardown } from '../helpers';
 
 let app: Express;
 let cs: Client;
@@ -286,10 +286,7 @@ describe('strict bodies: an unknown key is a 400 on every mutating route', () =>
       const bad = await as[method](path, { ...valid, injected_field: 1 });
       expect(bad.status, name).toBe(400);
       expect(bad.body.error.code).toBe('VALIDATION_ERROR');
-      // contract-issues #7: the empty-body POST operations return 400 for a stray body but do not document it. Pinned.
-      const documented = Object.keys((operations.find((o) => o.operationId === op)!.op.responses as object));
-      if (['rerunOrder', 'sendFixRequest', 'createNotificationDraft', 'approveNotification'].includes(op)) expect(documented).not.toContain('400');
-      else expectContract(op, bad);
+      expectContract(op, bad); // the empty-body POSTs document 400 since contract 1.2.0 (contract-issues #7)
       const good = await as[method](path, valid);
       expect(good.status, `${name} baseline ${JSON.stringify(good.body).slice(0, 120)}`).not.toBe(400);
     });

@@ -1,0 +1,52 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Stage 8 integration journeys (video)</title>
+<style>body{font:15px/1.5 system-ui,sans-serif;margin:24px auto;max-width:1100px;padding:0 16px;color:#1b1b1b}
+h1{font-size:22px}figure{margin:0 0 32px;border-top:1px solid #ddd;padding-top:16px}figcaption{margin-bottom:8px}
+.ok{color:#11632f;font-weight:600}.bad{color:#a11;font-weight:600}video{width:100%;max-width:1000px;background:#000}
+code{font-size:13px}</style></head><body>
+<h1>Stage 8 integration journeys, real backend (mocks off)</h1>
+<p>21/21 passed. Web http://localhost:3100 → API http://localhost:4100, contract 1.2.0. One journey per video; every API call in each journey was validated against openapi.yaml.</p>
+<figure><figcaption><span class="ok">PASSED</span> · <b>S-13 landing: measured headline rendered on the server, no error block</b> · roles: anonymous · 1.6 s</figcaption>
+<video controls preload="metadata" src="S-13-landing-headline.webm"></video></figure>
+<figure><figcaption><span class="ok">PASSED</span> · <b>S-14 login: session gate, wrong password, empty fields, Use-button sign-in, cookie flags</b> · roles: cs_agent · 1.9 s</figcaption>
+<video controls preload="metadata" src="S-14-login-auth.webm"></video></figure>
+<figure><figcaption><span class="ok">PASSED</span> · <b>S-12 client update link: describe → only listed fields → submit → thank you; reuse blocked; invalid link</b> · roles: client · 1.3 s</figcaption>
+<video controls preload="metadata" src="S-12-client-update-link.webm"></video></figure>
+<figure><figcaption><span class="ok">PASSED</span> · <b>S-01 dashboard: today KPIs, at-risk orders, summary, heatmap, LLM-degraded banner</b> · roles: cs_agent · 1.3 s</figcaption>
+<video controls preload="metadata" src="S-01-dashboard.webm"></video></figure>
+<figure><figcaption><span class="ok">PASSED</span> · <b>S-04 order detail from a dashboard row: parsed fields with provenance, audit timeline, not-found</b> · roles: cs_agent · 1.3 s</figcaption>
+<video controls preload="metadata" src="S-04-order-detail.webm"></video></figure>
+<figure><figcaption><span class="ok">PASSED</span> · <b>S-02 orders list: server-side search, paging and status filter</b> · roles: cs_agent · 2.9 s</figcaption>
+<video controls preload="metadata" src="S-02-orders-search-paging.webm"></video></figure>
+<figure><figcaption><span class="ok">PASSED</span> · <b>S-03 free-text intake: client combobox, parse and score → needs_review with missing fields</b> · roles: cs_agent · 1.0 s</figcaption>
+<video controls preload="metadata" src="S-03-free-text-intake.webm"></video></figure>
+<figure><figcaption><span class="ok">PASSED</span> · <b>S-03 structured intake → scored order → S-04 shipment card Check stock</b> · roles: cs_agent · 1.2 s</figcaption>
+<video controls preload="metadata" src="S-03-structured-intake-stock.webm"></video></figure>
+<figure><figcaption><span class="ok">PASSED</span> · <b>S-05 review queue: due-first order, Send now → fix request sent, row shows waiting for client</b> · roles: cs_agent · 1.1 s</figcaption>
+<video controls preload="metadata" src="S-05-review-send-now.webm"></video></figure>
+<figure><figcaption><span class="ok">PASSED</span> · <b>S-11 simulated inbox: reply with ORD ref fills the order; unknown ref → 404 notice</b> · roles: cs_agent · 1.0 s</figcaption>
+<video controls preload="metadata" src="S-11-inbox-reply.webm"></video></figure>
+<figure><figcaption><span class="ok">PASSED</span> · <b>S-06 approvals: edit a draft, approve with confirm (approver = session user), reject with reason</b> · roles: cs_agent · 2.2 s</figcaption>
+<video controls preload="metadata" src="S-06-approvals.webm"></video></figure>
+<figure><figcaption><span class="ok">PASSED</span> · <b>S-07 simulator: four upstream fixes → projected 7.4%, labelled Projected</b> · roles: viewer · 1.5 s</figcaption>
+<video controls preload="metadata" src="S-07-simulator.webm"></video></figure>
+<figure><figcaption><span class="ok">PASSED</span> · <b>S-08 at-risk clients → open orders link filters S-02 by client</b> · roles: viewer · 1.1 s</figcaption>
+<video controls preload="metadata" src="S-08-clients-to-orders.webm"></video></figure>
+<figure><figcaption><span class="ok">PASSED</span> · <b>S-09 data integrity: C1–C3, N1–N4 and DQ items load</b> · roles: viewer · 1.4 s</figcaption>
+<video controls preload="metadata" src="S-09-integrity.webm"></video></figure>
+<figure><figcaption><span class="ok">PASSED</span> · <b>S-10 rules: versions and values, read-only with no activate control</b> · roles: admin · 1.1 s</figcaption>
+<video controls preload="metadata" src="S-10-rules.webm"></video></figure>
+<figure><figcaption><span class="ok">PASSED</span> · <b>ROLE viewer: every write control is disabled in the UI and the server refuses a bypass with 403</b> · roles: viewer · 1.4 s</figcaption>
+<video controls preload="metadata" src="ROLE-viewer-read-only.webm"></video></figure>
+<figure><figcaption><span class="ok">PASSED</span> · <b>S-01 dashboard at 375 px: no horizontal overflow</b> · roles: admin · 1.2 s</figcaption>
+<video controls preload="metadata" src="S-01-dashboard-mobile.webm"></video></figure>
+<figure><figcaption><span class="ok">PASSED</span> · <b>ERR S-01/S-02/S-06 designed error states: 500 + Retry, network down, 403 on approve</b> · roles: cs_agent · 3.2 s</figcaption>
+<video controls preload="metadata" src="ERR-500-network-403.webm"></video></figure>
+<figure><figcaption><span class="ok">PASSED</span> · <b>ERR S-04 stale version: fill fields gets 409 → reload prompt</b> · roles: cs_agent · 1.4 s</figcaption>
+<video controls preload="metadata" src="ERR-409-stale-version.webm"></video></figure>
+<figure><figcaption><span class="ok">PASSED</span> · <b>AUTH session revoked on the server while the cookie still verifies → login with expired notice, no redirect loop</b> · roles: cs_agent · 5.0 s</figcaption>
+<video controls preload="metadata" src="AUTH-revoked-session-no-loop.webm"></video></figure>
+<figure><figcaption><span class="ok">PASSED</span> · <b>AUTH sign out: logout 204 → /login, staff pages redirect, old cookie revoked; dropped cookie → login</b> · roles: cs_agent · 2.9 s</figcaption>
+<video controls preload="metadata" src="AUTH-sign-out.webm"></video></figure>
+</body></html>
