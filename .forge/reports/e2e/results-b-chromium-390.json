@@ -1,0 +1,612 @@
+{
+  "config": {
+    "argv": [
+      "/opt/homebrew/Cellar/node/26.13.1_2/bin/node",
+      "/Users/smantripragada/Hackathon 5.0/LastMileLabs/node_modules/.bin/playwright",
+      "test",
+      "-c",
+      "../../tests/e2e/journeys/playwright.config.mjs",
+      "--project=chromium-390"
+    ],
+    "configFile": "/Users/smantripragada/Hackathon 5.0/LastMileLabs/tests/e2e/journeys/playwright.config.mjs",
+    "rootDir": "/Users/smantripragada/Hackathon 5.0/LastMileLabs/tests/e2e/journeys",
+    "failOnFlakyTests": false,
+    "forbidOnly": false,
+    "fullyParallel": false,
+    "globalSetup": "/Users/smantripragada/Hackathon 5.0/LastMileLabs/tests/e2e/journeys/global-setup.mjs",
+    "globalTeardown": null,
+    "globalTimeout": 0,
+    "grep": {},
+    "grepInvert": null,
+    "maxFailures": 0,
+    "metadata": {
+      "actualWorkers": 1
+    },
+    "preserveOutput": "always",
+    "projects": [
+      {
+        "outputDir": "/Users/smantripragada/Hackathon 5.0/LastMileLabs/.forge/reports/e2e/test-results-b-chromium-390",
+        "repeatEach": 1,
+        "retries": 0,
+        "metadata": {
+          "actualWorkers": 1
+        },
+        "id": "chromium-1440",
+        "name": "chromium-1440",
+        "testDir": "/Users/smantripragada/Hackathon 5.0/LastMileLabs/tests/e2e/journeys",
+        "testIgnore": [],
+        "testMatch": [
+          "/.*\\.spec\\.mjs$/"
+        ],
+        "timeout": 120000
+      },
+      {
+        "outputDir": "/Users/smantripragada/Hackathon 5.0/LastMileLabs/.forge/reports/e2e/test-results-b-chromium-390",
+        "repeatEach": 1,
+        "retries": 0,
+        "metadata": {
+          "actualWorkers": 1
+        },
+        "id": "webkit-390",
+        "name": "webkit-390",
+        "testDir": "/Users/smantripragada/Hackathon 5.0/LastMileLabs/tests/e2e/journeys",
+        "testIgnore": [],
+        "testMatch": [
+          "/.*\\.spec\\.mjs$/"
+        ],
+        "timeout": 120000
+      },
+      {
+        "outputDir": "/Users/smantripragada/Hackathon 5.0/LastMileLabs/.forge/reports/e2e/test-results-b-chromium-390",
+        "repeatEach": 1,
+        "retries": 0,
+        "metadata": {
+          "actualWorkers": 1
+        },
+        "id": "chromium-390",
+        "name": "chromium-390",
+        "testDir": "/Users/smantripragada/Hackathon 5.0/LastMileLabs/tests/e2e/journeys",
+        "testIgnore": [],
+        "testMatch": [
+          "/.*\\.spec\\.mjs$/"
+        ],
+        "timeout": 120000
+      },
+      {
+        "outputDir": "/Users/smantripragada/Hackathon 5.0/LastMileLabs/.forge/reports/e2e/test-results-b-chromium-390",
+        "repeatEach": 1,
+        "retries": 0,
+        "metadata": {
+          "actualWorkers": 1
+        },
+        "id": "webkit-1440",
+        "name": "webkit-1440",
+        "testDir": "/Users/smantripragada/Hackathon 5.0/LastMileLabs/tests/e2e/journeys",
+        "testIgnore": [],
+        "testMatch": [
+          "/.*\\.spec\\.mjs$/"
+        ],
+        "timeout": 120000
+      }
+    ],
+    "filteredProjects": [
+      {
+        "grep": {},
+        "grepInvert": null,
+        "outputDir": "/Users/smantripragada/Hackathon 5.0/LastMileLabs/.forge/reports/e2e/test-results-b-chromium-390",
+        "repeatEach": 1,
+        "retries": 0,
+        "metadata": {
+          "actualWorkers": 1
+        },
+        "name": "chromium-390",
+        "testDir": "/Users/smantripragada/Hackathon 5.0/LastMileLabs/tests/e2e/journeys",
+        "snapshotDir": "/Users/smantripragada/Hackathon 5.0/LastMileLabs/tests/e2e/journeys",
+        "testIgnore": [],
+        "testMatch": {},
+        "timeout": 120000,
+        "use": {
+          "baseURL": "http://localhost:3100",
+          "video": {
+            "mode": "on",
+            "size": {
+              "width": 390,
+              "height": 844
+            }
+          },
+          "trace": "retain-on-failure",
+          "screenshot": "only-on-failure",
+          "actionTimeout": 20000,
+          "navigationTimeout": 45000,
+          "userAgent": "Mozilla/5.0 (Linux; Android 14; Pixel 7) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/156.0.8078.4 Mobile Safari/537.36",
+          "viewport": {
+            "width": 390,
+            "height": 844
+          },
+          "screen": {
+            "width": 412,
+            "height": 915
+          },
+          "deviceScaleFactor": 2.625,
+          "isMobile": true,
+          "hasTouch": true,
+          "defaultBrowserType": "chromium"
+        },
+        "dependencies": [],
+        "ignoreSnapshots": false,
+        "__projectId": "chromium-390"
+      }
+    ],
+    "quiet": false,
+    "reporter": [
+      [
+        "list",
+        null
+      ],
+      [
+        "json",
+        {
+          "outputFile": "/Users/smantripragada/Hackathon 5.0/LastMileLabs/.forge/reports/e2e/results-b-chromium-390.json"
+        }
+      ]
+    ],
+    "reportSlowTests": {
+      "max": 5,
+      "threshold": 300000
+    },
+    "shard": null,
+    "tags": [],
+    "updateSnapshots": "default",
+    "updateSourceMethod": "patch",
+    "version": "1.64.1",
+    "workers": 1,
+    "webServer": null
+  },
+  "suites": [
+    {
+      "title": "01-public-auth.spec.mjs",
+      "file": "01-public-auth.spec.mjs",
+      "column": 0,
+      "line": 0,
+      "specs": [
+        {
+          "title": "J04 login form: wrong password, empty fields, show/hide, Use button, success lands on next, cookie flags (cs_agent)",
+          "ok": true,
+          "tags": [
+            "main",
+            "phase-b"
+          ],
+          "tests": [
+            {
+              "timeout": 120000,
+              "annotations": [
+                {
+                  "type": "journey",
+                  "description": "J04",
+                  "location": {
+                    "file": "/Users/smantripragada/Hackathon 5.0/LastMileLabs/tests/e2e/journeys/01-public-auth.spec.mjs",
+                    "line": 59,
+                    "column": 1
+                  }
+                },
+                {
+                  "type": "role",
+                  "description": "cs_agent",
+                  "location": {
+                    "file": "/Users/smantripragada/Hackathon 5.0/LastMileLabs/tests/e2e/journeys/01-public-auth.spec.mjs",
+                    "line": 59,
+                    "column": 1
+                  }
+                },
+                {
+                  "type": "story",
+                  "description": "US-22 S-14",
+                  "location": {
+                    "file": "/Users/smantripragada/Hackathon 5.0/LastMileLabs/tests/e2e/journeys/01-public-auth.spec.mjs",
+                    "line": 59,
+                    "column": 1
+                  }
+                },
+                {
+                  "type": "at",
+                  "description": "AT-30,AT-31,AT-34",
+                  "location": {
+                    "file": "/Users/smantripragada/Hackathon 5.0/LastMileLabs/tests/e2e/journeys/01-public-auth.spec.mjs",
+                    "line": 59,
+                    "column": 1
+                  }
+                },
+                {
+                  "type": "video",
+                  "description": "login-form",
+                  "location": {
+                    "file": "/Users/smantripragada/Hackathon 5.0/LastMileLabs/tests/e2e/journeys/01-public-auth.spec.mjs",
+                    "line": 59,
+                    "column": 1
+                  }
+                }
+              ],
+              "expectedStatus": "passed",
+              "projectId": "chromium-390",
+              "projectName": "chromium-390",
+              "results": [
+                {
+                  "workerIndex": 0,
+                  "parallelIndex": 0,
+                  "status": "passed",
+                  "duration": 1297,
+                  "errors": [],
+                  "stdout": [],
+                  "stderr": [],
+                  "retry": 0,
+                  "startTime": "2026-12-14T18:20:49.922Z",
+                  "annotations": [
+                    {
+                      "type": "journey",
+                      "description": "J04",
+                      "location": {
+                        "file": "/Users/smantripragada/Hackathon 5.0/LastMileLabs/tests/e2e/journeys/01-public-auth.spec.mjs",
+                        "line": 59,
+                        "column": 1
+                      }
+                    },
+                    {
+                      "type": "role",
+                      "description": "cs_agent",
+                      "location": {
+                        "file": "/Users/smantripragada/Hackathon 5.0/LastMileLabs/tests/e2e/journeys/01-public-auth.spec.mjs",
+                        "line": 59,
+                        "column": 1
+                      }
+                    },
+                    {
+                      "type": "story",
+                      "description": "US-22 S-14",
+                      "location": {
+                        "file": "/Users/smantripragada/Hackathon 5.0/LastMileLabs/tests/e2e/journeys/01-public-auth.spec.mjs",
+                        "line": 59,
+                        "column": 1
+                      }
+                    },
+                    {
+                      "type": "at",
+                      "description": "AT-30,AT-31,AT-34",
+                      "location": {
+                        "file": "/Users/smantripragada/Hackathon 5.0/LastMileLabs/tests/e2e/journeys/01-public-auth.spec.mjs",
+                        "line": 59,
+                        "column": 1
+                      }
+                    },
+                    {
+                      "type": "video",
+                      "description": "login-form",
+                      "location": {
+                        "file": "/Users/smantripragada/Hackathon 5.0/LastMileLabs/tests/e2e/journeys/01-public-auth.spec.mjs",
+                        "line": 59,
+                        "column": 1
+                      }
+                    }
+                  ],
+                  "attachments": [
+                    {
+                      "name": "api-calls.json",
+                      "contentType": "application/json",
+                      "body": "WwogewogICJvcCI6ICJnZXRNZSIsCiAgIm1ldGhvZCI6ICJHRVQiLAogICJwYXRoIjogIi9hcGkvYXV0aC9tZSIsCiAgInN0YXR1cyI6IDQwMSwKICAiZm9yY2VkIjogZmFsc2UsCiAgInByb2JsZW1zIjogW10KIH0sCiB7CiAgIm9wIjogImxvZ2luIiwKICAibWV0aG9kIjogIlBPU1QiLAogICJwYXRoIjogIi9hcGkvYXV0aC9sb2dpbiIsCiAgInN0YXR1cyI6IDQwMSwKICAiZm9yY2VkIjogZmFsc2UsCiAgInByb2JsZW1zIjogW10KIH0sCiB7CiAgIm9wIjogImxvZ2luIiwKICAibWV0aG9kIjogIlBPU1QiLAogICJwYXRoIjogIi9hcGkvYXV0aC9sb2dpbiIsCiAgInN0YXR1cyI6IDIwMCwKICAiZm9yY2VkIjogZmFsc2UsCiAgInByb2JsZW1zIjogW10KIH0sCiB7CiAgIm9wIjogImxpc3RPcmRlcnMiLAogICJtZXRob2QiOiAiR0VUIiwKICAicGF0aCI6ICIvYXBpL29yZGVycz9zb3J0PXJlY2VpdmVkX2Rlc2MmcGFnZT0xJnBhZ2Vfc2l6ZT0yNSZzdGF0dXM9bmVlZHNfcmV2aWV3IiwKICAic3RhdHVzIjogMjAwLAogICJmb3JjZWQiOiBmYWxzZSwKICAicHJvYmxlbXMiOiBbXQogfSwKIHsKICAib3AiOiAiZ2V0SGVhbHRoIiwKICAibWV0aG9kIjogIkdFVCIsCiAgInBhdGgiOiAiL2FwaS9oZWFsdGgiLAogICJzdGF0dXMiOiAyMDAsCiAgImZvcmNlZCI6IGZhbHNlLAogICJwcm9ibGVtcyI6IFtdCiB9LAogewogICJvcCI6ICJsaXN0T3JkZXJzIiwKICAibWV0aG9kIjogIkdFVCIsCiAgInBhdGgiOiAiL2FwaS9vcmRlcnM/c3RhdHVzPW5lZWRzX3JldmlldyZzb3J0PWR1ZV9hdF9hc2MmcGFnZV9zaXplPTUiLAogICJzdGF0dXMiOiAyMDAsCiAgImZvcmNlZCI6IGZhbHNlLAogICJwcm9ibGVtcyI6IFtdCiB9LAogewogICJvcCI6ICJsaXN0T3JkZXJzIiwKICAibWV0aG9kIjogIkdFVCIsCiAgInBhdGgiOiAiL2FwaS9vcmRlcnM/c3RhdHVzPWFsbG9jYXRpb25fYmxvY2tlZCZwYWdlX3NpemU9MSIsCiAgInN0YXR1cyI6IDIwMCwKICAiZm9yY2VkIjogZmFsc2UsCiAgInByb2JsZW1zIjogW10KIH0sCiB7CiAgIm9wIjogImdldEluc2lnaHRzU3VtbWFyeSIsCiAgIm1ldGhvZCI6ICJHRVQiLAogICJwYXRoIjogIi9hcGkvaW5zaWdodHMvc3VtbWFyeSIsCiAgInN0YXR1cyI6IDIwMCwKICAiZm9yY2VkIjogZmFsc2UsCiAgInByb2JsZW1zIjogW10KIH0sCiB7CiAgIm9wIjogImdldEluc2lnaHRzVG9kYXkiLAogICJtZXRob2QiOiAiR0VUIiwKICAicGF0aCI6ICIvYXBpL2luc2lnaHRzL3RvZGF5IiwKICAic3RhdHVzIjogMjAwLAogICJmb3JjZWQiOiBmYWxzZSwKICAicHJvYmxlbXMiOiBbXQogfSwKIHsKICAib3AiOiAibGlzdE5vdGlmaWNhdGlvbnMiLAogICJtZXRob2QiOiAiR0VUIiwKICAicGF0aCI6ICIvYXBpL25vdGlmaWNhdGlvbnM/c3RhdHVzPWRyYWZ0JnBhZ2Vfc2l6ZT0xMDAiLAogICJzdGF0dXMiOiAyMDAsCiAgImZvcmNlZCI6IGZhbHNlLAogICJwcm9ibGVtcyI6IFtdCiB9LAogewogICJvcCI6ICJsaXN0T3JkZXJzIiwKICAibWV0aG9kIjogIkdFVCIsCiAgInBhdGgiOiAiL2FwaS9vcmRlcnM/c2NvcGU9dG9kYXkmcmlza19sZXZlbD1ISUdIJTJDTUVESVVNJnNvcnQ9cnVwZWVzX2F0X3Jpc2tfZGVzYyZwYWdlX3NpemU9MTAiLAogICJzdGF0dXMiOiAyMDAsCiAgImZvcmNlZCI6IGZhbHNlLAogICJwcm9ibGVtcyI6IFtdCiB9LAogewogICJvcCI6ICJnZXRDYXJyaWVyUmVnaW9uIiwKICAibWV0aG9kIjogIkdFVCIsCiAgInBhdGgiOiAiL2FwaS9pbnNpZ2h0cy9jYXJyaWVyLXJlZ2lvbiIsCiAgInN0YXR1cyI6IDIwMCwKICAiZm9yY2VkIjogZmFsc2UsCiAgInByb2JsZW1zIjogW10KIH0sCiB7CiAgIm9wIjogImdldFJlZmVyZW5jZSIsCiAgIm1ldGhvZCI6ICJHRVQiLAogICJwYXRoIjogIi9hcGkvcmVmZXJlbmNlIiwKICAic3RhdHVzIjogMjAwLAogICJmb3JjZWQiOiBmYWxzZSwKICAicHJvYmxlbXMiOiBbXQogfSwKIHsKICAib3AiOiAic2ltdWxhdGUiLAogICJtZXRob2QiOiAiUE9TVCIsCiAgInBhdGgiOiAiL2FwaS9zaW11bGF0ZSIsCiAgInN0YXR1cyI6IDIwMCwKICAiZm9yY2VkIjogZmFsc2UsCiAgInByb2JsZW1zIjogW10KIH0sCiB7CiAgIm9wIjogImdldE1lIiwKICAibWV0aG9kIjogIkdFVCIsCiAgInBhdGgiOiAiL2FwaS9hdXRoL21lIiwKICAic3RhdHVzIjogMjAwLAogICJmb3JjZWQiOiBmYWxzZSwKICAicHJvYmxlbXMiOiBbXQogfSwKIHsKICAib3AiOiAic2ltdWxhdGUiLAogICJtZXRob2QiOiAiUE9TVCIsCiAgInBhdGgiOiAiL2FwaS9zaW11bGF0ZSIsCiAgInN0YXR1cyI6IDIwMCwKICAiZm9yY2VkIjogZmFsc2UsCiAgInByb2JsZW1zIjogW10KIH0sCiB7CiAgIm9wIjogImdldEhlYWx0aCIsCiAgIm1ldGhvZCI6ICJHRVQiLAogICJwYXRoIjogIi9hcGkvaGVhbHRoIiwKICAic3RhdHVzIjogMjAwLAogICJmb3JjZWQiOiBmYWxzZSwKICAicHJvYmxlbXMiOiBbXQogfSwKIHsKICAib3AiOiAibGlzdFJ1bGVzIiwKICAibWV0aG9kIjogIkdFVCIsCiAgInBhdGgiOiAiL2FwaS9ydWxlcyIsCiAgInN0YXR1cyI6IDIwMCwKICAiZm9yY2VkIjogZmFsc2UsCiAgInByb2JsZW1zIjogW10KIH0KXQ=="
+                    },
+                    {
+                      "name": "video",
+                      "contentType": "video/webm",
+                      "path": "/Users/smantripragada/Hackathon 5.0/LastMileLabs/.forge/reports/e2e/test-results-b-chromium-390/01-public-auth-J04-login-f-7b8e0-next-cookie-flags-cs-agent--chromium-390/video.webm"
+                    }
+                  ]
+                }
+              ],
+              "status": "expected"
+            }
+          ],
+          "id": "9442dd1b1a5b1516f919-18e643147ccd82f1f827",
+          "file": "01-public-auth.spec.mjs",
+          "line": 59,
+          "column": 1
+        },
+        {
+          "title": "J06 sign out: logout 204 → /login, Back to the dashboard redirects to /login, old cookie revoked (cs_agent)",
+          "ok": true,
+          "tags": [
+            "main",
+            "phase-b"
+          ],
+          "tests": [
+            {
+              "timeout": 120000,
+              "annotations": [
+                {
+                  "type": "journey",
+                  "description": "J06",
+                  "location": {
+                    "file": "/Users/smantripragada/Hackathon 5.0/LastMileLabs/tests/e2e/journeys/01-public-auth.spec.mjs",
+                    "line": 107,
+                    "column": 1
+                  }
+                },
+                {
+                  "type": "role",
+                  "description": "cs_agent",
+                  "location": {
+                    "file": "/Users/smantripragada/Hackathon 5.0/LastMileLabs/tests/e2e/journeys/01-public-auth.spec.mjs",
+                    "line": 107,
+                    "column": 1
+                  }
+                },
+                {
+                  "type": "story",
+                  "description": "US-22 S-14",
+                  "location": {
+                    "file": "/Users/smantripragada/Hackathon 5.0/LastMileLabs/tests/e2e/journeys/01-public-auth.spec.mjs",
+                    "line": 107,
+                    "column": 1
+                  }
+                },
+                {
+                  "type": "at",
+                  "description": "AT-33",
+                  "location": {
+                    "file": "/Users/smantripragada/Hackathon 5.0/LastMileLabs/tests/e2e/journeys/01-public-auth.spec.mjs",
+                    "line": 107,
+                    "column": 1
+                  }
+                },
+                {
+                  "type": "video",
+                  "description": "sign-out-back",
+                  "location": {
+                    "file": "/Users/smantripragada/Hackathon 5.0/LastMileLabs/tests/e2e/journeys/01-public-auth.spec.mjs",
+                    "line": 107,
+                    "column": 1
+                  }
+                }
+              ],
+              "expectedStatus": "passed",
+              "projectId": "chromium-390",
+              "projectName": "chromium-390",
+              "results": [
+                {
+                  "workerIndex": 0,
+                  "parallelIndex": 0,
+                  "status": "passed",
+                  "duration": 2284,
+                  "errors": [],
+                  "stdout": [],
+                  "stderr": [],
+                  "retry": 0,
+                  "startTime": "2026-12-14T18:20:51.528Z",
+                  "annotations": [
+                    {
+                      "type": "journey",
+                      "description": "J06",
+                      "location": {
+                        "file": "/Users/smantripragada/Hackathon 5.0/LastMileLabs/tests/e2e/journeys/01-public-auth.spec.mjs",
+                        "line": 107,
+                        "column": 1
+                      }
+                    },
+                    {
+                      "type": "role",
+                      "description": "cs_agent",
+                      "location": {
+                        "file": "/Users/smantripragada/Hackathon 5.0/LastMileLabs/tests/e2e/journeys/01-public-auth.spec.mjs",
+                        "line": 107,
+                        "column": 1
+                      }
+                    },
+                    {
+                      "type": "story",
+                      "description": "US-22 S-14",
+                      "location": {
+                        "file": "/Users/smantripragada/Hackathon 5.0/LastMileLabs/tests/e2e/journeys/01-public-auth.spec.mjs",
+                        "line": 107,
+                        "column": 1
+                      }
+                    },
+                    {
+                      "type": "at",
+                      "description": "AT-33",
+                      "location": {
+                        "file": "/Users/smantripragada/Hackathon 5.0/LastMileLabs/tests/e2e/journeys/01-public-auth.spec.mjs",
+                        "line": 107,
+                        "column": 1
+                      }
+                    },
+                    {
+                      "type": "video",
+                      "description": "sign-out-back",
+                      "location": {
+                        "file": "/Users/smantripragada/Hackathon 5.0/LastMileLabs/tests/e2e/journeys/01-public-auth.spec.mjs",
+                        "line": 107,
+                        "column": 1
+                      }
+                    }
+                  ],
+                  "attachments": [
+                    {
+                      "name": "api-calls.json",
+                      "contentType": "application/json",
+                      "body": "WwogewogICJvcCI6ICJnZXRNZSIsCiAgIm1ldGhvZCI6ICJHRVQiLAogICJwYXRoIjogIi9hcGkvYXV0aC9tZSIsCiAgInN0YXR1cyI6IDQwMSwKICAiZm9yY2VkIjogZmFsc2UsCiAgInByb2JsZW1zIjogW10KIH0sCiB7CiAgIm9wIjogImxvZ2luIiwKICAibWV0aG9kIjogIlBPU1QiLAogICJwYXRoIjogIi9hcGkvYXV0aC9sb2dpbiIsCiAgInN0YXR1cyI6IDIwMCwKICAiZm9yY2VkIjogZmFsc2UsCiAgInByb2JsZW1zIjogW10KIH0sCiB7CiAgIm9wIjogImxpc3ROb3RpZmljYXRpb25zIiwKICAibWV0aG9kIjogIkdFVCIsCiAgInBhdGgiOiAiL2FwaS9ub3RpZmljYXRpb25zP3N0YXR1cz1kcmFmdCZwYWdlX3NpemU9MTAwIiwKICAic3RhdHVzIjogMjAwLAogICJmb3JjZWQiOiBmYWxzZSwKICAicHJvYmxlbXMiOiBbXQogfSwKIHsKICAib3AiOiAiZ2V0SW5zaWdodHNTdW1tYXJ5IiwKICAibWV0aG9kIjogIkdFVCIsCiAgInBhdGgiOiAiL2FwaS9pbnNpZ2h0cy9zdW1tYXJ5IiwKICAic3RhdHVzIjogMjAwLAogICJmb3JjZWQiOiBmYWxzZSwKICAicHJvYmxlbXMiOiBbXQogfSwKIHsKICAib3AiOiAibGlzdE9yZGVycyIsCiAgIm1ldGhvZCI6ICJHRVQiLAogICJwYXRoIjogIi9hcGkvb3JkZXJzP3N0YXR1cz1hbGxvY2F0aW9uX2Jsb2NrZWQmcGFnZV9zaXplPTEiLAogICJzdGF0dXMiOiAyMDAsCiAgImZvcmNlZCI6IGZhbHNlLAogICJwcm9ibGVtcyI6IFtdCiB9LAogewogICJvcCI6ICJsaXN0T3JkZXJzIiwKICAibWV0aG9kIjogIkdFVCIsCiAgInBhdGgiOiAiL2FwaS9vcmRlcnM/c3RhdHVzPW5lZWRzX3JldmlldyZzb3J0PWR1ZV9hdF9hc2MmcGFnZV9zaXplPTUiLAogICJzdGF0dXMiOiAyMDAsCiAgImZvcmNlZCI6IGZhbHNlLAogICJwcm9ibGVtcyI6IFtdCiB9LAogewogICJvcCI6ICJnZXRJbnNpZ2h0c1RvZGF5IiwKICAibWV0aG9kIjogIkdFVCIsCiAgInBhdGgiOiAiL2FwaS9pbnNpZ2h0cy90b2RheSIsCiAgInN0YXR1cyI6IDIwMCwKICAiZm9yY2VkIjogZmFsc2UsCiAgInByb2JsZW1zIjogW10KIH0sCiB7CiAgIm9wIjogImxpc3RPcmRlcnMiLAogICJtZXRob2QiOiAiR0VUIiwKICAicGF0aCI6ICIvYXBpL29yZGVycz9zY29wZT10b2RheSZyaXNrX2xldmVsPUhJR0glMkNNRURJVU0mc29ydD1ydXBlZXNfYXRfcmlza19kZXNjJnBhZ2Vfc2l6ZT0xMCIsCiAgInN0YXR1cyI6IDIwMCwKICAiZm9yY2VkIjogZmFsc2UsCiAgInByb2JsZW1zIjogW10KIH0sCiB7CiAgIm9wIjogImdldFJlZmVyZW5jZSIsCiAgIm1ldGhvZCI6ICJHRVQiLAogICJwYXRoIjogIi9hcGkvcmVmZXJlbmNlIiwKICAic3RhdHVzIjogMjAwLAogICJmb3JjZWQiOiBmYWxzZSwKICAicHJvYmxlbXMiOiBbXQogfSwKIHsKICAib3AiOiAic2ltdWxhdGUiLAogICJtZXRob2QiOiAiUE9TVCIsCiAgInBhdGgiOiAiL2FwaS9zaW11bGF0ZSIsCiAgInN0YXR1cyI6IDIwMCwKICAiZm9yY2VkIjogZmFsc2UsCiAgInByb2JsZW1zIjogW10KIH0sCiB7CiAgIm9wIjogImdldENhcnJpZXJSZWdpb24iLAogICJtZXRob2QiOiAiR0VUIiwKICAicGF0aCI6ICIvYXBpL2luc2lnaHRzL2NhcnJpZXItcmVnaW9uIiwKICAic3RhdHVzIjogMjAwLAogICJmb3JjZWQiOiBmYWxzZSwKICAicHJvYmxlbXMiOiBbXQogfSwKIHsKICAib3AiOiAic2ltdWxhdGUiLAogICJtZXRob2QiOiAiUE9TVCIsCiAgInBhdGgiOiAiL2FwaS9zaW11bGF0ZSIsCiAgInN0YXR1cyI6IDIwMCwKICAiZm9yY2VkIjogZmFsc2UsCiAgInByb2JsZW1zIjogW10KIH0sCiB7CiAgIm9wIjogImdldEhlYWx0aCIsCiAgIm1ldGhvZCI6ICJHRVQiLAogICJwYXRoIjogIi9hcGkvaGVhbHRoIiwKICAic3RhdHVzIjogMjAwLAogICJmb3JjZWQiOiBmYWxzZSwKICAicHJvYmxlbXMiOiBbXQogfSwKIHsKICAib3AiOiAibGlzdFJ1bGVzIiwKICAibWV0aG9kIjogIkdFVCIsCiAgInBhdGgiOiAiL2FwaS9ydWxlcyIsCiAgInN0YXR1cyI6IDIwMCwKICAiZm9yY2VkIjogZmFsc2UsCiAgInByb2JsZW1zIjogW10KIH0sCiB7CiAgIm9wIjogImxvZ291dCIsCiAgIm1ldGhvZCI6ICJQT1NUIiwKICAicGF0aCI6ICIvYXBpL2F1dGgvbG9nb3V0IiwKICAic3RhdHVzIjogMjA0LAogICJmb3JjZWQiOiBmYWxzZSwKICAicHJvYmxlbXMiOiBbXQogfSwKIHsKICAib3AiOiAiZ2V0TWUiLAogICJtZXRob2QiOiAiR0VUIiwKICAicGF0aCI6ICIvYXBpL2F1dGgvbWUiLAogICJzdGF0dXMiOiA0MDEsCiAgImZvcmNlZCI6IGZhbHNlLAogICJwcm9ibGVtcyI6IFtdCiB9LAogewogICJvcCI6ICJnZXRJbnNpZ2h0c1RvZGF5IiwKICAibWV0aG9kIjogIkdFVCIsCiAgInBhdGgiOiAiL2FwaS9pbnNpZ2h0cy90b2RheSIsCiAgInN0YXR1cyI6IDQwMSwKICAiZm9yY2VkIjogZmFsc2UsCiAgInByb2JsZW1zIjogW10KIH0sCiB7CiAgIm9wIjogImdldEhlYWx0aCIsCiAgIm1ldGhvZCI6ICJHRVQiLAogICJwYXRoIjogIi9hcGkvaGVhbHRoIiwKICAic3RhdHVzIjogMjAwLAogICJmb3JjZWQiOiBmYWxzZSwKICAicHJvYmxlbXMiOiBbXQogfSwKIHsKICAib3AiOiAiZ2V0TWUiLAogICJtZXRob2QiOiAiR0VUIiwKICAicGF0aCI6ICIvYXBpL2F1dGgvbWUiLAogICJzdGF0dXMiOiA0MDEsCiAgImZvcmNlZCI6IGZhbHNlLAogICJwcm9ibGVtcyI6IFtdCiB9LAogewogICJvcCI6ICJnZXRNZSIsCiAgIm1ldGhvZCI6ICJHRVQiLAogICJwYXRoIjogIi9hcGkvYXV0aC9tZSIsCiAgInN0YXR1cyI6IDQwMSwKICAiZm9yY2VkIjogZmFsc2UsCiAgInByb2JsZW1zIjogW10KIH0sCiB7CiAgIm9wIjogImdldE1lIiwKICAibWV0aG9kIjogIkdFVCIsCiAgInBhdGgiOiAiL2FwaS9hdXRoL21lIiwKICAic3RhdHVzIjogNDAxLAogICJmb3JjZWQiOiBmYWxzZSwKICAicHJvYmxlbXMiOiBbXQogfSwKIHsKICAib3AiOiAiZ2V0TWUiLAogICJtZXRob2QiOiAiR0VUIiwKICAicGF0aCI6ICIvYXBpL2F1dGgvbWUiLAogICJzdGF0dXMiOiA0MDEsCiAgImZvcmNlZCI6IGZhbHNlLAogICJwcm9ibGVtcyI6IFtdCiB9Cl0="
+                    },
+                    {
+                      "name": "video",
+                      "contentType": "video/webm",
+                      "path": "/Users/smantripragada/Hackathon 5.0/LastMileLabs/.forge/reports/e2e/test-results-b-chromium-390/01-public-auth-J06-sign-ou-262bb-ld-cookie-revoked-cs-agent--chromium-390/video.webm"
+                    }
+                  ]
+                }
+              ],
+              "status": "expected"
+            }
+          ],
+          "id": "9442dd1b1a5b1516f919-08943a3f2455bc80c177",
+          "file": "01-public-auth.spec.mjs",
+          "line": 107,
+          "column": 1
+        }
+      ]
+    },
+    {
+      "title": "04-viewer-admin.spec.mjs",
+      "file": "04-viewer-admin.spec.mjs",
+      "column": 0,
+      "line": 0,
+      "specs": [
+        {
+          "title": "J36 viewer from the front door: Sign in on S-14, no enabled Approve on S-06, sign out lands on /login and Back cannot reopen it (viewer)",
+          "ok": true,
+          "tags": [
+            "main",
+            "phase-b"
+          ],
+          "tests": [
+            {
+              "timeout": 120000,
+              "annotations": [
+                {
+                  "type": "journey",
+                  "description": "J36",
+                  "location": {
+                    "file": "/Users/smantripragada/Hackathon 5.0/LastMileLabs/tests/e2e/journeys/04-viewer-admin.spec.mjs",
+                    "line": 133,
+                    "column": 1
+                  }
+                },
+                {
+                  "type": "role",
+                  "description": "viewer",
+                  "location": {
+                    "file": "/Users/smantripragada/Hackathon 5.0/LastMileLabs/tests/e2e/journeys/04-viewer-admin.spec.mjs",
+                    "line": 133,
+                    "column": 1
+                  }
+                },
+                {
+                  "type": "story",
+                  "description": "US-22 US-23 S-06 S-14",
+                  "location": {
+                    "file": "/Users/smantripragada/Hackathon 5.0/LastMileLabs/tests/e2e/journeys/04-viewer-admin.spec.mjs",
+                    "line": 133,
+                    "column": 1
+                  }
+                },
+                {
+                  "type": "at",
+                  "description": "AT-32,AT-33",
+                  "location": {
+                    "file": "/Users/smantripragada/Hackathon 5.0/LastMileLabs/tests/e2e/journeys/04-viewer-admin.spec.mjs",
+                    "line": 133,
+                    "column": 1
+                  }
+                },
+                {
+                  "type": "video",
+                  "description": "viewer-login-approve-signout",
+                  "location": {
+                    "file": "/Users/smantripragada/Hackathon 5.0/LastMileLabs/tests/e2e/journeys/04-viewer-admin.spec.mjs",
+                    "line": 133,
+                    "column": 1
+                  }
+                }
+              ],
+              "expectedStatus": "passed",
+              "projectId": "chromium-390",
+              "projectName": "chromium-390",
+              "results": [
+                {
+                  "workerIndex": 0,
+                  "parallelIndex": 0,
+                  "status": "passed",
+                  "duration": 1161,
+                  "errors": [],
+                  "stdout": [],
+                  "stderr": [],
+                  "retry": 0,
+                  "startTime": "2026-12-14T18:20:53.819Z",
+                  "annotations": [
+                    {
+                      "type": "journey",
+                      "description": "J36",
+                      "location": {
+                        "file": "/Users/smantripragada/Hackathon 5.0/LastMileLabs/tests/e2e/journeys/04-viewer-admin.spec.mjs",
+                        "line": 133,
+                        "column": 1
+                      }
+                    },
+                    {
+                      "type": "role",
+                      "description": "viewer",
+                      "location": {
+                        "file": "/Users/smantripragada/Hackathon 5.0/LastMileLabs/tests/e2e/journeys/04-viewer-admin.spec.mjs",
+                        "line": 133,
+                        "column": 1
+                      }
+                    },
+                    {
+                      "type": "story",
+                      "description": "US-22 US-23 S-06 S-14",
+                      "location": {
+                        "file": "/Users/smantripragada/Hackathon 5.0/LastMileLabs/tests/e2e/journeys/04-viewer-admin.spec.mjs",
+                        "line": 133,
+                        "column": 1
+                      }
+                    },
+                    {
+                      "type": "at",
+                      "description": "AT-32,AT-33",
+                      "location": {
+                        "file": "/Users/smantripragada/Hackathon 5.0/LastMileLabs/tests/e2e/journeys/04-viewer-admin.spec.mjs",
+                        "line": 133,
+                        "column": 1
+                      }
+                    },
+                    {
+                      "type": "video",
+                      "description": "viewer-login-approve-signout",
+                      "location": {
+                        "file": "/Users/smantripragada/Hackathon 5.0/LastMileLabs/tests/e2e/journeys/04-viewer-admin.spec.mjs",
+                        "line": 133,
+                        "column": 1
+                      }
+                    }
+                  ],
+                  "attachments": [
+                    {
+                      "name": "api-calls.json",
+                      "contentType": "application/json",
+                      "body": "WwogewogICJvcCI6ICJnZXRNZSIsCiAgIm1ldGhvZCI6ICJHRVQiLAogICJwYXRoIjogIi9hcGkvYXV0aC9tZSIsCiAgInN0YXR1cyI6IDQwMSwKICAiZm9yY2VkIjogZmFsc2UsCiAgInByb2JsZW1zIjogW10KIH0sCiB7CiAgIm9wIjogImdldE1lIiwKICAibWV0aG9kIjogIkdFVCIsCiAgInBhdGgiOiAiL2FwaS9hdXRoL21lIiwKICAic3RhdHVzIjogNDAxLAogICJmb3JjZWQiOiBmYWxzZSwKICAicHJvYmxlbXMiOiBbXQogfSwKIHsKICAib3AiOiAibG9naW4iLAogICJtZXRob2QiOiAiUE9TVCIsCiAgInBhdGgiOiAiL2FwaS9hdXRoL2xvZ2luIiwKICAic3RhdHVzIjogMjAwLAogICJmb3JjZWQiOiBmYWxzZSwKICAicHJvYmxlbXMiOiBbXQogfSwKIHsKICAib3AiOiAibGlzdE9yZGVycyIsCiAgIm1ldGhvZCI6ICJHRVQiLAogICJwYXRoIjogIi9hcGkvb3JkZXJzP3Njb3BlPXRvZGF5JnJpc2tfbGV2ZWw9SElHSCUyQ01FRElVTSZzb3J0PXJ1cGVlc19hdF9yaXNrX2Rlc2MmcGFnZV9zaXplPTEwIiwKICAic3RhdHVzIjogMjAwLAogICJmb3JjZWQiOiBmYWxzZSwKICAicHJvYmxlbXMiOiBbXQogfSwKIHsKICAib3AiOiAibGlzdE9yZGVycyIsCiAgIm1ldGhvZCI6ICJHRVQiLAogICJwYXRoIjogIi9hcGkvb3JkZXJzP3N0YXR1cz1hbGxvY2F0aW9uX2Jsb2NrZWQmcGFnZV9zaXplPTEiLAogICJzdGF0dXMiOiAyMDAsCiAgImZvcmNlZCI6IGZhbHNlLAogICJwcm9ibGVtcyI6IFtdCiB9LAogewogICJvcCI6ICJsaXN0T3JkZXJzIiwKICAibWV0aG9kIjogIkdFVCIsCiAgInBhdGgiOiAiL2FwaS9vcmRlcnM/c3RhdHVzPW5lZWRzX3JldmlldyZzb3J0PWR1ZV9hdF9hc2MmcGFnZV9zaXplPTUiLAogICJzdGF0dXMiOiAyMDAsCiAgImZvcmNlZCI6IGZhbHNlLAogICJwcm9ibGVtcyI6IFtdCiB9LAogewogICJvcCI6ICJnZXRJbnNpZ2h0c1RvZGF5IiwKICAibWV0aG9kIjogIkdFVCIsCiAgInBhdGgiOiAiL2FwaS9pbnNpZ2h0cy90b2RheSIsCiAgInN0YXR1cyI6IDIwMCwKICAiZm9yY2VkIjogZmFsc2UsCiAgInByb2JsZW1zIjogW10KIH0sCiB7CiAgIm9wIjogImdldEluc2lnaHRzU3VtbWFyeSIsCiAgIm1ldGhvZCI6ICJHRVQiLAogICJwYXRoIjogIi9hcGkvaW5zaWdodHMvc3VtbWFyeSIsCiAgInN0YXR1cyI6IDIwMCwKICAiZm9yY2VkIjogZmFsc2UsCiAgInByb2JsZW1zIjogW10KIH0sCiB7CiAgIm9wIjogImxpc3ROb3RpZmljYXRpb25zIiwKICAibWV0aG9kIjogIkdFVCIsCiAgInBhdGgiOiAiL2FwaS9ub3RpZmljYXRpb25zP3N0YXR1cz1kcmFmdCZwYWdlX3NpemU9MTAwIiwKICAic3RhdHVzIjogMjAwLAogICJmb3JjZWQiOiBmYWxzZSwKICAicHJvYmxlbXMiOiBbXQogfSwKIHsKICAib3AiOiAiZ2V0UmVmZXJlbmNlIiwKICAibWV0aG9kIjogIkdFVCIsCiAgInBhdGgiOiAiL2FwaS9yZWZlcmVuY2UiLAogICJzdGF0dXMiOiAyMDAsCiAgImZvcmNlZCI6IGZhbHNlLAogICJwcm9ibGVtcyI6IFtdCiB9LAogewogICJvcCI6ICJnZXRNZSIsCiAgIm1ldGhvZCI6ICJHRVQiLAogICJwYXRoIjogIi9hcGkvYXV0aC9tZSIsCiAgInN0YXR1cyI6IDIwMCwKICAiZm9yY2VkIjogZmFsc2UsCiAgInByb2JsZW1zIjogW10KIH0sCiB7CiAgIm9wIjogImdldEhlYWx0aCIsCiAgIm1ldGhvZCI6ICJHRVQiLAogICJwYXRoIjogIi9hcGkvaGVhbHRoIiwKICAic3RhdHVzIjogMjAwLAogICJmb3JjZWQiOiBmYWxzZSwKICAicHJvYmxlbXMiOiBbXQogfSwKIHsKICAib3AiOiAiZ2V0SW5zaWdodHNUb2RheSIsCiAgIm1ldGhvZCI6ICJHRVQiLAogICJwYXRoIjogIi9hcGkvaW5zaWdodHMvdG9kYXkiLAogICJzdGF0dXMiOiAyMDAsCiAgImZvcmNlZCI6IGZhbHNlLAogICJwcm9ibGVtcyI6IFtdCiB9LAogewogICJvcCI6ICJsaXN0Tm90aWZpY2F0aW9ucyIsCiAgIm1ldGhvZCI6ICJHRVQiLAogICJwYXRoIjogIi9hcGkvbm90aWZpY2F0aW9ucz9wYWdlX3NpemU9MTAwIiwKICAic3RhdHVzIjogMjAwLAogICJmb3JjZWQiOiBmYWxzZSwKICAicHJvYmxlbXMiOiBbXQogfSwKIHsKICAib3AiOiAibGlzdE5vdGlmaWNhdGlvbnMiLAogICJtZXRob2QiOiAiR0VUIiwKICAicGF0aCI6ICIvYXBpL25vdGlmaWNhdGlvbnM/c3RhdHVzPWRyYWZ0JnBhZ2Vfc2l6ZT0xMDAiLAogICJzdGF0dXMiOiAyMDAsCiAgImZvcmNlZCI6IGZhbHNlLAogICJwcm9ibGVtcyI6IFtdCiB9LAogewogICJvcCI6ICJsaXN0QXVkaXQiLAogICJtZXRob2QiOiAiR0VUIiwKICAicGF0aCI6ICIvYXBpL2F1ZGl0P2VudGl0eV90eXBlPW5vdGlmaWNhdGlvbiZlbnRpdHlfaWQ9TlRGLTAxTTlUV0pHUTVRNDE3SEhHOE1RRDZHSkFRJnBhZ2Vfc2l6ZT01MCIsCiAgInN0YXR1cyI6IDIwMCwKICAiZm9yY2VkIjogZmFsc2UsCiAgInByb2JsZW1zIjogW10KIH0sCiB7CiAgIm9wIjogImdldE9yZGVyIiwKICAibWV0aG9kIjogIkdFVCIsCiAgInBhdGgiOiAiL2FwaS9vcmRlcnMvT1JELTIwMjYxMjE0LTAyNzMiLAogICJzdGF0dXMiOiAyMDAsCiAgImZvcmNlZCI6IGZhbHNlLAogICJwcm9ibGVtcyI6IFtdCiB9LAogewogICJvcCI6ICJsb2dvdXQiLAogICJtZXRob2QiOiAiUE9TVCIsCiAgInBhdGgiOiAiL2FwaS9hdXRoL2xvZ291dCIsCiAgInN0YXR1cyI6IDIwNCwKICAiZm9yY2VkIjogZmFsc2UsCiAgInByb2JsZW1zIjogW10KIH0sCiB7CiAgIm9wIjogImdldE1lIiwKICAibWV0aG9kIjogIkdFVCIsCiAgInBhdGgiOiAiL2FwaS9hdXRoL21lIiwKICAic3RhdHVzIjogNDAxLAogICJmb3JjZWQiOiBmYWxzZSwKICAicHJvYmxlbXMiOiBbXQogfSwKIHsKICAib3AiOiAiZ2V0SW5zaWdodHNUb2RheSIsCiAgIm1ldGhvZCI6ICJHRVQiLAogICJwYXRoIjogIi9hcGkvaW5zaWdodHMvdG9kYXkiLAogICJzdGF0dXMiOiA0MDEsCiAgImZvcmNlZCI6IGZhbHNlLAogICJwcm9ibGVtcyI6IFtdCiB9LAogewogICJvcCI6ICJnZXRIZWFsdGgiLAogICJtZXRob2QiOiAiR0VUIiwKICAicGF0aCI6ICIvYXBpL2hlYWx0aCIsCiAgInN0YXR1cyI6IDIwMCwKICAiZm9yY2VkIjogZmFsc2UsCiAgInByb2JsZW1zIjogW10KIH0sCiB7CiAgIm9wIjogImdldE1lIiwKICAibWV0aG9kIjogIkdFVCIsCiAgInBhdGgiOiAiL2FwaS9hdXRoL21lIiwKICAic3RhdHVzIjogNDAxLAogICJmb3JjZWQiOiBmYWxzZSwKICAicHJvYmxlbXMiOiBbXQogfSwKIHsKICAib3AiOiAiZ2V0TWUiLAogICJtZXRob2QiOiAiR0VUIiwKICAicGF0aCI6ICIvYXBpL2F1dGgvbWUiLAogICJzdGF0dXMiOiA0MDEsCiAgImZvcmNlZCI6IGZhbHNlLAogICJwcm9ibGVtcyI6IFtdCiB9LAogewogICJvcCI6ICJnZXRNZSIsCiAgIm1ldGhvZCI6ICJHRVQiLAogICJwYXRoIjogIi9hcGkvYXV0aC9tZSIsCiAgInN0YXR1cyI6IDQwMSwKICAiZm9yY2VkIjogZmFsc2UsCiAgInByb2JsZW1zIjogW10KIH0KXQ=="
+                    },
+                    {
+                      "name": "video",
+                      "contentType": "video/webm",
+                      "path": "/Users/smantripragada/Hackathon 5.0/LastMileLabs/.forge/reports/e2e/test-results-b-chromium-390/04-viewer-admin-J36-viewer-4c65d-ck-cannot-reopen-it-viewer--chromium-390/video.webm"
+                    }
+                  ]
+                }
+              ],
+              "status": "expected"
+            }
+          ],
+          "id": "2f5855caa6beb9cf6e5e-f6d75bb578e439063d64",
+          "file": "04-viewer-admin.spec.mjs",
+          "line": 133,
+          "column": 1
+        }
+      ]
+    }
+  ],
+  "errors": [],
+  "stats": {
+    "startTime": "2026-12-14T18:20:49.512Z",
+    "duration": 5498.51,
+    "expected": 3,
+    "skipped": 0,
+    "unexpected": 0,
+    "flaky": 0
+  }
+}
