@@ -65,9 +65,34 @@ const EnvSchema = z.object({
   SEED_RANDOM_SEED: int(20261104),
   ALLOW_CLOCK_OVERRIDE: bool,
   SWEEP_INTERVAL_MS: int(60000),
+  // Reverse-proxy hops in front of the API (Express `trust proxy`). 1 = Render only; 2 = browser → Vercel rewrite →
+  // Render, so per-IP limits key on the real client instead of a shared Vercel egress IP.
+  TRUST_PROXY: int(1),
 });
 
 export type Env = z.infer<typeof EnvSchema>;
+
+const LOOPBACK = new Set(['localhost', '127.0.0.1', '[::1]', '::1']);
+const isLoopback = (u: string): boolean => {
+  try {
+    return LOOPBACK.has(new URL(u).hostname);
+  } catch {
+    return false;
+  }
+};
+
+/**
+ * ALLOW_CLOCK_OVERRIDE lets X-Tick-Secret holders move "now" (token/session expiry, fix-request deadlines). It is a
+ * test-only switch: refused with NODE_ENV=production and also whenever the web origin is not loopback, so a deployed
+ * host that forgot NODE_ENV (it defaults to development) still cannot boot with it (security finding SEC-06).
+ */
+export function assertClockOverrideAllowed(e: Pick<Env, 'NODE_ENV' | 'ALLOW_CLOCK_OVERRIDE' | 'PUBLIC_WEB_URL' | 'CORS_ORIGIN'>): void {
+  if (!e.ALLOW_CLOCK_OVERRIDE) return;
+  if (e.NODE_ENV === 'production') throw new Error('ALLOW_CLOCK_OVERRIDE must not be enabled when NODE_ENV=production');
+  if (!isLoopback(e.PUBLIC_WEB_URL) || !e.CORS_ORIGIN.every(isLoopback)) {
+    throw new Error('ALLOW_CLOCK_OVERRIDE is only allowed when PUBLIC_WEB_URL and CORS_ORIGIN are loopback (local tests)');
+  }
+}
 
 function load(): Env {
   const parsed = EnvSchema.safeParse(process.env);
@@ -75,9 +100,7 @@ function load(): Env {
     const lines = parsed.error.issues.map((i) => `  ${i.path.join('.')}: ${i.message}`).join('\n');
     throw new Error(`Invalid environment configuration:\n${lines}\nSee .env.example.`);
   }
-  if (parsed.data.NODE_ENV === 'production' && parsed.data.ALLOW_CLOCK_OVERRIDE) {
-    throw new Error('ALLOW_CLOCK_OVERRIDE must not be enabled when NODE_ENV=production');
-  }
+  assertClockOverrideAllowed(parsed.data);
   return parsed.data;
 }
 

@@ -14,6 +14,9 @@ import * as THREE from 'three';
 import { three as T } from '@/lib/design-tokens';
 import { CITY_LIST, easeStandard as ease, LANES, laneLabels, project, type BadLaneFact } from './network-data';
 
+/** The callout label is written with innerHTML; its text comes from the public headline API, so escape it. */
+const esc = (v: string) => v.replace(/[&<>"']/g, (c) => `&#${c.charCodeAt(0)};`);
+
 export interface Palette { canvas: string; surface: string; border: string; borderStrong: string; ink: string; accent: string; bad: string }
 
 /** HTML overlays the scene positions every frame. Passed as refs (named *Ref so React treats them as mutable). */
@@ -240,8 +243,8 @@ function Network({ polygons, palette, reduced, shift, calloutRef, tipRef, pointe
       const text = labels.get(lane.i)!;
       const rerouted = fx ? fx.f > 0.5 : false;
       const html = rerouted
-        ? `<span class="risk risk-low risk-xs">Re-routed</span> <span class="mono">${text.fix ?? `${lane.carrier} → ${lane.region} · safer carrier`}</span>`
-        : `<span class="risk risk-high risk-xs">Bad lane</span> <span class="mono">${text.bad}</span>`;
+        ? `<span class="risk risk-low risk-xs">Re-routed</span> <span class="mono">${esc(text.fix ?? `${lane.carrier} → ${lane.region} · safer carrier`)}</span>`
+        : `<span class="risk risk-high risk-xs">Bad lane</span> <span class="mono">${esc(text.bad)}</span>`;
       if (el2.dataset.h !== html) {
         el2.innerHTML = html;
         el2.dataset.h = html;

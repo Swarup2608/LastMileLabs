@@ -4,6 +4,8 @@ import { cols } from '../db/client';
 import type { ClientDoc, FixRequestDoc, NotificationDoc, OrderDoc, RiskAssessmentDoc } from '../db/types';
 import { skuById } from '../seed/catalog';
 
+export const UPDATE_LINK_REDACTED = '[update link hidden for read-only roles]';
+
 const iso = (d: Date | null | undefined) => (d ? d.toISOString() : null);
 
 export function assessmentOut(a: RiskAssessmentDoc): RiskAssessment {
@@ -27,19 +29,25 @@ export function assessmentOut(a: RiskAssessmentDoc): RiskAssessment {
   };
 }
 
-export function fixRequestOut(f: FixRequestDoc): FixRequest {
+/**
+ * `redactLink`: the update link is a bearer credential that lets its holder write the order's missing fields as the
+ * client. Viewers are read-only (BLUEPRINT §2), so they get neither the link nor the link inside the draft body
+ * (security finding SEC-03).
+ */
+export function fixRequestOut(f: FixRequestDoc, opts: { redactLink?: boolean } = {}): FixRequest {
+  const redact = !!(opts.redactLink && f.update_link);
   return {
     fix_request_id: f._id,
     order_id: f.order_id,
     missing_fields: f.missing_fields,
-    draft: f.draft,
+    draft: redact && f.draft ? { ...f.draft, body: f.draft.body.split(f.update_link!).join(UPDATE_LINK_REDACTED) } : f.draft,
     status: f.status,
     created_at: f.created_at.toISOString(),
     due_at: f.due_at.toISOString(),
     sent_at: iso(f.sent_at),
     sent_by: f.sent_by,
     sent_reason: f.sent_reason,
-    update_link: f.update_link,
+    update_link: redact ? null : f.update_link,
   };
 }
 
@@ -109,7 +117,7 @@ export function orderSummaryOut(o: OrderDoc): OrderSummary {
 }
 
 /** Full order with current assessments, fix request (open, else latest) and notifications. */
-export async function orderOut(o: OrderDoc): Promise<Order> {
+export async function orderOut(o: OrderDoc, opts: { redactLinks?: boolean } = {}): Promise<Order> {
   const ids = [...o.shipments.map((s) => s.assessment_id).filter((x): x is string => !!x), ...(o.order_assessment_id ? [o.order_assessment_id] : [])];
   const [client, assessments, fr, notifications] = await Promise.all([
     cols.clients().findOne({ _id: o.client_id }),
@@ -157,7 +165,7 @@ export async function orderOut(o: OrderDoc): Promise<Order> {
     status: o.status,
     version: o.version,
     pipeline: o.pipeline,
-    fix_request: fix ? fixRequestOut(fix) : null,
+    fix_request: fix ? fixRequestOut(fix, { redactLink: opts.redactLinks }) : null,
     notifications: notifications.map(notificationOut),
     created_at: o.created_at.toISOString(),
     updated_at: o.updated_at.toISOString(),

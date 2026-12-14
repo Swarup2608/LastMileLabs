@@ -7,7 +7,7 @@ import path from 'node:path';
 import { parse as parseYaml } from 'yaml';
 import { CITY_ALIASES, type ParsedOrder, canonicalCity, normalisePhone, validateDestination } from '../domain';
 import { REPO_ROOT } from '../config/env';
-import { runIntake } from '../agents/intake';
+import { escapeRegExp, runIntake } from '../agents/intake';
 import { closeDb, connectDb } from '../db/client';
 import { llmConfigured } from '../llm/client';
 import { resolveSku } from '../seed/catalog';
@@ -30,7 +30,7 @@ const occurs = (v: string, text: string) => squash(text).includes(squash(v));
 const cityOccurs = (city: string, text: string) => {
   const canon = canonicalCity(city);
   const spellings = canon ? Object.entries(CITY_ALIASES).filter(([, c]) => c === canon).map(([a]) => a) : [city.toLowerCase()];
-  return spellings.some((s) => new RegExp(`(^|[^a-z])${s.replace(/\s+/g, '\\s+')}($|[^a-z])`).test(text.toLowerCase()));
+  return spellings.some((s) => new RegExp(`(^|[^a-z])${escapeRegExp(s.slice(0, 100)).replace(/\s+/g, '\\s+')}($|[^a-z])`).test(text.toLowerCase()));
 };
 
 const ADDRESS_FIELDS = ['street', 'city', 'pincode', 'contact_phone', 'contact_email'] as const;

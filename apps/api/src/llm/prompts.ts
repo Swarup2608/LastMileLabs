@@ -51,7 +51,8 @@ export const INTAKE_JSON_SCHEMA = {
   },
 };
 
-export const intakeUser = (raw: string) => `<email>\n${raw}\n</email>`;
+/** The email is untrusted data: a literal `</email>` inside it must not close the delimiter early (prompt injection). */
+export const intakeUser = (raw: string) => `<email>\n${raw.replace(/<\s*\/?\s*email\b[^>]*>/gi, '[email-tag]')}\n</email>`;
 
 export const CARRIER_PROMPT_VERSION = 'carrier.v1';
 export const CARRIER_SYSTEM = `You choose ONE carrier for a shipment from the candidate list you are given.

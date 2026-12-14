@@ -1,5 +1,5 @@
 // Orders, review actions, notifications and the simulated inbox. Controllers only authorize, parse and call services.
-import { Router } from 'express';
+import { type Request, Router } from 'express';
 import {
   DiscardInputSchema,
   EmailOrderInputSchema,
@@ -15,6 +15,7 @@ import {
   SetCarrierInputSchema,
   ShipmentIdSchema,
   StructuredOrderInputSchema,
+  roleAtLeast,
 } from '../domain';
 import { cols } from '../db/client';
 import type { RiskAssessmentDoc } from '../db/types';
@@ -31,11 +32,13 @@ import { assessmentOut, fixRequestOut, notificationOut, orderOut, orderSummaryOu
 export const ordersRouter = Router();
 const orderId = (v: unknown) => pathId(OrderIdSchema, v, 'Order');
 const ntfId = (v: unknown) => pathId(NotificationIdSchema, v, 'Notification');
+/** Only cs_agent/admin sessions may see update links (viewer and the intake integration cannot act as the client). */
+const redactLinks = (req: Request) => !(req.auth?.kind === 'staff' && roleAtLeast(req.auth.role, 'cs_agent'));
 
 ordersRouter.post('/api/orders', requireRole('cs_agent', { allowIntake: true }), async (req, res) => {
   const input = parse(StructuredOrderInputSchema, req.body);
   const r = await createStructured(input, actorOf(req), requestId(req));
-  await send(req, res, await orderOut(r.order), { status: r.duplicate ? 200 : 201, meta: { duplicate: r.duplicate, synthetic: true } });
+  await send(req, res, await orderOut(r.order, { redactLinks: redactLinks(req) }), { status: r.duplicate ? 200 : 201, meta: { duplicate: r.duplicate, synthetic: true } });
 });
 
 ordersRouter.get('/api/orders', requireRole('viewer'), async (req, res) => {
@@ -70,7 +73,7 @@ ordersRouter.post('/api/orders/email', requireRole('cs_agent'), emailIntakeLimit
 
 ordersRouter.get('/api/orders/:id', requireRole('viewer'), async (req, res) => {
   const o = await loadOrder(orderId(req.params.id));
-  await send(req, res, await orderOut(o), { meta: { synthetic: true, projected: true } });
+  await send(req, res, await orderOut(o, { redactLinks: redactLinks(req) }), { meta: { synthetic: true, projected: true } });
 });
 
 ordersRouter.get('/api/orders/:id/risk', requireRole('viewer'), async (req, res) => {

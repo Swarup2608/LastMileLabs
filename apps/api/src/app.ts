@@ -11,7 +11,7 @@ import { parse as parseYaml } from 'yaml';
 import { CSRF_HEADER } from './domain';
 import { REPO_ROOT, env } from './config/env';
 import { ulid } from './lib/ids';
-import { logger } from './lib/logger';
+import { logUrl, logger } from './lib/logger';
 import { errorHandler, notFoundRoute } from './middleware/http';
 import { authRouter } from './routes/auth';
 import { insightsRouter } from './routes/insights';
@@ -26,7 +26,7 @@ export const OPENAPI_PATH = path.join(REPO_ROOT, '.forge/contracts/openapi.yaml'
 export function createApp(opts: { sweepOnRequest?: boolean } = {}): Express {
   const app = express();
   app.disable('x-powered-by');
-  app.set('trust proxy', 1); // Render / Vercel rewrite sit in front
+  app.set('trust proxy', env.TRUST_PROXY); // hops in front (Render; + Vercel rewrite when TRUST_PROXY=2)
   app.set('query parser', 'simple'); // repeated keys become arrays and fail strict zod; no nested objects
 
   app.use(
@@ -39,7 +39,7 @@ export function createApp(opts: { sweepOnRequest?: boolean } = {}): Express {
         return id;
       },
       customLogLevel: (_req, res, err) => (err || res.statusCode >= 500 ? 'error' : res.statusCode >= 400 ? 'warn' : 'info'),
-      serializers: { req: (r) => ({ id: r.id, method: r.method, url: r.url?.split('?')[0] }), res: (r) => ({ statusCode: r.statusCode }) },
+      serializers: { req: (r) => ({ id: r.id, method: r.method, url: logUrl(r.url) }), res: (r) => ({ statusCode: r.statusCode }) },
     }),
   );
   app.use('/docs', helmet({ contentSecurityPolicy: false }));

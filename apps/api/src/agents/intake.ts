@@ -16,6 +16,9 @@ export interface IntakeResult {
 }
 
 const squash = (s: string) => s.toLowerCase().replace(/\s+/g, '');
+/** Regex-literal escape. LLM output is attacker-influenced (prompt injection via pasted email), so it never reaches
+ *  `new RegExp` raw: `(a+)+$` as a city blocked the event loop for >10 s (security finding SEC-01). */
+export const escapeRegExp = (s: string) => s.replace(/[.*+?^${}()|[\]\\]/g, '\\$&');
 const occurs = (value: string, text: string) => squash(text).includes(squash(value));
 
 export const EMPTY_PARSED = (): ParsedOrder => ({
@@ -41,7 +44,7 @@ export function noInventionCheck(p: ParsedOrder, text: string): { parsed: Parsed
   if (d.city !== null) {
     const canon = canonicalCity(d.city);
     const spellings = canon ? Object.entries(CITY_ALIASES).filter(([, c]) => c === canon).map(([a]) => a) : [d.city.toLowerCase()];
-    const ok = spellings.some((s) => new RegExp(`(^|[^a-z])${s.replace(/\s+/g, '\\s+')}($|[^a-z])`).test(lower));
+    const ok = spellings.some((s) => new RegExp(`(^|[^a-z])${escapeRegExp(s.slice(0, 100)).replace(/\s+/g, '\\s+')}($|[^a-z])`).test(lower));
     if (!ok) {
       dropped.push('destination.city');
       d.city = null;

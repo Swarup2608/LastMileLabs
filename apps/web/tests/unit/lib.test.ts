@@ -43,7 +43,11 @@ describe('safeNext (open-redirect guard, AT-34)', () => {
     [null, '/dashboard'], ['', '/dashboard'], ['//evil.example', '/dashboard'], ['https://evil.example', '/dashboard'],
     ['/\\evil.example', '/dashboard'], ['javascript:alert(1)', '/dashboard'], ['orders', '/dashboard'],
     ['/orders/ORD-20261104-0007', '/orders/ORD-20261104-0007'], ['/review?x=1', '/review?x=1'],
-  ])('%s -> %s', (input, out) => expect(safeNext(input)).toBe(out));
+    // SEC-04: browsers strip TAB/CR/LF and read "\\" as "/", turning these into //evil.example
+    ['/\t/evil.example', '/dashboard'], ['/\n/evil.example', '/dashboard'], ['/\r\n/evil.example', '/dashboard'],
+    ['/x\\..\\/evil.example', '/dashboard'], ['/\u0000/evil.example', '/dashboard'],
+    ['/orders?q=Acme Traders', '/orders?q=Acme Traders'],
+  ])('%j -> %s', (input, out) => expect(safeNext(input)).toBe(out));
 });
 
 describe('roleAtLeast', () => {

@@ -2,14 +2,14 @@ services:
   mongo:
     image: mongo:7.0
     ports:
-      - "27017:27017"
+      - "127.0.0.1:27017:27017"   # no auth in dev: never expose beyond loopback
     volumes:
       - lml_mongo:/data/db
   redis:
     image: redis:7
     command: ["redis-server", "--maxmemory-policy", "noeviction"]
     ports:
-      - "6380:6379"   # host 6379 is used by another local project
+      - "127.0.0.1:6380:6379"   # host 6379 is used by another local project; loopback only (no auth)
   api:
     # one command for DB + API: `docker compose up --build` (seed once: `docker compose run --rm api npm run seed -w apps/api`)
     build:
@@ -22,7 +22,7 @@ services:
       REDIS_URL: redis://redis:6379
       PORT: "4000"
     ports:
-      - "4000:4000"
+      - "127.0.0.1:4000:4000"
     depends_on:
       - mongo
       - redis
