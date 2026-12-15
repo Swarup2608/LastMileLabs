@@ -153,9 +153,12 @@ single-cause `rate` among the key's causes and set `p_late_basis = "fallback_max
 unknown causes, look up the known-true causes only and set `p_late_basis = "known_causes_only"`; otherwise `"exact"`.
 
 Amendment (G4, shipment risk only; implemented in `apps/api/src/domain/rules/p-late.ts` `pLate`): a shipment's p_late is
-never below the highest single-cause rate among its causes (the floor). A multi-cause key uses max(combo rate, floor)
-only when its n ≥ max(`P_LATE_COMBO_MIN_N` = 200, `rules.p_late_min_n`); otherwise the floor. Whenever the floor is the
-value used, `p_late_basis = "fallback_max_single"`. The simulator (R-SIM, D-21) keeps the unfloored observed lookup above.
+never below its floor = the highest rate among the well-sampled proper sub-combinations of its causes. Single causes
+always count; a multi-cause sub-combination counts only when its n ≥ minN = max(`P_LATE_COMBO_MIN_N` = 200,
+`rules.p_late_min_n`). The exact key's own rate is used only when its n ≥ minN and its rate ≥ the floor; otherwise the
+floor is used and `p_late_basis = "fallback_max_single"` (label kept to avoid a contract change; it now means "highest
+well-sampled sub-combination"). This makes p_late monotone: removing a cause never raises it. The simulator (R-SIM,
+D-21) keeps the unfloored observed lookup above.
 
 ### `lane_stats`
 `_id` = `"<rules_version>|<carrier_id>|<region>"`; `rules_version`, `carrier_id`, `region`, `clean_n` int, `clean_late` int,

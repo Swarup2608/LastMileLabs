@@ -15,7 +15,7 @@ export function templateExplanation(ref: RefData, a: RiskAssessmentDoc, f: Expla
   const pct = (x: number) => `${(x * 100).toFixed(1)}%`;
   const s: string[] = [];
   s.push(
-    `${a.risk_level} risk: similar seed deliveries with ${a.causes.length ? 'the same causes' : 'no risk factor'} were late ${pct(a.p_late)} of the time${a.p_late_basis === 'exact' ? '' : a.p_late_basis === 'known_causes_only' ? ' (known causes only)' : ' (highest single-cause rate: the exact combination is sparse or late less often)'}.`,
+    `${a.risk_level} risk: similar seed deliveries with ${a.causes.length ? 'the same causes' : 'no risk factor'} were late ${pct(a.p_late)} of the time${a.p_late_basis === 'exact' ? '' : a.p_late_basis === 'known_causes_only' ? ' (known causes only)' : ' (highest rate among well-sampled subsets of these causes: the exact combination is sparse or late less often)'}.`,
   );
   const why = a.causes.map((c) => {
     if (c === 'CUTOFF_MISS') return `the same-day order arrived at or after ${String(ref.rules.cutoff_hour).padStart(2, '0')}:00 IST, so it goes on the ${formatDate(f.pick_list_date)} pick list`;

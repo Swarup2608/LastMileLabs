@@ -134,7 +134,27 @@ describe('p_late and ₹ at risk', () => {
     // missing combination → floor
     expect(pLate(R, comboTable([{ key: 'STOCK_OUT', n: 400, late: 193, rate: 0.483 }, { key: 'BAD_LANE', n: 500, late: 225, rate: 0.45 }]), ['STOCK_OUT', 'BAD_LANE'], [])).toEqual({ p_late: 0.483, basis: 'fallback_max_single' });
   });
-  it('floor over the v1 seed table: every cause set scores at least each of its single causes, and removing a cause from a pair never raises p_late', () => {
+  it('floor over sub-combinations: a sparse triple takes its well-sampled pair when that pair is the highest (removing BAD_LANE no longer rises)', () => {
+    // v1 seed, pre_shipment: IA+SO+BAD_LANE 21/47 = 0.447 (sparse); IA+SO 302/451 = 0.670 > IA 3,015/4,624 = 0.652
+    const t = comboTable([
+      { key: 'INCOMPLETE_ADDRESS', n: 4624, late: 3015, rate: 3015 / 4624 },
+      { key: 'STOCK_OUT', n: 4615, late: 2253, rate: 2253 / 4615 },
+      { key: 'BAD_LANE', n: 6279, late: 2829, rate: 2829 / 6279 },
+      { key: 'INCOMPLETE_ADDRESS+STOCK_OUT', n: 451, late: 302, rate: 302 / 451 },
+      { key: 'INCOMPLETE_ADDRESS+BAD_LANE', n: 553, late: 345, rate: 345 / 553 },
+      { key: 'STOCK_OUT+BAD_LANE', n: 581, late: 261, rate: 261 / 581 },
+      { key: 'INCOMPLETE_ADDRESS+STOCK_OUT+BAD_LANE', n: 47, late: 21, rate: 21 / 47 },
+    ]);
+    const triple = pLate(R, t, ['INCOMPLETE_ADDRESS', 'STOCK_OUT', 'BAD_LANE'], []);
+    expect(triple).toEqual({ p_late: 302 / 451, basis: 'fallback_max_single' });
+    const pair = pLate(R, t, ['INCOMPLETE_ADDRESS', 'STOCK_OUT'], []);
+    expect(pair).toEqual({ p_late: 302 / 451, basis: 'exact' });
+    expect(pair.p_late).toBeLessThanOrEqual(triple.p_late);
+    // a sparse pair (n < P_LATE_COMBO_MIN_N) does not count towards the floor
+    const sparsePair = comboTable([...t.values()].map((r) => (r.key === 'INCOMPLETE_ADDRESS+STOCK_OUT' ? { ...r, n: P_LATE_COMBO_MIN_N - 1 } : r)));
+    expect(pLate(R, sparsePair, ['INCOMPLETE_ADDRESS', 'STOCK_OUT', 'BAD_LANE'], [])).toEqual({ p_late: 3015 / 4624, basis: 'fallback_max_single' });
+  });
+  it('monotone over the v1 seed table: for every cause set, removing any one cause never raises p_late', () => {
     const all = ['CUTOFF_MISS', 'INCOMPLETE_ADDRESS', 'STOCK_OUT', 'BAD_LANE'] as const;
     // v1 seed pre_shipment counts (non-monotone: e.g. CUTOFF_MISS+STOCK_OUT+BAD_LANE 6/25 = 0.24)
     const counts: [string, number, number][] = [
@@ -149,7 +169,8 @@ describe('p_late and ₹ at risk', () => {
       const p = pLate(R, t, [...set], []).p_late;
       for (const c of set) {
         expect(pLate(R, t, [c], []).p_late, `${set.join('+')} vs ${c}`).toBeLessThanOrEqual(p);
-        if (set.length === 2) expect(pLate(R, t, set.filter((x) => x !== c), []).p_late, `${set.join('+')} − ${c}`).toBeLessThanOrEqual(p);
+        const smaller = set.filter((x) => x !== c);
+        if (smaller.length) expect(pLate(R, t, smaller, []).p_late, `${set.join('+')} − ${c}`).toBeLessThanOrEqual(p);
       }
     }
   });
