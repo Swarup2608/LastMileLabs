@@ -1,0 +1,57 @@
+name: CI
+
+on:
+  push:
+  pull_request:
+
+permissions:
+  contents: read
+
+concurrency:
+  group: ci-${{ github.ref }}
+  cancel-in-progress: true
+
+jobs:
+  checks:
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    services:
+      mongo:
+        image: mongo:7.0
+        ports:
+          - 27017:27017
+        options: >-
+          --health-cmd "mongosh --quiet --eval 'db.runCommand({ ping: 1 }).ok'"
+          --health-interval 5s
+          --health-timeout 5s
+          --health-retries 20
+    env:
+      # apps/api/vitest.config.ts generates its own secrets and turns LLM/Redis off; it only needs a Mongo to seed.
+      TEST_MONGODB_URI: mongodb://localhost:27017
+      TEST_MONGODB_DB: lml_ci_test
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 24
+          cache: npm
+
+      - name: Install
+        run: npm ci
+
+      - name: Typecheck API
+        run: npm run typecheck
+
+      - name: Typecheck web
+        run: npm run typecheck -w apps/web
+
+      - name: Lint web
+        run: npm run lint -w apps/web
+
+      - name: Web unit tests
+        working-directory: apps/web
+        run: npx vitest run
+
+      - name: API tests (vitest, incl. OpenAPI contract suite)
+        run: npm test

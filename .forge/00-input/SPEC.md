@@ -6,6 +6,14 @@
 > **Change log**
 > - 2026-11-04: Database changed from PostgreSQL to **MongoDB Atlas** (team decision). Sections 0, 5, 7 and 8 updated. Local dev uses MongoDB in Docker; production uses an Atlas cluster, which should be deployed in an **Azure region** so that no data leaves Azure.
 > - 2026-11-04: Acceptance test 11 updated. Measured on the seed data, "all four upstream fixes" projects **7.4%**, not 3–5%: 8,952 route-deviation deliveries stay ~25% late. With routing fixed as well, the projection drops to the 3.4% clean baseline.
+> - 2026-11-04 (BLUEPRINT §0, appended 2026-12-15): **Address-fix requests auto-send (simulated)** at `min(draft + 30 min, 07:30 IST)` without human approval. They contain only the missing-field request and an update link: no ETA, risk or commercial content. Delay notifications still need approval (§0, §4, §7 test 10). [D-04]
+> - 2026-11-04 (BLUEPRINT §0, appended 2026-12-15): **Allocation Advisor becomes an LLM carrier suggester** over deterministic candidates (rate, km, clean late %, risk-adjusted cost = rate + p_late × ₹2,890), with guardrails and a deterministic lowest-cost fallback. Risk scoring stays deterministic (§3.1, §4). Test 8 restated as AT-08. [D-07, D-19]
+> - 2026-11-04 (BLUEPRINT §0, appended 2026-12-15): **Warehouse ranking + synthetic Inventory API + split shipments** added to the pipeline; synthetic SKU catalogue and inventory, labelled synthetic (§4, §5). [D-03, D-08, D-09]
+> - 2026-11-04 (BLUEPRINT §0, appended 2026-12-15): **Free hosting outside Azure** (Vercel, Render, Atlas Free; Azure region only if Atlas Free offers one). Acceptable because all data is synthetic (§0, §8). [D-13]
+> - 2026-11-04 (BLUEPRINT §0, appended 2026-12-15): **Secrets in host env vars instead of Azure Key Vault** (single read point `config/env.ts`) (§8). [D-13]
+> - 2026-11-04 (BLUEPRINT §0, appended 2026-12-15): **Measured-vs-spec corrections** in §2: **C1** complaints from C190/C055/C263 = **18** of 34, not 19; **C2** "D worse on Wed/Thu (54–61%)" is not reproducible (see U C2); **C3** 22% of email orders arrive before 08:00 (email timestamps do not "start ~08:00"). [D-12]
+> - 2026-11-04 (BLUEPRINT §0, appended 2026-12-15): `risk_assessments` keyed by `shipment_id` (§5). [D-18]
+> - 2026-11-04 (BLUEPRINT §0, appended 2026-12-15): Human auth via email/password login; bearer tokens kept for machine intake. [D-23]
 
 ---
 
