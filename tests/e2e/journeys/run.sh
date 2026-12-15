@@ -7,10 +7,14 @@ export PATH=/opt/homebrew/bin:$PATH
 ROOT="$(cd "$(dirname "$0")/../../.." && pwd)"
 LOG="${E2E_LOG_DIR:-/tmp}"
 export MONGODB_DB=lml_e2e
-api_up() { (cd "$ROOT/apps/api" && PORT=4100 MONGODB_DB=lml_e2e REDIS_URL= QUEUE_ENABLED=false ALLOW_CLOCK_OVERRIDE=true CORS_ORIGIN=http://localhost:3100 PUBLIC_WEB_URL=http://localhost:3100 npx tsx src/server.ts >"$LOG/e2e-api.log" 2>&1 & echo $! >"$LOG/e2e-api.pid"); for i in $(seq 1 40); do [ "$(curl -s -o /dev/null -w '%{http_code}' localhost:4100/api/health)" = 200 ] && return 0; sleep 2; done; return 1; }
+# Pinned clock (pin-clock.mjs): the seed and the API see "now" = the next 12:00 IST plus elapsed time, one offset for the whole run,
+# so the after-cutoff journeys pass at any hour. A preset E2E_CLOCK_OFFSET_MS is honoured (0 = real clock).
+export E2E_CLOCK_OFFSET_MS="${E2E_CLOCK_OFFSET_MS:-$(node "$ROOT/tests/e2e/journeys/pin-clock.mjs" --offset)}"
+PIN_CLOCK="--import=$(node -e 'console.log(require("node:url").pathToFileURL(process.argv[1]).href)' "$ROOT/tests/e2e/journeys/pin-clock.mjs")"
+api_up() { (cd "$ROOT/apps/api" && NODE_OPTIONS="$PIN_CLOCK" PORT=4100 MONGODB_DB=lml_e2e REDIS_URL= QUEUE_ENABLED=false ALLOW_CLOCK_OVERRIDE=true CORS_ORIGIN=http://localhost:3100 PUBLIC_WEB_URL=http://localhost:3100 npx tsx src/server.ts >"$LOG/e2e-api.log" 2>&1 & echo $! >"$LOG/e2e-api.pid"); for i in $(seq 1 40); do [ "$(curl -s -o /dev/null -w '%{http_code}' localhost:4100/api/health)" = 200 ] && return 0; sleep 2; done; return 1; }
 api_down() { local p; p=$(lsof -tiTCP:4100 -sTCP:LISTEN); [ -n "$p" ] && kill $p; sleep 1; }
 api_down
-node "$ROOT/tests/e2e/journeys/reset-db.mjs" || exit 1
+NODE_OPTIONS="$PIN_CLOCK" node "$ROOT/tests/e2e/journeys/reset-db.mjs" || exit 1
 rm -f "$ROOT/tests/e2e/journeys/.auth/cookies.json"; rm -rf "$ROOT"/.forge/reports/e2e/results-*.json "$ROOT"/.forge/reports/e2e/test-results-*
 api_up || exit 1
 STARTED_WEB=0

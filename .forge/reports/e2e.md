@@ -6,6 +6,14 @@ Run date 2026-12-14. Real stack, mocks off: web `next start` (production build) 
 
 **96/96 journey runs passed, 0 flaky, 0 failed** (`.forge/reports/e2e/summary.json`).
 
+> **Time-of-day note (2026-12-15).** The 96/96 above held only between ~09:35 and 24:00 IST. J10, J14, J15, J34 and J35
+> (11 project runs) create orders without `received_at` and need "now" past the 08:00 IST cutoff. Before that, the
+> order scores MEDIUM, no delay draft is made, and they fail (verification G2: 85/96 at 01:30 IST). `run.sh` now pins
+> the clock of the seed and API processes to the next 12:00 IST (`tests/e2e/journeys/pin-clock.mjs`, one offset per
+> run), so the suite no longer depends on the hour. Re-run at 14:45 IST: 96/96 (chromium-1440 36, chromium-390 20,
+> webkit-390 20, webkit-1440 20). Simulated 01:00 IST, chromium-1440, the 5 journeys: 0/5 with the API on the real
+> clock, 5/5 pinned. The API vitest suite uses the same mechanism (`apps/api/test/pin-clock.ts`).
+
 | Project (browser, viewport) | Runs | Passed | Failed | Flaky |
 |---|---|---|---|---|
 | chromium-1440 (Desktop Chrome) | 36 | 36 | 0 | 0 |

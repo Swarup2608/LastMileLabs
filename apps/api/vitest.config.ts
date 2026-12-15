@@ -4,6 +4,7 @@
 import { randomBytes } from 'node:crypto';
 import { BaseSequencer, type TestSpecification } from 'vitest/node';
 import { defineConfig } from 'vitest/config';
+import { OFFSET_ENV, computeClockOffset, installFromEnv } from './test/pin-clock';
 
 const secret = (n: number) => randomBytes(n).toString('base64url');
 
@@ -31,8 +32,11 @@ const testEnv: Record<string, string> = {
   ALLOW_CLOCK_OVERRIDE: 'true',
   SWEEP_INTERVAL_MS: '0',
 };
+// One clock offset for the whole run (pin-clock.ts): "now" starts at the next 12:00 IST, so the suite is hour-independent.
+testEnv[OFFSET_ENV] = process.env[OFFSET_ENV] ?? String(computeClockOffset());
 // global-setup runs in this process; workers get the same values through test.env
 Object.assign(process.env, testEnv);
+installFromEnv();
 
 /** Files run one at a time in path order (shared test DB; rules activation runs last). */
 class PathSequencer extends BaseSequencer {
@@ -46,6 +50,7 @@ export default defineConfig({
     include: ['test/**/*.test.ts'],
     env: testEnv,
     globalSetup: ['test/global-setup.ts'],
+    setupFiles: ['test/setup-clock.ts'],
     fileParallelism: false,
     sequence: { sequencer: PathSequencer },
     testTimeout: 60_000,
