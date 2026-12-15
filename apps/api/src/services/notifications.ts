@@ -9,6 +9,7 @@ import { clock } from '../lib/clock';
 import { AppError, conflict, forbidden, notFound } from '../lib/errors';
 import { prefixedId } from '../lib/ids';
 import { audit, auditEntry } from './audit';
+import { draftFactsChanged } from './pipeline';
 
 export async function listNotifications(q: { status?: NotificationDoc['status']; page: number; page_size: number }) {
   const filter = q.status ? { status: q.status } : {};
@@ -92,12 +93,20 @@ export async function approve(id: string, actor: Actor, requestId?: string): Pro
   if (actor.type !== 'staff' || !roleAtLeast(actor.role, 'cs_agent') || !actor.user_id || !actor.email) throw forbidden();
   const n = await load(id);
   if (n.status !== 'draft') throw conflict(`Only drafts can be approved (status is ${n.status})`);
-  const order = await cols.orders().findOne({ _id: n.order_id }, { projection: { status: 1 } });
+  const order = await cols.orders().findOne({ _id: n.order_id }, { projection: { status: 1, risk: 1, promised_date: 1, eta_date: 1 } });
   if (order?.status === 'needs_review') throw new AppError('NEEDS_REVIEW', 'The order is in needs_review; complete it before notifying the client');
+  // A stale draft describes facts that no longer hold (e.g. a cause that was removed by a carrier switch): it must be
+  // redrafted from the current facts, never sent as is (G5). Also re-check against the live order in case the flag
+  // was not set (defence in depth), and persist the flag so the Approvals screen shows it.
+  const changed = order?.risk ? draftFactsChanged(n.facts, { causes: order.risk.causes, promised_date: order.promised_date, eta_date: order.eta_date, risk_level: order.risk.level }) : [];
+  if (n.stale || changed.length) {
+    if (!n.stale) await cols.notifications().updateOne({ _id: id, status: 'draft' }, { $set: { stale: true } });
+    throw conflict('This draft is stale: the order was re-scored after it was written. Redraft it from the current facts before approving.', { reason: 'STALE_DRAFT', changed });
+  }
   const approvedAt = clock.now();
   const approver: Actor = { type: 'staff', role: actor.role, user_id: actor.user_id, email: actor.email, name: actor.name ?? null };
   const approved = await cols.notifications().findOneAndUpdate(
-    { _id: id, status: 'draft' },
+    { _id: id, status: 'draft', stale: false },
     { $set: { status: 'approved', approved_by: approver, approved_at: approvedAt } },
     { returnDocument: 'after' },
   );

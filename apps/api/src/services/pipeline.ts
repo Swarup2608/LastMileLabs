@@ -352,10 +352,27 @@ export async function runPipeline(input: OrderDoc, prev: PrevState, ctx: Pipelin
     };
     pipeline.push(step('notification_draft', d.mode === 'fallback' ? 'degraded' : 'ok', t0, 'draft created; needs staff approval'));
   } else {
-    if (prev.openDraft && (prev.risk_level !== level || prev.eta !== o.eta_date)) result.staleDraftId = prev.openDraft._id;
+    if (prev.openDraft && (prev.risk_level !== level || prev.eta !== o.eta_date || draftFactsChanged(prev.openDraft.facts, { causes: o.risk.causes, promised_date: o.promised_date, eta_date: o.eta_date, risk_level: level }).length))
+      result.staleDraftId = prev.openDraft._id;
     pipeline.push(step('notification_draft', 'skipped', t0, prev.openDraft ? 'open draft exists' : level === 'HIGH' ? 'already HIGH' : 'not HIGH (manual draft only)'));
   }
   return finalize(o, prev, result, pipeline, now);
+}
+
+/**
+ * Which facts a delay draft was written from no longer hold (G5). The draft text names the causes, the promised date,
+ * the ETA and the level, so a change to any of them (including the set of causes alone, e.g. BAD_LANE dropping out
+ * after a carrier switch) makes the text outdated. Cause order is ignored.
+ */
+export function draftFactsChanged(drafted: NotificationDoc['facts'], current: NotificationDoc['facts']): Array<keyof NotificationDoc['facts']> {
+  const changed: Array<keyof NotificationDoc['facts']> = [];
+  const a = [...new Set(drafted.causes)].sort();
+  const b = [...new Set(current.causes)].sort();
+  if (a.length !== b.length || a.some((c, i) => c !== b[i])) changed.push('causes');
+  if ((drafted.promised_date ?? null) !== (current.promised_date ?? null)) changed.push('promised_date');
+  if ((drafted.eta_date ?? null) !== (current.eta_date ?? null)) changed.push('eta_date');
+  if (drafted.risk_level !== current.risk_level) changed.push('risk_level');
+  return changed;
 }
 
 function finalize(o: OrderDoc, prev: PrevState, r: PipelineResult, pipeline: PipelineStep[], now: Date): PipelineResult {

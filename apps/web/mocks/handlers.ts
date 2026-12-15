@@ -411,6 +411,7 @@ export const handlers = [
     if (!n) return fail(404, 'NOT_FOUND', 'Draft not found.');
     if (n.status !== 'draft') return fail(409, 'CONFLICT', 'This notice is no longer a draft.');
     if (orders.get(n.order_id)?.status === 'needs_review') return fail(409, 'NEEDS_REVIEW', 'The order needs review, so the notice can’t be approved yet.');
+    if (n.stale) return fail(409, 'CONFLICT', 'This draft is stale: the order was re-scored after it was written. Redraft it from the current facts before approving.');
     const t = now();
     Object.assign(n, { status: 'sent', approved_by: actorOf(g.s), approved_at: t, sent_at: t } satisfies Partial<Notification>);
     log('notification', n.notification_id, 'notification.approved', actorOf(g.s), t);

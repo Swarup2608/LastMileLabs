@@ -138,7 +138,7 @@ function Detail({ n, rows, onResolved, onRedrafted }: { n: Notification; rows: N
   const o = order.data?.data;
   const needsReview = o?.status === 'needs_review';
   const blockedReason = blocked ?? (needsReview ? 'This order needs review, so the notice can’t be approved yet (409 NEEDS_REVIEW). Complete the order first.' : null);
-  const disabledReason = access.reason ?? (blockedReason ? 'Blocked until the order is complete.' : null);
+  const disabledReason = access.reason ?? (blockedReason ? 'Blocked until the order is complete.' : n.stale ? 'Stale draft: redraft it from the current facts first.' : null);
 
   // Autosave the edited text (300 ms after the last keystroke would spam audit; 800 ms keeps it to pauses).
   const first = useRef(true);
@@ -219,7 +219,7 @@ function Detail({ n, rows, onResolved, onRedrafted }: { n: Notification; rows: N
       <div className="card-pad stack">
         {isDraft && n.stale ? (
           <Notice kind="review" icon={<PiArrowsClockwise aria-hidden />} role="status">
-            <strong>Facts changed after this draft was written.</strong> The order was re-scored since; check the text before approving.{' '}
+            <strong>Facts changed after this draft was written.</strong> The order was re-scored since, so this text can’t be approved. Redraft it from the current facts.{' '}
             <button type="button" className="btn btn-sm" onClick={redraft} disabled={!access.ok || redrafting} aria-busy={redrafting}>{redrafting ? 'Redrafting…' : 'Redraft from current facts'}</button>
           </Notice>
         ) : null}
@@ -300,7 +300,6 @@ function Detail({ n, rows, onResolved, onRedrafted }: { n: Notification; rows: N
           <dt>Approved by</dt><dd>{access.user?.name} · {access.user?.role}</dd>
           <dt>Channel</dt><dd>Email (simulated)</dd>
         </dl>
-        {n.stale ? <Notice kind="review" icon={<PiWarning aria-hidden />}>This draft is <b>stale</b>. You are approving the text as it is now.</Notice> : null}
       </Dialog>
       <RejectDialog open={rejectOpen} onOpenChange={setRejectOpen} onConfirm={doReject} busy={reject.isPending} />
     </>
