@@ -22,6 +22,7 @@ import {
   istHour,
   istInstant,
   lookupKeyRate,
+  P_LATE_COMBO_MIN_N,
   pLate,
   pickListDate,
   planAllocation,
@@ -74,9 +75,17 @@ describe('p_late boundaries', () => {
     { key: 'BAD_LANE', n: 500, late: 225, rate: 0.45 },
     { key: 'STOCK_OUT+BAD_LANE', n, late: Math.round(n * 0.9), rate: 0.9 },
   ]);
-  it('n = p_late_min_n is exact; n = p_late_min_n - 1 falls back to the highest single-cause rate', () => {
-    expect(pLate(R, t(R.p_late_min_n), ['STOCK_OUT', 'BAD_LANE'], [])).toEqual({ p_late: 0.9, basis: 'exact' });
-    expect(pLate(R, t(R.p_late_min_n - 1), ['STOCK_OUT', 'BAD_LANE'], [])).toEqual({ p_late: 0.483, basis: 'fallback_max_single' });
+  it('multi-cause: n = P_LATE_COMBO_MIN_N is exact; n = P_LATE_COMBO_MIN_N - 1 falls back to the highest single-cause rate', () => {
+    expect(P_LATE_COMBO_MIN_N).toBeGreaterThanOrEqual(R.p_late_min_n);
+    expect(pLate(R, t(P_LATE_COMBO_MIN_N), ['STOCK_OUT', 'BAD_LANE'], [])).toEqual({ p_late: 0.9, basis: 'exact' });
+    expect(pLate(R, t(P_LATE_COMBO_MIN_N - 1), ['STOCK_OUT', 'BAD_LANE'], [])).toEqual({ p_late: 0.483, basis: 'fallback_max_single' });
+    // a rules version may raise the threshold above the constant, never lower it
+    expect(pLate({ ...R, p_late_min_n: P_LATE_COMBO_MIN_N + 50 }, t(P_LATE_COMBO_MIN_N), ['STOCK_OUT', 'BAD_LANE'], [])).toEqual({ p_late: 0.483, basis: 'fallback_max_single' });
+    expect(pLate({ ...R, p_late_min_n: 1 }, t(P_LATE_COMBO_MIN_N - 1), ['STOCK_OUT', 'BAD_LANE'], []).p_late).toBe(0.483);
+  });
+  it('the simulator lookup keeps the observed rate at n = p_late_min_n (not floored, D-21)', () => {
+    expect(lookupKeyRate(R, t(R.p_late_min_n), ['STOCK_OUT', 'BAD_LANE'])).toEqual({ rate: 0.9, sparse: false });
+    expect(lookupKeyRate(R, t(R.p_late_min_n - 1), ['STOCK_OUT', 'BAD_LANE'])).toEqual({ rate: 0.483, sparse: true });
   });
   it('a missing key with no singles falls back to NONE; an empty table gives 0, never NaN', () => {
     expect(lookupKeyRate(R, comboTable([{ key: 'NONE', n: 5, late: 1, rate: 0.2 }]), ['CUTOFF_MISS'])).toEqual({ rate: 0.2, sparse: true });

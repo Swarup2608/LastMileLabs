@@ -15,6 +15,7 @@ import {
   fixRequestDueAt,
   guardrailReason,
   istInstant,
+  P_LATE_COMBO_MIN_N,
   pLate,
   pickListDate,
   planAllocation,
@@ -94,6 +95,63 @@ describe('p_late and ₹ at risk', () => {
   });
   it('sparse key → highest single-cause rate', () => {
     expect(pLate(R, table, ['STOCK_OUT', 'BAD_LANE'], [])).toEqual({ p_late: 0.483, basis: 'fallback_max_single' });
+  });
+  it('floor: an adequately sampled combination below its worst single cause takes that single-cause rate', () => {
+    // v1 seed, pre_shipment: CUTOFF_MISS+BAD_LANE 144/374 = 0.385 < CUTOFF_MISS 2,454/3,838 = 0.639
+    const seed = comboTable([
+      { key: 'NONE', n: 26364, late: 2049, rate: 2049 / 26364 },
+      { key: 'CUTOFF_MISS', n: 3838, late: 2454, rate: 2454 / 3838 },
+      { key: 'BAD_LANE', n: 6279, late: 2829, rate: 2829 / 6279 },
+      { key: 'CUTOFF_MISS+BAD_LANE', n: 374, late: 144, rate: 144 / 374 },
+    ]);
+    const both = pLate(R, seed, ['CUTOFF_MISS', 'BAD_LANE'], []);
+    expect(both).toEqual({ p_late: 2454 / 3838, basis: 'fallback_max_single' });
+    const cutoffOnly = pLate(R, seed, ['CUTOFF_MISS'], []);
+    expect(cutoffOnly).toEqual({ p_late: 2454 / 3838, basis: 'exact' });
+    // the demo step "apply the suggested carrier" (removes BAD_LANE) no longer raises p_late or ₹ at risk
+    expect(cutoffOnly.p_late).toBeLessThanOrEqual(both.p_late);
+    expect(rupeesAtRisk(R, cutoffOnly.p_late, true)).toBeLessThanOrEqual(rupeesAtRisk(R, both.p_late, true));
+    expect(rupeesAtRisk(R, both.p_late, true)).toBe(11631);
+  });
+  it('floor: a well-sampled combination above every single cause keeps its own rate (exact)', () => {
+    const t = comboTable([
+      { key: 'INCOMPLETE_ADDRESS', n: 4624, late: 3015, rate: 3015 / 4624 },
+      { key: 'STOCK_OUT', n: 4615, late: 2253, rate: 2253 / 4615 },
+      { key: 'INCOMPLETE_ADDRESS+STOCK_OUT', n: 451, late: 302, rate: 302 / 451 },
+    ]);
+    expect(pLate(R, t, ['INCOMPLETE_ADDRESS', 'STOCK_OUT'], [])).toEqual({ p_late: 302 / 451, basis: 'exact' });
+    expect(pLate(R, t, ['INCOMPLETE_ADDRESS', 'STOCK_OUT'], ['BAD_LANE'])).toEqual({ p_late: 302 / 451, basis: 'known_causes_only' });
+  });
+  it(`small sample: a combination with n < P_LATE_COMBO_MIN_N (${P_LATE_COMBO_MIN_N}) falls back to the floor even when its rate is higher`, () => {
+    const t = (n: number) => comboTable([
+      { key: 'STOCK_OUT', n: 400, late: 193, rate: 0.483 },
+      { key: 'BAD_LANE', n: 500, late: 225, rate: 0.45 },
+      { key: 'STOCK_OUT+BAD_LANE', n, late: Math.round(n * 0.7), rate: 0.7 },
+    ]);
+    expect(pLate(R, t(P_LATE_COMBO_MIN_N - 1), ['STOCK_OUT', 'BAD_LANE'], [])).toEqual({ p_late: 0.483, basis: 'fallback_max_single' });
+    expect(pLate(R, t(R.p_late_min_n), ['STOCK_OUT', 'BAD_LANE'], [])).toEqual({ p_late: 0.483, basis: 'fallback_max_single' });
+    expect(pLate(R, t(P_LATE_COMBO_MIN_N), ['STOCK_OUT', 'BAD_LANE'], [])).toEqual({ p_late: 0.7, basis: 'exact' });
+    // missing combination → floor
+    expect(pLate(R, comboTable([{ key: 'STOCK_OUT', n: 400, late: 193, rate: 0.483 }, { key: 'BAD_LANE', n: 500, late: 225, rate: 0.45 }]), ['STOCK_OUT', 'BAD_LANE'], [])).toEqual({ p_late: 0.483, basis: 'fallback_max_single' });
+  });
+  it('floor over the v1 seed table: every cause set scores at least each of its single causes, and removing a cause from a pair never raises p_late', () => {
+    const all = ['CUTOFF_MISS', 'INCOMPLETE_ADDRESS', 'STOCK_OUT', 'BAD_LANE'] as const;
+    // v1 seed pre_shipment counts (non-monotone: e.g. CUTOFF_MISS+STOCK_OUT+BAD_LANE 6/25 = 0.24)
+    const counts: [string, number, number][] = [
+      ['NONE', 26364, 2049], ['BAD_LANE', 6279, 2829], ['INCOMPLETE_ADDRESS', 4624, 3015], ['STOCK_OUT', 4615, 2253], ['CUTOFF_MISS', 3838, 2454],
+      ['STOCK_OUT+BAD_LANE', 581, 261], ['INCOMPLETE_ADDRESS+BAD_LANE', 553, 345], ['INCOMPLETE_ADDRESS+STOCK_OUT', 451, 302], ['CUTOFF_MISS+BAD_LANE', 374, 144],
+      ['CUTOFF_MISS+STOCK_OUT', 270, 151], ['CUTOFF_MISS+INCOMPLETE_ADDRESS', 263, 164], ['INCOMPLETE_ADDRESS+STOCK_OUT+BAD_LANE', 47, 21],
+      ['CUTOFF_MISS+INCOMPLETE_ADDRESS+BAD_LANE', 36, 14], ['CUTOFF_MISS+STOCK_OUT+BAD_LANE', 25, 6], ['CUTOFF_MISS+INCOMPLETE_ADDRESS+STOCK_OUT', 20, 11],
+    ];
+    const t = comboTable(counts.map(([key, n, late]) => ({ key, n, late, rate: late / n })));
+    const subsets = Array.from({ length: 1 << all.length }, (_, m) => all.filter((_, i) => m & (1 << i)));
+    for (const set of subsets) {
+      const p = pLate(R, t, [...set], []).p_late;
+      for (const c of set) {
+        expect(pLate(R, t, [c], []).p_late, `${set.join('+')} vs ${c}`).toBeLessThanOrEqual(p);
+        if (set.length === 2) expect(pLate(R, t, set.filter((x) => x !== c), []).p_late, `${set.join('+')} − ${c}`).toBeLessThanOrEqual(p);
+      }
+    }
   });
   it('₹ at risk = p × (₹15,300 if clause Y + ₹2,890)', () => {
     expect(rupeesAtRisk(R, 0.5, true)).toBe(Math.round(0.5 * (15300 + 2890)));

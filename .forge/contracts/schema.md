@@ -152,6 +152,11 @@ Lookup rule (`packages/shared/src/rules/p-late.ts`): use the exact key; if `n < 
 single-cause `rate` among the key's causes and set `p_late_basis = "fallback_max_single"`; if the assessment has
 unknown causes, look up the known-true causes only and set `p_late_basis = "known_causes_only"`; otherwise `"exact"`.
 
+Amendment (G4, shipment risk only; implemented in `apps/api/src/domain/rules/p-late.ts` `pLate`): a shipment's p_late is
+never below the highest single-cause rate among its causes (the floor). A multi-cause key uses max(combo rate, floor)
+only when its n ≥ max(`P_LATE_COMBO_MIN_N` = 200, `rules.p_late_min_n`); otherwise the floor. Whenever the floor is the
+value used, `p_late_basis = "fallback_max_single"`. The simulator (R-SIM, D-21) keeps the unfloored observed lookup above.
+
 ### `lane_stats`
 `_id` = `"<rules_version>|<carrier_id>|<region>"`; `rules_version`, `carrier_id`, `region`, `clean_n` int, `clean_late` int,
 `clean_late_rate` double, `all_n` int, `all_late_rate` double, `bad_lane` bool (from the active rules).

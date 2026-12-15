@@ -117,6 +117,44 @@ describe('email idempotency', () => {
   });
 });
 
+describe('G4 demo line: applying the suggested carrier never raises p_late or ₹ at risk', () => {
+  it('same_day 10:15 IST, carrier D to Delhi (CUTOFF_MISS + BAD_LANE) → apply suggestion → p_late and ₹ do not go up', async () => {
+    clock.set(istInstant(today, '12:00'));
+    const client = await cols.clients().findOne({ sla_penalty_clause: true }, { sort: { _id: 1 } });
+    const r = await cs.post('/api/orders', {
+      client_id: client!._id,
+      channel: 'edi',
+      external_ref: ref('G4'),
+      received_at: `${today}T10:15:00+05:30`,
+      commitment_type: 'same_day',
+      destination: { street: '14 Connaught Place, Block A', city: 'Delhi', pincode: '110001', contact_phone: '9811012345' },
+      line_items: [{ sku: 'SKU-001', qty: 6 }, { sku: 'SKU-004', qty: 2 }],
+      carrier_id: 'D',
+    });
+    expect(r.status).toBe(201);
+    const o = r.body.data;
+    const s = o.shipments[0];
+    const rate = async (key: string) => (await cols.combos().findOne({ rules_version: 'v1', scope: 'pre_shipment', key }))!;
+    const [cutoff, bad, combo] = [await rate('CUTOFF_MISS'), await rate('BAD_LANE'), await rate('CUTOFF_MISS+BAD_LANE')];
+    // the seed is not monotone here: the combination is late less often than CUTOFF_MISS alone
+    expect(combo.rate).toBeLessThan(cutoff.rate);
+    const before = (await viewer.get(`/api/orders/${o.order_id}/risk`)).body.data.risk;
+    expect(before.causes).toEqual(expect.arrayContaining(['CUTOFF_MISS', 'BAD_LANE']));
+    expect(s.assessment.p_late).toBeCloseTo(Math.max(cutoff.rate, bad.rate), 4);
+    expect(s.assessment.p_late_basis).toBe('fallback_max_single');
+
+    const set = await cs.post(`/api/orders/${o.order_id}/shipments/${s.shipment_id}/carrier`, { carrier_id: s.suggestion.carrier_id, expected_version: o.version });
+    expect(set.status).toBe(200);
+    const after = set.body.data.risk;
+    expect(after.causes).not.toContain('BAD_LANE');
+    expect(after.causes).toContain('CUTOFF_MISS');
+    expect(after.p_late).toBeLessThanOrEqual(before.p_late);
+    expect(after.rupees_at_risk_inr).toBeLessThanOrEqual(before.rupees_at_risk_inr);
+    expect(after.p_late).toBeCloseTo(cutoff.rate, 4);
+    process.stdout.write(`[G4] p_late ${before.p_late} → ${after.p_late}; ₹ at risk ${before.rupees_at_risk_inr} → ${after.rupees_at_risk_inr}\n`);
+  });
+});
+
 describe('AT-08 carrier suggestion for a carrier-D order to North', () => {
   it('suggestion ≠ D, D ineligible BAD_LANE, A/B/C eligible, fallback = min risk-adjusted cost; applying clears BAD_LANE', async () => {
     const r = await cs.post('/api/orders', {
