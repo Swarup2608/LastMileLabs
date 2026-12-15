@@ -11,3 +11,6 @@ coverage
 .forge/reports/e2e/videos/*-chromium-390-*
 .forge/reports/e2e/videos/*-webkit-*
 .DS_Store
+
+# agent worktrees
+.claude/worktrees/
