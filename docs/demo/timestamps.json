@@ -1,0 +1,108 @@
+{
+ "total": 182.5,
+ "marks": [
+  {
+   "n": 1,
+   "title": "The problem, measured",
+   "at": 6.1
+  },
+  {
+   "n": 2,
+   "title": "Sign in",
+   "at": 19.5
+  },
+  {
+   "n": 3,
+   "title": "Today at a glance",
+   "at": 24
+  },
+  {
+   "n": 4,
+   "title": "A client email arrives",
+   "at": 34
+  },
+  {
+   "n": 5,
+   "title": "Parse and score",
+   "at": 39.7
+  },
+  {
+   "n": 6,
+   "title": "Flagged for review, with causes",
+   "at": 46.5
+  },
+  {
+   "n": 7,
+   "title": "Thirty minutes pass",
+   "at": 60.4
+  },
+  {
+   "n": 8,
+   "title": "The client opens the link",
+   "at": 66.6
+  },
+  {
+   "n": 9,
+   "title": "Back to the agent",
+   "at": 77.5
+  },
+  {
+   "n": 10,
+   "title": "Scored HIGH, with the reason",
+   "at": 82.4
+  },
+  {
+   "n": 11,
+   "title": "Apply the suggested carrier",
+   "at": 96.7
+  },
+  {
+   "n": 12,
+   "title": "The delay notice",
+   "at": 107.2
+  },
+  {
+   "n": 13,
+   "title": "Human approval is required",
+   "at": 114.8
+  },
+  {
+   "n": 14,
+   "title": "Sent, and on the record",
+   "at": 126.9
+  },
+  {
+   "n": 15,
+   "title": "The numbers move",
+   "at": 132.7
+  },
+  {
+   "n": 16,
+   "title": "A different role",
+   "at": 140.2
+  },
+  {
+   "n": 17,
+   "title": "Read-only for viewers",
+   "at": 149
+  },
+  {
+   "n": 18,
+   "title": "What if we fixed the causes?",
+   "at": 160.1
+  },
+  {
+   "n": 19,
+   "title": "The clients at stake",
+   "at": 167.9
+  },
+  {
+   "n": 20,
+   "title": "Outcome",
+   "at": 173.5
+  }
+ ],
+ "order_id": "ORD-20261216-0271",
+ "risk_before_carrier": "HIGH p=0.6394",
+ "risk_after_carrier": "HIGH p=0.6394"
+}

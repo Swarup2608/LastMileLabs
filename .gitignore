@@ -14,3 +14,4 @@ coverage
 
 # agent worktrees
 .claude/worktrees/
+tests/e2e/demo/.out/
