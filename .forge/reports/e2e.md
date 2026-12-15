@@ -107,3 +107,16 @@ Four complete suite executions in this stage (3 before J36 was added, 1 final wi
 - Visual regression baseline remains stale from Stage 7 (not part of this stage).
 - Redis and the real queue were not exercised (degraded mode by design); real e-mail and carrier integrations are out of scope.
 - AT numbers with no browser journey (for example AT-01..04 seed numbers, AT-12..15, AT-17) are proven at API level in Stage 6/8.
+
+## Re-run on merged fixes (2026-12-15, 15:05–15:11 IST)
+
+Code under test: `751c6bf` on `forge/control-tower`, i.e. Stage 11 follow-ups merged: hour-independent test clock (0f52cc8), docs/CI (ed85e4a), stale draft on cause change with 409 on approve (f9453f9), p_late floor over well-sampled sub-combinations (2ce300c, aefd36c).
+
+| Project | Passed |
+|---|---|
+| chromium-1440 | 36/36 |
+| chromium-390 | 20/20 |
+| webkit-390 | 20/20 |
+| webkit-1440 | 20/20 |
+
+96/96, 0 flaky, 0 retries; API clock pinned to 12:00 IST by run.sh. Same run: API vitest 385/385 (371 + 7 stale-draft + 7 risk-floor), web unit 159/159, API and web typecheck clean, web lint clean. Results JSON and chromium-1440 videos in this folder are from this run.
