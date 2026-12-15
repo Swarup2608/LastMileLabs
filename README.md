@@ -49,9 +49,28 @@ and `MONGODB_DB=lml`, then run `migrate` and `seed` the same way. Without Redis,
 ## Run
 
 ```bash
+npm run setup        # first time: install, migrate, seed (needs MongoDB and a filled-in .env)
+npm run dev          # API + web together, hot reload; Ctrl-C stops both
+npm run build && npm start   # production build of the web app, then API + web together
+```
+
+Open `http://localhost:3000` (`WEB_PORT`). To run one side only:
+
+```bash
 npm run dev:api      # API on PORT (default 4000): /api/health, docs at /docs
 npm run dev:web      # web on WEB_PORT (default 3000); /api/* is rewritten to API_ORIGIN
 ```
+
+Without Redis, set `REDIS_URL=` and `QUEUE_ENABLED=false` in `.env` (degraded mode, the same setup the E2E harness uses).
+
+| Script | What it does |
+|---|---|
+| `npm run setup` | install, migrate, seed |
+| `npm run dev` / `npm start` | API + web together (dev / production) |
+| `npm run build` | production build of the web app |
+| `npm test` / `npm run test:web` / `npm run test:all` | API tests / web unit tests / typecheck + both |
+| `npm run test:e2e` | full Playwright journeys on ports 3100/4100 with a scratch DB |
+| `npm run demo:video` | records the end-to-end demo video to `docs/demo/control-tower-demo.mp4` |
 
 If 3000/4000 are taken, change `PORT`, `WEB_PORT`, `API_ORIGIN`, `CORS_ORIGIN` and `PUBLIC_WEB_URL` together in `.env`.
 Sign in with `viewer@lastmilelabs.example`, `cs@lastmilelabs.example` or `admin@lastmilelabs.example` and the matching

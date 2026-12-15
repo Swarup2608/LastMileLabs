@@ -4,7 +4,7 @@
   "private": true,
   "type": "module",
   "scripts": {
-    "dev": "tsx --no-cache watch src/server.ts",
+    "dev": "tsx watch --no-cache src/server.ts",
     "start": "tsx --no-cache src/server.ts",
     "migrate": "tsx --no-cache src/db/migrate-cli.ts",
     "seed": "tsx --no-cache src/seed/cli.ts",
