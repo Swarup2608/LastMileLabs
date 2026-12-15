@@ -40,7 +40,7 @@ export default function IndiaNetwork({
   return (
     <Canvas
       dpr={[1, T.budget.dprCap]}
-      shadows="soft"
+      shadows="percentage"
       flat
       frameloop={reduced ? 'demand' : running ? 'always' : 'never'}
       gl={{ antialias: true, alpha: true, powerPreference: 'high-performance' }}
