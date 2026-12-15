@@ -27,6 +27,10 @@
 
 The recording runs without an LLM configured, so the app shows its "LLM degraded" banner: emails are parsed by the rule-based extractor and explanations use templates. Risk scores are rule-based either way. Fill in the AZURE_OPENAI_* keys in .env before recording to show the LLM path.
 
+## 30-second cut
+
+[control-tower-30s.mp4](control-tower-30s.mp4) (0:30) is a highlight reel of the same recording: title, the measured problem, the email parsed and flagged, the client's fix link, the order scored HIGH with its reason, human approval, and the outcome card. Re-cut it with `python3 tests/e2e/demo/cut-short.py` after re-recording.
+
 ## Re-record
 
 ```bash
